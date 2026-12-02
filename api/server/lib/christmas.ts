@@ -18,9 +18,11 @@ import {
   UNWRAP_FROM_DAY,
   christmasRewardName,
   doorDef,
+  doorOpensAt,
   isChristmasBadge,
   isGiftId,
   isTransferable,
+  todayDoor,
   type ChristmasBadgeId,
   type GiftPlace,
   type PresentKind,
@@ -33,7 +35,7 @@ import type { AppContext } from './context'
 import { grantCosmetic } from './cosmetics'
 import { all, one, run, tx } from './db'
 import { ApiError, conflict, forbidden, notFound } from './errors'
-import { areFriends, hasBlocked } from './friends'
+import { areFriends, friendUuids, hasBlocked } from './friends'
 import { berlinDay, grantSticker, ownsSticker } from './halloween'
 import { emitCape, emitCosmetics } from './playerevents'
 import { getUser } from './users'
@@ -98,16 +100,7 @@ const MAX_UNOPENED = 30
 
 // ---------------------------------------------------------------- Zeit
 
-/** Beginn des Berliner Tags der Tür `n` (Dezember, immer MEZ). */
-export function doorOpensAt(n: number): number {
-  return Date.UTC(2026, 11, n, -1, 0, 0)
-}
-
-/** Nummer der Tür von heute (0 vor dem 1. Dezember, höchstens 24). */
-export function todayDoor(ms: number): number {
-  if (ms < doorOpensAt(1)) return 0
-  return Math.min(DOOR_TOTAL, Math.floor((ms - doorOpensAt(1)) / 86_400_000) + 1)
-}
+export { doorOpensAt, todayDoor }
 
 export function unwrapOpen(ms: number): boolean {
   return berlinDay(ms) >= UNWRAP_FROM_DAY
@@ -356,7 +349,27 @@ function presentView(ctx: AppContext, r: PresentRow, viewer: string): PresentVie
   }
 }
 
-export function listPresents(ctx: AppContext, uuid: string): { received: PresentView[], sent: PresentView[], unwrapFrom: string, canUnwrap: boolean } {
+export interface Giftable {
+  kind: PresentKind
+  id: string
+  name: Lang3
+}
+
+/** Übertragbare Teile, die `uuid` gerade besitzt (Zeilen, ohne Team-Sonderrecht). */
+function giftableOf(ctx: AppContext, uuid: string): Giftable[] {
+  return DOORS
+    .filter((d) => isTransferable(d.kind, d.id) && owns(ctx, uuid, d.kind, d.id))
+    .map((d) => ({ kind: d.kind as PresentKind, id: d.id, name: d.name }))
+}
+
+export function listPresents(ctx: AppContext, uuid: string): {
+  received: PresentView[]
+  sent: PresentView[]
+  unwrapFrom: string
+  canUnwrap: boolean
+  giftable: Giftable[]
+  friends: PlayerRef[]
+} {
   const received = all<PresentRow>(
     ctx.db,
     'SELECT * FROM christmas_presents WHERE to_uuid = ? ORDER BY (opened_at IS NOT NULL), created_at DESC LIMIT 100',
@@ -368,6 +381,8 @@ export function listPresents(ctx: AppContext, uuid: string): { received: Present
     sent: sent.map((r) => presentView(ctx, r, uuid)),
     unwrapFrom: iso(doorOpensAt(24)),
     canUnwrap: unwrapOpen(ctx.now()),
+    giftable: giftableOf(ctx, uuid),
+    friends: friendUuids(ctx, uuid).map((u) => refOf(ctx, u)).sort((a, b) => a.name.localeCompare(b.name)),
   }
 }
 

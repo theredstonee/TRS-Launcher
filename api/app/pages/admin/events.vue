@@ -58,7 +58,7 @@ async function scare() {
 }
 
 function titleOf(id: string): string {
-  return id === 'halloween' ? a.value.events.halloween : id
+  return id === 'halloween' ? a.value.events.halloween : id === 'christmas' ? a.value.events.christmas : id
 }
 
 async function load() {

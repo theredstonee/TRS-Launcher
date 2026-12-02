@@ -10,21 +10,26 @@ await usePublicEvents()
  */
 const hw = useHalloween()
 const halloween = hw.look
+const xm = useChristmas()
+const christmas = xm.look
 const { load: loadAccount } = useAccount()
 onMounted(() => {
   hw.loadPrefs()
-  if (hw.on.value) void loadAccount()
+  xm.loadPrefs()
+  if (hw.on.value || xm.on.value) void loadAccount()
 })
 
 // Seiten setzen ihren vollständigen Titel selbst (usePageSeo); ohne Titel gilt der der Website.
 useHead({
   htmlAttrs: {
     lang,
-    class: () => (halloween.value ? 'theme-halloween' : ''),
+    class: () => (christmas.value ? 'theme-christmas' : halloween.value ? 'theme-halloween' : ''),
   },
   titleTemplate: (title) => title || m.value.meta.title,
   link: [{ rel: 'alternate', type: 'application/rss+xml', title: 'TRS Launcher', href: '/feed.xml' }],
-  meta: () => (halloween.value ? [{ key: 'theme-color', name: 'theme-color', content: '#07060c' }] : []),
+  meta: () => (christmas.value
+    ? [{ key: 'theme-color', name: 'theme-color', content: '#0d1424' }]
+    : halloween.value ? [{ key: 'theme-color', name: 'theme-color', content: '#07060c' }] : []),
 })
 useSeoMeta({
   description: () => m.value.meta.description,
@@ -46,6 +51,7 @@ watch(
 <template>
   <HalloweenOverlay v-if="halloween" />
   <HalloweenToast v-if="hw.on.value" />
+  <ChristmasToast v-if="xm.on.value" />
   <NuxtLayout>
     <NuxtPage />
   </NuxtLayout>

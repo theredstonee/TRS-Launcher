@@ -62,6 +62,7 @@ watch(() => props.creator.uuid, () => {
       <button ref="closeButton" type="button" class="modal-close" :aria-label="t.close" @click="emit('close')">
         <SiteIcon name="close" class="size-5" />
       </button>
+      <ChristmasHunt id="gift-web-3" class="absolute bottom-3 left-3" />
       <div class="modal-body">
         <aside class="modal-side">
           <CreatorAvatar :uuid="creator.uuid" :name="creator.name" :skin="creator.skin" :tier="creator.tier" :size="112" />

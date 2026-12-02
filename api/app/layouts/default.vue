@@ -9,6 +9,7 @@ const { n: nl } = useNewsletterText()
 const { p: pt } = usePartnerText()
 const lp = useLocalePath()
 const route = useRoute()
+const xm = useChristmas()
 const menuOpen = ref(false)
 const menuButton = shallowRef<HTMLButtonElement | null>(null)
 const menuPanel = shallowRef<HTMLElement | null>(null)
@@ -17,6 +18,7 @@ const menuPanel = shallowRef<HTMLElement | null>(null)
 const links = computed<{ to: string, label: string, icon: string, external?: boolean }[]>(() => [
   { to: lp('/features'), label: m.value.nav.features, icon: 'bolt' },
   { to: lp('/download'), label: m.value.nav.download, icon: 'download' },
+  ...(xm.on.value ? [{ to: lp('/advent'), label: xm.t.value.nav, icon: 'star' }] : []),
   { to: lp('/hosting'), label: m.value.nav.hosting, icon: 'play' },
   { to: lp('/servers'), label: m.value.nav.servers, icon: 'server' },
   // Doku: eigene Domain (trs-launcher.wiki) – normaler Seitenwechsel statt Router.
@@ -80,11 +82,15 @@ const year = new Date().getFullYear()
 // Halloween 2026: Blut-Tropfen unter der Kopfzeile (nur mit Look), Schalter „Event-Design“ und „Flackern & Rauschen“
 // in der Fußzeile (§32.6).
 const hw = useHalloween()
-onMounted(() => hw.loadPrefs())
+onMounted(() => {
+  hw.loadPrefs()
+  xm.loadPrefs()
+})
 </script>
 
 <template>
-  <div class="flex min-h-screen flex-col bg-base-950 text-base-200">
+  <div class="relative flex min-h-screen flex-col bg-base-950 text-base-200">
+    <ChristmasSnow v-if="xm.look.value && route.path !== '/'" />
     <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 btn btn-primary">Skip to content</a>
 
     <header class="site-header sticky top-0 z-30">
@@ -104,7 +110,10 @@ onMounted(() => hw.loadPrefs())
         </button>
 
         <NuxtLink :to="lp('/')" class="flex min-w-0 items-center gap-2.5 text-base-50" aria-label="TRS Launcher">
-          <img src="/icon.png" alt="" width="32" height="32" class="size-8 shrink-0 [image-rendering:pixelated]" />
+          <span class="xm-logo relative shrink-0">
+            <img src="/icon.png" alt="" width="32" height="32" class="size-8 [image-rendering:pixelated]" />
+            <ChristmasHat />
+          </span>
           <HalloweenPumpkin />
           <span class="display hidden text-xl leading-none min-[400px]:inline">TRS Launcher</span>
         </NuxtLink>
@@ -167,7 +176,10 @@ onMounted(() => hw.loadPrefs())
       <div class="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-6 sm:grid-cols-2 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div>
           <div class="flex items-center gap-2.5 text-base-50">
-            <img src="/icon.png" alt="" width="28" height="28" class="size-7 [image-rendering:pixelated]" />
+            <span class="xm-logo relative shrink-0">
+              <img src="/icon.png" alt="" width="28" height="28" class="size-7 [image-rendering:pixelated]" />
+              <ChristmasHat />
+            </span>
             <HalloweenPumpkin />
             <span class="display text-lg">TRS Launcher</span>
           </div>
@@ -198,7 +210,7 @@ onMounted(() => hw.loadPrefs())
         <nav class="flex flex-col gap-2 text-sm" aria-label="Links">
           <a :href="REPO_URL" class="footer-link" rel="noopener" target="_blank">{{ m.footer.github }}</a>
           <a :href="DISCORD_URL" class="footer-link" rel="noopener" target="_blank">{{ m.footer.discord }}</a>
-          <a :href="IMPRINT_URL" class="footer-link" rel="noopener">{{ m.footer.imprint }}</a>
+          <span class="flex items-center gap-1"><a :href="IMPRINT_URL" class="footer-link" rel="noopener">{{ m.footer.imprint }}</a><ChristmasHunt id="gift-web-2" /></span>
           <NuxtLink :to="lp('/newsletter')" class="footer-link">{{ nl.form.title }}</NuxtLink>
           <NuxtLink :to="lp('/privacy')" class="footer-link">{{ m.footer.privacy }}</NuxtLink>
         </nav>
@@ -212,7 +224,13 @@ onMounted(() => hw.loadPrefs())
         <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-4 text-xs text-base-600 sm:px-6">
           <span>© {{ year }} Theredstonee · GPL-3.0</span>
           <ClientOnly>
-            <span v-if="hw.on.value" class="flex flex-wrap items-center gap-x-4 gap-y-1">
+            <span v-if="xm.on.value" class="flex flex-wrap items-center gap-x-4 gap-y-1">
+              <label class="hw-switch" :title="xm.t.value.lookSwitchHint">
+                <input type="checkbox" :checked="xm.lookPref.value" @change="xm.setLook(($event.target as HTMLInputElement).checked)" />
+                <span>{{ xm.t.value.lookSwitch }}</span>
+              </label>
+            </span>
+            <span v-else-if="hw.on.value" class="flex flex-wrap items-center gap-x-4 gap-y-1">
               <label class="hw-switch" :title="hw.t.value.lookSwitchHint">
                 <input type="checkbox" :checked="hw.lookPref.value" @change="hw.setLook(($event.target as HTMLInputElement).checked)" />
                 <span>{{ hw.t.value.lookSwitch }}</span>

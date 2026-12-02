@@ -232,6 +232,8 @@ describe('present swapping', () => {
     expect(mine.received[0]).toMatchObject({ id: sent.id, item: null, from: { uuid: a.uuid, name: 'Schenker' }, canUnwrap: false })
     expect(christmasView(e.ctx, b.uuid).presents.unopened).toBe(1)
     expect(listPresents(e.ctx, a.uuid).sent[0]!.item).toMatchObject({ id: 'xmas_snowball' })
+    expect(listPresents(e.ctx, a.uuid).giftable.map((x) => x.id)).toEqual(['xmas_fir_green'])
+    expect(listPresents(e.ctx, a.uuid).friends).toEqual([{ uuid: b.uuid, name: 'Beschenkt' }])
 
     expect(code(() => unwrapPresent(e.ctx, a.uuid, sent.id))).toBe('present_not_found')
     expect(code(() => unwrapPresent(e.ctx, b.uuid, sent.id))).toBe('too_early')

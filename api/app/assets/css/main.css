@@ -791,3 +791,77 @@ html.hw-flash body {
 html.modal-open {
   overflow: hidden;
 }
+
+/*
+ * Weihnachten 2026 (Klasse am <html>, solange GET /v1/events christmas global an ist und der Look nicht gesperrt ist):
+ * Winternacht-Farben, Redstone-Rot bleibt die Aktion, Laterne ist das Licht. Dorf-Szene, Schneefall und Zipfelmütze
+ * kommen aus den Christmas*-Bauteilen.
+ */
+html.theme-christmas {
+  --color-base-950: #0d1424;
+  --color-base-900: #111a2f;
+  --color-base-850: #15203a;
+  --color-base-800: #1c2a48;
+  --color-base-700: #283a5e;
+  --color-base-600: #3d5381;
+  --color-base-400: #889bc2;
+  --color-base-200: #c6d5ee;
+  --color-base-50: #eaf4ff;
+  --color-lamp-300: #ffe3a0;
+  --color-lamp-400: #ffb650;
+  --color-lamp-900: #3d2a0c;
+  --xm-lantern: #ffb650;
+  accent-color: var(--xm-lantern);
+}
+.xm-hat {
+  display: none;
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  width: 24px;
+  height: 12px;
+  margin-left: -12px;
+  pointer-events: none;
+  image-rendering: pixelated;
+  transform: rotate(-7deg);
+}
+html.theme-christmas .xm-hat {
+  display: block;
+}
+html.theme-christmas :focus-visible {
+  outline-color: var(--xm-lantern);
+}
+html.theme-christmas .site-header,
+html.theme-christmas .adm-top {
+  border-bottom-color: transparent;
+}
+html.theme-christmas .site-header::after,
+html.theme-christmas .adm-top::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -6px;
+  left: 0;
+  z-index: 1;
+  height: 12px;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 6px 6px, #ff4a38 0 3px, transparent 3.5px) 0 0 / 72px 12px repeat-x,
+    radial-gradient(circle at 6px 6px, #ffb650 0 3px, transparent 3.5px) 24px 0 / 72px 12px repeat-x,
+    radial-gradient(circle at 6px 6px, #fff1c4 0 3px, transparent 3.5px) 48px 0 / 72px 12px repeat-x,
+    linear-gradient(#4a1511, #4a1511) 0 5px / 100% 2px no-repeat;
+}
+html.theme-christmas .menu-link[aria-current="page"],
+html.theme-christmas .adm-nav-link.router-link-active:not(.adm-exact),
+html.theme-christmas .adm-nav-link.router-link-exact-active {
+  box-shadow: inset 3px 0 0 var(--xm-lantern);
+}
+html.theme-christmas .menu-link[aria-current="page"] svg {
+  color: var(--xm-lantern);
+}
+html.theme-christmas .dust-line {
+  background:
+    radial-gradient(circle, #ffb650 0 1.5px, transparent 2.5px) 0 50% / 24px 4px repeat-x,
+    linear-gradient(#4a1511, #4a1511) 0 50% / 100% 2px no-repeat;
+  box-shadow: none;
+}

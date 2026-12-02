@@ -20,11 +20,19 @@ export const PAL: Record<string, string> = {
   B: '#5b3520',
   t: '#c58a50',
   o: '#ff8a2a',
+  a: '#ff4a38',
+  A: '#a8211a',
 }
 
 const sp = (m: readonly string[]): Sprite => ({ pal: PAL, m })
 
 export const XSPR = {
+  gift: sp(['..yy..yy..', '.y..yy..y.', '..yyyyyy..', 'aaaayyaaaa', 'aaaayyaaaa', 'yyyyyyyyyy', 'aaaayyaaaa', 'aaaayyaaaa', 'AAAAyyAAAA', 'AAAAyyAAAA']),
+  tree: sp(['....pp....', '...pppp...', '....gg....', '...gggg...', '..ggrggg..', '....gg....', '..gggggg..', '.gggyggGg.', '..gggggg..', '.gggggggg.', 'ggrgggGggg', '....bb....', '....bb....']),
+  star: sp(['....yy....', '....yy....', '...pppp...', 'yyyppppyyy', '.yyppppyy.', '..yyppyy..', '..yy..yy..', '.yy....yy.']),
+  candy: sp(['...rwrw...', '..rw..wr..', '..wr..rw..', '......wr..', '.....rw...', '.....wr...', '.....rw...', '.....wr...', '.....rw...', '.....wr...']),
+  bell: sp(['....yy....', '...yyyy...', '..yyppyy..', '..yyppyy..', '.yyyppyyy.', '.yyyyyyyy.', 'yyyyyyyyyy', 'YYYYYYYYYY', '....YY....', '....YY....']),
+  hat: sp(['.........ww.', '......rrrwww', '....rrrrrrw.', '..rrrrrrrR..', 'wwwwwwwwwwww', 'wwwwwwwwwwww']),
   snowball: sp([
     '............', '....wwww....', '..wwwwwwww..', '.wwwwwwwwww.', '.wwkwwwwkww.', 'wwwwwwwwwwwc',
     'wwwwwooowwwc', 'wwwwwwwwwwcc', '.wwwwwwwwcc.', '.wwwwwwwccc.', '..cccccccc..', '............']),

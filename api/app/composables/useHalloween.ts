@@ -71,6 +71,7 @@ export function useHalloween() {
    * (`eventLook` aus `GET /v1/web/me`; fehlt das Feld – alter Server oder nicht angemeldet – gilt keine Sperre).
    */
   const look = computed(() => {
+    if (events.value?.events.some((e: { id: string, active: boolean }) => e.id === 'christmas' && e.active)) return false
     if (!on.value || !lookPref.value) return false
     const allowed = account.value?.eventLook
     return !Array.isArray(allowed) || allowed.includes('halloween')

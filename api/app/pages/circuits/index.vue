@@ -82,6 +82,7 @@ usePageSeo(() => ({
       <div class="relative w-full sm:w-72">
         <SiteIcon name="search" class="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-base-400" />
         <input v-model="q" type="search" class="field pl-9" maxlength="64" :placeholder="c.list.search" :aria-label="c.list.search" />
+        <ChristmasHunt v-if="!q" id="gift-web-4" class="absolute top-1/2 right-9 -translate-y-1/2" />
       </div>
       <div class="flex flex-wrap gap-1.5" role="group" :aria-label="c.detail.category">
         <button type="button" class="chip cat" :aria-pressed="category === ''" @click="category = ''">{{ c.list.all }} <span class="text-base-400 tabular-nums">{{ all.length }}</span></button>

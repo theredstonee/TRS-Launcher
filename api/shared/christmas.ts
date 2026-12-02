@@ -16,6 +16,17 @@ export const UNWRAP_FROM_DAY = '2026-12-24'
 export const DOOR_TOTAL = 24
 export const PAPER_COUNT = 3
 
+/** Beginn des Berliner Tags der Tür `n` (Dezember, immer MEZ). */
+export function doorOpensAt(n: number): number {
+  return Date.UTC(2026, 11, n, -1, 0, 0)
+}
+
+/** Nummer der Tür von heute (0 vor dem 1. Dezember, höchstens 24). */
+export function todayDoor(ms: number): number {
+  if (ms < doorOpensAt(1)) return 0
+  return Math.min(DOOR_TOTAL, Math.floor((ms - doorOpensAt(1)) / 86_400_000) + 1)
+}
+
 export type RewardKind = 'sticker' | 'emote' | 'cape' | 'badge' | 'cosmetic'
 
 export interface DoorDef {
@@ -112,9 +123,9 @@ export const GIFTS: readonly GiftDef[] = [
     'A creator profile carries a gift in the background.',
     'Un perfil de creador lleva un regalo al fondo.'),
   g('gift-web-4', 'web',
-    'Die Wiki-Suche mag es leer.',
-    'The wiki search likes it empty.',
-    'Al buscador de la wiki le gusta vacío.'),
+    'Die Suche in der Schaltungs-Bibliothek mag es leer.',
+    'The circuit library search likes it empty.',
+    'Al buscador de la biblioteca de circuitos le gusta vacío.'),
   g('gift-launcher-1', 'launcher',
     'Das Dorf hat ein Fenster, das nie ausgeht.',
     'The village has a window that never goes dark.',

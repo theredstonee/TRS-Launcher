@@ -33,6 +33,13 @@ const halloween = computed(() => eventsData.value?.events.some((e) => e.id === '
 /** Halloween-Look (Szene, Tropfen, Zeile): zusätzlich nicht gesperrt und nicht selbst abgeschaltet (§32.6). */
 const hwLook = useHalloween().look
 const hwText = computed(() => HALLOWEEN_TEXTS[lang.value] ?? HALLOWEEN_TEXTS.en)
+/** Weihnachts-Event: Szene, Kalender-Zeile, Paket an der Lichterkette (`gift-web-1`). */
+const xm = useChristmas()
+const xmLook = xm.look
+const giftSpot = ref<{ left: number, top: number } | null>(null)
+function onGift(p: { left: number, top: number }) {
+  giftSpot.value = p
+}
 /** Bildschirm-Position zwischen den Gräbern der Szene (für den Kürbis `web-home`). */
 const graveSpot = ref<{ left: number, top: number } | null>(null)
 function onAnchor(p: { left: number, top: number }) {
@@ -99,7 +106,10 @@ const powered = ref(false)
   <div>
     <section class="hero relative isolate overflow-hidden" :class="{ 'hero-on': powered, 'hero-hw': halloween }" :data-hw-frame="hwLook ? '' : undefined" data-fx-hero>
       <ClientOnly>
-        <HalloweenScene v-if="hwLook" @anchor="onAnchor">
+        <ChristmasScene v-if="xmLook" @anchor="onGift">
+          <div class="scrim" />
+        </ChristmasScene>
+        <HalloweenScene v-else-if="hwLook" @anchor="onAnchor">
           <div class="scrim" />
         </HalloweenScene>
         <RedstoneScene v-else :mode="powered ? 'running' : 'idle'" :anchor="lamp">
@@ -107,6 +117,8 @@ const powered = ref(false)
         </RedstoneScene>
       </ClientOnly>
 
+      <ChristmasHunt v-if="xm.on.value && xmLook && giftSpot" id="gift-web-1" :delay="25000" class="absolute z-20 -translate-x-1/2" :style="{ left: `${giftSpot.left}px`, top: `${giftSpot.top}px`, zIndex: 30 }" />
+      <ChristmasHunt v-else-if="xm.on.value && !xmLook" id="gift-web-1" :delay="25000" class="xm-home-plain absolute" />
       <template v-if="halloween">
         <HalloweenDrips v-if="hwLook" :count="16" :seed="21" />
         <!-- Kürbis-Suche: „Auf der Startseite, zwischen den Gräbern.“ Ohne Look (keine Gräber) unten links im Bild. -->
@@ -117,6 +129,7 @@ const powered = ref(false)
         <div v-if="halloween" class="hw-hero-top">
           <ClientOnly><HalloweenPanel /></ClientOnly>
         </div>
+        <NuxtLink v-if="xm.on.value" :to="lp('/advent')" class="xm-eyebrow">{{ xm.t.value.eyebrow }} · {{ xm.t.value.nav }}</NuxtLink>
         <p v-if="hwLook" class="hw-eyebrow">{{ hwText.eyebrow }} · {{ hwText.until }}</p>
         <!-- Die Zeile darüber gehört zur Überschrift (sichtbar, gleiche Optik wie vorher) – so steht „Minecraft-Launcher“ in der h1. -->
         <h1>
@@ -427,6 +440,26 @@ const powered = ref(false)
 /* Kürbis `web-home` ohne Event-Design (§32.6): unauffällig unten links, über der Szene. */
 .hw-home-plain {
   left: 1rem;
+  bottom: 0.75rem;
+  z-index: 30;
+}
+.xm-eyebrow {
+  align-self: flex-start;
+  padding: 0.35rem 0.7rem;
+  border: 1px solid color-mix(in srgb, #ffb650 55%, transparent);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: #ffe3a0;
+  background: color-mix(in srgb, #06121a 70%, transparent);
+}
+.xm-eyebrow:hover,
+.xm-eyebrow:focus-visible {
+  border-color: #ffb650;
+  color: #fff;
+}
+.xm-home-plain {
+  right: 1rem;
   bottom: 0.75rem;
   z-index: 30;
 }
