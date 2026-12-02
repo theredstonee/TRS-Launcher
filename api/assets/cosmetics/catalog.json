@@ -152,5 +152,16 @@
     "frames": 1,
     "glowFrames": 12,
     "glowFrameTimeMs": 260
+  },
+  {
+    "id": "penguin_scarf",
+    "name": "Pinguin-Schal",
+    "format": 2,
+    "unlock": {
+      "type": "reward",
+      "reward": "christmas2026"
+    },
+    "frames": 1,
+    "glowFrames": 0
   }
 ]

@@ -11,7 +11,8 @@ import {
   STAR_CAPE,
   isTransferable,
 } from '../shared/christmas'
-import { loadBuiltins } from '../server/lib/builtin'
+import { loadBuiltinCosmetics, loadBuiltins } from '../server/lib/builtin'
+import { seedBuiltinCosmetics } from '../server/lib/cosmetics'
 import { catalog, seedBuiltins, type BuiltinCape } from '../server/lib/capes'
 import { assertStickerUsable } from '../server/lib/halloween'
 import {
@@ -405,5 +406,21 @@ describe('bundled christmas capes', () => {
     expect(all<{ cape_id: string }>(e.ctx.db, 'SELECT cape_id FROM user_capes WHERE uuid = ? ORDER BY cape_id', p.uuid).map((r) => r.cape_id))
       .toEqual(['xmas_berry_red', 'xmas_eve', 'xmas_fir_green', 'xmas_gingerbread', 'xmas_gold_shine', 'xmas_lights', 'xmas_moon_silver', 'xmas_star_bearer'])
     expect(one(e.ctx.db, 'SELECT COUNT(*) AS n FROM advent_doors WHERE uuid = ? AND pending = 1', p.uuid)).toEqual({ n: 0 })
+  })
+  it('door 22 hands out the bundled penguin scarf (pet, reward for everyone)', async () => {
+    const V = join(__dirname, '..', 'assets', 'cosmetics')
+    const list = await loadBuiltinCosmetics(
+      async () => JSON.parse(readFileSync(join(V, 'catalog.json'), 'utf8')),
+      async (n) => readFileSync(join(V, n)),
+    )
+    const e = makeEnv()
+    e.clock.t = Date.UTC(2026, 11, 24, 12, 0, 0)
+    seedBuiltinCosmetics(e.ctx, list)
+    expect(one(e.ctx.db, "SELECT reward, unlock FROM cosmetics WHERE id = 'penguin_scarf'")).toEqual({ reward: 'christmas2026', unlock: 'admin' })
+    setEventEnabled(e.ctx, ADMIN, 'christmas', true)
+    const p = (await players(e, 'Scarf'))[0]!
+    expect(openDoor(e.ctx, p.uuid, 22).reward).toMatchObject({ kind: 'cosmetic', id: 'penguin_scarf', available: true })
+    expect(one(e.ctx.db, "SELECT source FROM user_cosmetics WHERE uuid = ? AND cosmetic_id = 'penguin_scarf'", p.uuid)).toEqual({ source: 'reward' })
+    expect(one(e.ctx.db, 'SELECT pending FROM advent_doors WHERE uuid = ? AND door = 22', p.uuid)).toEqual({ pending: 0 })
   })
 })
