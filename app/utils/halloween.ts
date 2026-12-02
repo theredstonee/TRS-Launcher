@@ -1,11 +1,14 @@
 import { z } from 'zod'
+import { setDesignOverride } from './design'
 
 // Halloween (Vertrag §32): nur solange `me.events` das Event enthält.
 // Die gespeicherte Akzentfarbe (`data-accent`) bleibt unangetastet – das CSS
 // überlagert die Farben, solange `data-event="halloween"` auf <html> steht.
 
 export const HALLOWEEN_EVENT = 'halloween'
-/** Merker für den Splash, der vor Vue läuft (nächster Start). */
+/** Events mit eigenem Theme, in Rangfolge (das erste laufende gewinnt). */
+export const THEME_EVENTS = ['christmas', 'halloween'] as const
+/** Merker für den Splash, der vor Vue läuft (nächster Start): Liste, durch Komma getrennt. */
 export const EVENT_STORAGE_KEY = 'trs-event'
 type ThemeRoot = { dataset: Record<string, string | undefined> }
 type ThemeStorage = { setItem(key: string, value: string): void; removeItem(key: string): void }
@@ -20,18 +23,25 @@ export function applyEventTheme(
 ): void {
   const root = target ? target.root : typeof document === 'undefined' ? null : document.documentElement
   const storage = target ? target.storage : typeof localStorage === 'undefined' ? null : localStorage
-  const on = events.includes(HALLOWEEN_EVENT)
+  const known = THEME_EVENTS.filter((id) => events.includes(id))
+  const top = known[0]
   if (root) {
-    if (on) root.dataset.event = HALLOWEEN_EVENT
+    if (top) root.dataset.event = top
     else delete root.dataset.event
   }
+  if (!target) setDesignOverride(top === 'christmas' ? 'winter' : null)
   if (!storage) return
   try {
-    if (on) storage.setItem(EVENT_STORAGE_KEY, HALLOWEEN_EVENT)
+    if (top) storage.setItem(EVENT_STORAGE_KEY, known.join(','))
     else storage.removeItem(EVENT_STORAGE_KEY)
   } catch {
     // Privater Modus: der Splash bleibt dann beim normalen Bild.
   }
+}
+
+/** Gemerkte Events vom letzten Lauf (auch der alte Wert `halloween`). */
+export function readStoredEvents(raw: string | null | undefined): string[] {
+  return (raw ?? '').split(',').filter((id) => (THEME_EVENTS as readonly string[]).includes(id))
 }
 
 /** Minecraft-Name oder UUID (mit oder ohne Bindestriche) – wie `validate::target` im Kern. */

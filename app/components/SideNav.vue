@@ -30,6 +30,8 @@ interface NavItem {
   /** Abschaltbar in den Einstellungen. */
   minigames?: boolean
   hosting?: boolean
+  /** Nur, solange Weihnachten läuft. */
+  christmas?: boolean
 }
 
 const items: NavItem[] = [
@@ -44,6 +46,7 @@ const items: NavItem[] = [
   { to: '/clips', label: 'nav.clips', icon: 'clips', optional: true, clipsOnly: true },
   { to: '/skins', label: 'nav.skins', icon: 'skins', optional: true },
   { to: '/minigames', label: 'nav.minigames', icon: 'gamepad', minigames: true },
+  { to: '/advent', label: 'nav.advent', icon: 'gift', christmas: true },
   { to: '/social', label: 'nav.social', icon: 'chat' },
   { to: '/creator', label: 'nav.creator', icon: 'star', trsOnly: true },
   { to: '/controls', label: 'nav.controls', icon: 'touch', touchOnly: true },
@@ -61,6 +64,8 @@ const ui = useUiStore()
 const trs = useTrsStore()
 const chat = useChatStore()
 const localServers = useLocalServersStore()
+const events = useEventsStore()
+const christmas = useChristmasStore()
 /** Anfragen + Umhang-Angebote + ungelesene Nachrichten. */
 const socialCount = computed(() => trs.incomingCount + chat.unreadTotal)
 
@@ -82,6 +87,7 @@ const visibleItems = computed(() =>
       (!item.trsOnly || (trs.enabled && !messeRestricted.value)) &&
       (!item.minigames || (uiSettings.value?.minigamesTab !== false && !messeRestricted.value)) &&
       (!item.hosting || uiSettings.value?.hostingTab !== false) &&
+      (!item.christmas || (events.christmas && !messeRestricted.value)) &&
       // Clips (Spielaufnahme) gibt es vorerst nur unter Windows.
       (!item.clipsOnly || platformCaps.value.clips) &&
       // Lokale Server erst, wenn es einen gibt (Server-Export „lokal anlegen“).
@@ -145,6 +151,13 @@ function play(id: string) {
         class="size-1.5 animate-lamp rounded-full bg-ok"
         :class="expanded ? 'ml-auto' : 'absolute top-1.5 right-1.5'"
         :title="t('localServers.runningCount', { count: localServers.running.length })"
+      />
+      <span
+        v-if="item.to === '/advent' && christmas.waiting"
+        class="size-2 rounded-full bg-lamp-400 shadow-[0_0_6px_var(--color-lamp-400)]"
+        :class="expanded ? 'ml-auto' : 'absolute top-1.5 right-1.5'"
+        :title="t('christmas.advent.waiting', christmas.waiting)"
+        data-testid="nav-advent-mark"
       />
       <span
         v-if="item.to === '/social' && socialCount"

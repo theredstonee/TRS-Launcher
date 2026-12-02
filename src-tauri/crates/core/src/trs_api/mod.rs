@@ -23,6 +23,7 @@ pub mod applications;
 pub mod cape_import;
 pub mod cape_video;
 pub mod chat;
+pub mod christmas;
 pub mod craftinghosting;
 pub mod craftinghosting_backups;
 pub mod craftinghosting_files;
@@ -494,6 +495,17 @@ fn message_for(code: &str) -> Msg {
         "sticker_locked" => msg!("trsApi.sticker_locked", "Diesen Sticker hast du noch nicht."),
         "wings_chosen" => msg!("trsApi.wings_chosen", "Du hast deine Halloween-Flügel schon gewählt."),
         "hunt_incomplete" => msg!("trsApi.hunt_incomplete", "Erst alle 13 Kürbisse finden – dann darfst du Flügel wählen."),
+        // --- Weihnachten ---
+        "door_too_early" => msg!("trsApi.door_too_early", "Dieses Türchen öffnet sich erst an seinem Tag."),
+        "door_opened" => msg!("trsApi.door_opened", "Dieses Türchen hast du schon geöffnet."),
+        "door_closed" => msg!("trsApi.door_closed", "Dieses Türchen lässt sich nicht mehr nachholen."),
+        "door_unknown" => msg!("trsApi.door_unknown", "Dieses Türchen gibt es nicht."),
+        "present_invalid" => msg!("trsApi.present_invalid", "Dieses Teil lässt sich nicht verschenken."),
+        "gift_unknown" => msg!("trsApi.gift_unknown", "Dieses Geschenk gibt es nicht."),
+        "present_not_friend" => msg!("trsApi.present_not_friend", "Wichteln geht nur mit Freunden."),
+        "present_locked" => msg!("trsApi.present_locked", "Dieses Teil hast du nicht oder es lässt sich nicht verschenken."),
+        "present_too_early" => msg!("trsApi.present_too_early", "Auspacken geht erst ab dem 24. Dezember."),
+        "present_opened" => msg!("trsApi.present_opened", "Dieses Paket ist schon ausgepackt."),
         // --- Empfohlene Modpacks (Team, featured.manage) ---
         "invalid_link" => msg!("trsApi.invalid_link", "Das ist kein gültiger Link zu einem Modrinth- oder CurseForge-Projekt."),
         "project_not_found" => msg!("trsApi.project_not_found", "Dieses Projekt gibt es auf Modrinth bzw. CurseForge nicht."),
@@ -1082,6 +1094,8 @@ mod achievements_tests;
 mod creator_tests;
 #[cfg(test)]
 mod creator_pet_tests;
+#[cfg(test)]
+mod christmas_tests;
 #[cfg(test)]
 mod halloween_tests;
 #[cfg(test)]

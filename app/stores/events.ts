@@ -3,7 +3,8 @@ import { computed, ref, watch } from 'vue'
 // Relativ importiert, damit Tests den Store ohne Nuxt laden können (TRS- und Einstellungs-Store
 // kommen in der App über Nuxts Auto-Imports, im Test als Attrappen).
 import { backend } from '../utils/backend'
-import { applyEventTheme, EVENT_STORAGE_KEY, HALLOWEEN_EVENT } from '../utils/halloween'
+import { CHRISTMAS_EVENT } from '../utils/christmas'
+import { applyEventTheme, EVENT_STORAGE_KEY, HALLOWEEN_EVENT, readStoredEvents } from '../utils/halloween'
 
 const EVENT_ID = /^[a-z][a-z0-9_-]{0,31}$/
 
@@ -17,8 +18,8 @@ function cleanList(list: readonly string[]): string[] {
  * Browser (nur `nuxt dev`): `?event=halloween` an die Adresse hängen.
  *
  * Zwei Signale:
- * - `active` / `halloween` = FEATURES (Kürbis-Suche, Süßes oder Saures, Sticker, Kosmetik claimen …).
- * - `look` / `lookHalloween` = LOOK & Effekte (Theme auf `<html data-event>`, Szenen, Ladebalken,
+ * - `active` / `halloween` / `christmas` = FEATURES (Kürbis-Suche, Adventskalender, Geschenke-Suche …).
+ * - `look` / `lookHalloween` / `lookChristmas` = LOOK & Effekte (Theme auf `<html data-event>`, Szenen, Ladebalken,
  *   Atmosphäre, Event-App-Symbol, Splash/Start-Animation über den Merker). `look` = aktive Events
  *   ∩ Server-Look (`me.eventLook`, ohne Team-Sperre) ∩ eigener Schalter `ui.eventLook`.
  * Die gespeicherte Akzentfarbe bleibt immer unangetastet.
@@ -42,9 +43,10 @@ export const useEventsStore = defineStore('events', () => {
   // geht verloren, bevor `me` oder der Kern-Cache antworten.
   if (import.meta.client) {
     try {
-      if (localStorage.getItem(EVENT_STORAGE_KEY) === HALLOWEEN_EVENT) {
-        cached.value = [HALLOWEEN_EVENT]
-        storedLook.value = [HALLOWEEN_EVENT]
+      const stored = readStoredEvents(localStorage.getItem(EVENT_STORAGE_KEY))
+      if (stored.length > 0) {
+        cached.value = stored
+        storedLook.value = stored
       }
     } catch {
       // Privater Modus: ohne Merker bleibt der nächste Splash beim normalen Bild.
@@ -73,7 +75,9 @@ export const useEventsStore = defineStore('events', () => {
     return active.value.filter((id) => serverLook.value.includes(id))
   })
   const halloween = computed(() => active.value.includes(HALLOWEEN_EVENT))
-  const lookHalloween = computed(() => look.value.includes(HALLOWEEN_EVENT))
+  const lookHalloween = computed(() => look.value.includes(HALLOWEEN_EVENT) && !look.value.includes(CHRISTMAS_EVENT))
+  const christmas = computed(() => active.value.includes(CHRISTMAS_EVENT))
+  const lookChristmas = computed(() => look.value.includes(CHRISTMAS_EVENT))
   const has = (id: string) => active.value.includes(id)
 
   watch(look, (list) => applyEventTheme(list), { immediate: true })
@@ -113,5 +117,5 @@ export const useEventsStore = defineStore('events', () => {
     }).catch(() => {})
   }
 
-  return { active, halloween, has, look, lookHalloween, override }
+  return { active, halloween, christmas, has, look, lookHalloween, lookChristmas, override }
 })

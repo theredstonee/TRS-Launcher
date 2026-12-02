@@ -13,6 +13,8 @@ export interface MobileNavItem {
   image?: string
   /** Nur zeigen, wenn diese Fähigkeit da ist. */
   needs?: 'clips' | 'gameLaunch' | 'gameEngine'
+  /** Nur zeigen, solange dieses Event läuft. */
+  event?: string
 }
 
 export const mobileTabs: MobileNavItem[] = [
@@ -23,6 +25,7 @@ export const mobileTabs: MobileNavItem[] = [
 ]
 
 const moreAll: MobileNavItem[] = [
+  { to: '/advent', label: 'nav.advent', icon: 'gift', event: 'christmas' },
   { to: '/skins', label: 'nav.skins', icon: 'skins' },
   { to: '/minigames', label: 'nav.minigames', icon: 'gamepad' },
   { to: '/screenshots', label: 'nav.screenshots', icon: 'screenshots' },
@@ -44,8 +47,8 @@ const moreAll: MobileNavItem[] = [
 ]
 
 /** Einträge im Sheet „Mehr“ – ohne das, was dieses Gerät nicht kann. Der Team-Bereich bleibt Desktop-only. */
-export function mobileMoreItems(caps: Pick<PlatformCapabilities, 'clips' | 'gameLaunch' | 'gameEngine'>): MobileNavItem[] {
-  return moreAll.filter((item) => !item.needs || caps[item.needs])
+export function mobileMoreItems(caps: Pick<PlatformCapabilities, 'clips' | 'gameLaunch' | 'gameEngine'>, events: readonly string[] = []): MobileNavItem[] {
+  return moreAll.filter((item) => (!item.needs || caps[item.needs]) && (!item.event || events.includes(item.event)))
 }
 
 /** Welcher Tab leuchtet: Bereichsseiten und ihre Unterseiten, alles andere gehört zu „Mehr“. */

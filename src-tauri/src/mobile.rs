@@ -123,7 +123,7 @@ pub async fn schedule_push_poll(app: &AppHandle, enabled: bool, root: &str) -> R
         .map_err(|e| e.to_string())
 }
 
-/// Android: Startsymbol (activity-alias) auf `icon` stellen (`"default"`, `"halloween"`); `true`, wenn gewechselt.
+/// Android: Startsymbol (activity-alias) auf `icon` stellen (`"default"`, `"halloween"`, `"christmas"`); `true`, wenn gewechselt.
 #[cfg(target_os = "android")]
 pub async fn set_launcher_icon(app: &AppHandle, icon: &str) -> Result<bool, String> {
     use tauri::Manager;

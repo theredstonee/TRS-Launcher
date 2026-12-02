@@ -583,7 +583,7 @@ struct LauncherTheme {
 }
 
 /// Events, die der Mod als Theme kennt.
-const THEME_EVENTS: [&str; 1] = ["halloween"];
+const THEME_EVENTS: [&str; 2] = ["halloween", "christmas"];
 
 /// Schreibt `config/trsclient/launcher-theme.json` in die Instanz (nur bekannte, feste Werte).
 pub async fn write_theme(paths: &Paths, instance_id: &str, ui: &UiSettings, events: &[String], look: &[String]) -> Result<()> {

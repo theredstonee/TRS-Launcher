@@ -361,7 +361,17 @@
       "server_blocked": "Seu servidor foi bloqueado pela equipe TRS.",
       "feature_disabled": "Esta função está desativada no momento.",
       "partner_code_used": "Este código de uso único já foi resgatado ou bloqueado.",
-      "partner_not_found": "Este parceiro não existe (mais)."
+      "partner_not_found": "Este parceiro não existe (mais).",
+      "door_too_early": "Esta portinha só abre no seu dia.",
+      "door_opened": "Você já abriu esta portinha.",
+      "door_closed": "Esta portinha não pode mais ser aberta.",
+      "door_unknown": "Essa portinha não existe.",
+      "gift_unknown": "Esse presente não existe.",
+      "present_not_friend": "Só dá para presentear amigos.",
+      "present_invalid": "Este item não pode ser dado de presente.",
+      "present_locked": "Você não tem este item ou ele não pode ser dado.",
+      "present_too_early": "Os presentes só podem ser abertos a partir de 24 de dezembro.",
+      "present_opened": "Este presente já foi aberto."
     },
     "auth": {
       "accountMismatch": "Este login pertence a outra conta – entre novamente.",
@@ -2472,9 +2482,9 @@
       "animatedBackgroundTitle": "Fundo animado",
       "animatedBackgroundDescription": "Uma cena animada e tranquila atrás de cada página – um circuito de redstone, uma paisagem de inverno ou uma floresta ao entardecer, dependendo do visual. Quando desativado, só o padrão de fundo é exibido.",
       "eventIconsTitle": "Ícones de eventos",
-      "eventIconsDescription": "Durante eventos como o Halloween, o ícone do app também muda – janela, barra de tarefas, atalhos da área de trabalho e do menu Iniciar e a tela inicial do celular. Quando o evento termina, o ícone normal volta sozinho.",
-      "eventLookTitle": "Mostrar o visual do evento (ex.: Halloween)",
-      "eventLookDescription": "Cores, fundos, barras de progresso, atmosfera e ícone do evento durante um evento. Desligado = visual normal. A caça às abóboras, doces ou travessuras e as recompensas continuam.",
+      "eventIconsDescription": "Durante eventos como o Halloween ou o Natal, o ícone do app também muda – janela, barra de tarefas, atalhos da área de trabalho e do menu Iniciar e a tela inicial do celular. Quando o evento termina, o ícone normal volta sozinho.",
+      "eventLookTitle": "Mostrar o visual do evento (ex.: Halloween, Natal)",
+      "eventLookDescription": "Cores, fundos, barras de progresso, atmosfera e ícone do evento durante um evento. Desligado = visual normal. A caça às abóboras, doces ou travessuras, o calendário do Advento, a caça aos presentes e as recompensas continuam.",
       "motionTitle": "Animações",
       "motionDescription": "Fundo animado, luzes em movimento, transições de páginas e janelas e listas que deslizam até o lugar. “Reduzir animações” desliga tudo; “Como no Windows/sistema” segue a configuração de animações do Windows ou da área de trabalho, que costuma estar desativada em PCs otimizados ou remotos.",
       "motionModes": {
@@ -3140,7 +3150,8 @@
     "localServers": "Meus servidores",
     "controls": "Controles",
     "pc": "PC",
-    "hosting": "Hospedagem"
+    "hosting": "Hospedagem",
+    "advent": "Calendário do Advento"
   },
   "accountMenu": {
     "menuLabel": "Contas",
@@ -3199,7 +3210,8 @@
       "myApplications": "candidaturas candidatar equipe vaga status",
       "achievements": "conquistas troféus pontos recompensas emblemas desbloquear achievements",
       "docs": "ajuda docs documentação guia wiki faq manual suporte perguntas help",
-      "bigPicture": "big picture tv televisão controle gamepad steam deck tela cheia sofá console"
+      "bigPicture": "big picture tv televisão controle gamepad steam deck tela cheia sofá console",
+      "advent": "advento calendário portinhas natal presentes"
     },
     "actions": {
       "newInstance": {
@@ -4167,7 +4179,8 @@
       "noPlayers": "Ninguém na lista. Enquanto o evento estiver desligado, ninguém vê.",
       "invalidPlayer": "Digite um nome do Minecraft (1–16 caracteres: letras, números, _) ou um UUID.",
       "names": {
-        "halloween": "Halloween"
+        "halloween": "Halloween",
+        "christmas": "Natal"
       },
       "removeTitle": "Remover da lista?",
       "removeText": "Remover {name} deste evento?",
@@ -8150,6 +8163,97 @@
     },
     "toast": {
       "open": "Ver"
+    }
+  },
+  "christmas": {
+    "advent": {
+      "title": "Calendário do Advento",
+      "subtitle": "24 portinhas, uma recompensa por dia.",
+      "needsTrs": "O calendário do Advento precisa dos serviços TRS. Ative-os nas configurações e entre na conta.",
+      "noData": "O calendário não está disponível agora. Tente de novo mais tarde.",
+      "locked": "A portinha {n} abre em {n} de dezembro.",
+      "opened": "Portinha {n}: {kind} “{name}”. Já está na sua conta.",
+      "reward": "Portinha {n}: {kind} “{name}”.",
+      "toast": "Portinha {n} aberta!",
+      "ended": "O calendário foi encerrado. As portinhas abertas continuam suas.",
+      "catchUp": "abrir agora",
+      "doorLabel": "Portinha {n}",
+      "waiting": "Portinhas esperando: {n}",
+      "until": "Portinhas perdidas ainda podem ser abertas por uma semana depois do fim."
+    },
+    "hunt": {
+      "title": "Caça aos presentes",
+      "text": "12 presentes escondidos no site, no launcher e no TRS Client. O servidor confere cada achado; repetido não conta.",
+      "count": "{n} de {total} encontrados",
+      "hint": "Dica: {text}",
+      "reward": "Pelos 12: o distintivo “Caçador de presentes” e a capa “Portador da estrela”.",
+      "found": "Presente encontrado! {n}/{total}",
+      "complete": "Todos os 12! Distintivo e capa “Portador da estrela” desbloqueados.",
+      "giftLabel": "Um presente escondido"
+    },
+    "badges": {
+      "title": "Distintivos",
+      "christmas2026": "Natal 2026",
+      "newyear2026": "Presente em 2026",
+      "gifthunter": "Caçador de presentes",
+      "adventfan": "Fã do Advento",
+      "bootfiller": "Enchedor de botas"
+    },
+    "kinds": {
+      "sticker": "Figurinha",
+      "emote": "Emote",
+      "capecolor": "Cor da capa",
+      "cape": "Capa",
+      "badge": "Distintivo",
+      "code": "Código",
+      "other": "Item"
+    },
+    "rewards": {
+      "1": "Bola de neve",
+      "2": "Verde-pinheiro",
+      "3": "Guizo",
+      "4": "Estrela de canela",
+      "5": "Vermelho-baga",
+      "6": "Enchedor de botas",
+      "7": "Pingente de gelo",
+      "8": "Assar biscoitos",
+      "9": "Pão de mel",
+      "10": "Luz de vela",
+      "11": "Nuvem de neve (teste)",
+      "12": "Pisca-pisca (animada)",
+      "13": "Ponche infantil",
+      "14": "Passeio de trenó",
+      "15": "Prata lunar",
+      "16": "Rena",
+      "17": "Fã do Advento",
+      "18": "Anjo de neve",
+      "19": "Brilho dourado",
+      "20": "Pinguim de gorro",
+      "21": "Estrela cadente",
+      "22": "Cachecol de pinguim",
+      "23": "Quase lá",
+      "24": "Noite de Natal (animada)"
+    },
+    "present": {
+      "menu": "Amigo secreto: enviar presente",
+      "title": "Presente para {name}",
+      "nothing": "Você não tem nada para dar agora. Figurinhas, emotes e cores de capa podem ser presenteados.",
+      "stepItem": "1. O que você dá?",
+      "stepPaper": "2. Qual papel?",
+      "papers": {
+        "berry": "Vermelho-baga",
+        "fir": "Pinheiro",
+        "gold": "Ouro"
+      },
+      "tag": "Para {name}",
+      "moves": "O item vai para o amigo e sai da sua coleção.",
+      "send": "Embrulhar e enviar",
+      "sent": "O presente está sob a árvore de {name}. Pode ser aberto a partir de 24 de dezembro.",
+      "incoming": "Presentes recebidos",
+      "from": "Presente de {name}",
+      "fromDate": "Abrir a partir de 24 de dezembro",
+      "unwrap": "Abrir",
+      "unwrapped": "Aberto: {name}"
     }
   }
 }

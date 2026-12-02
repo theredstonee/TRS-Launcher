@@ -20,6 +20,8 @@ const router = useRouter()
 const events = useEventsStore()
 // Halloween 2026: Kürbis-Suche/Abzeichen laden, sobald das Event läuft (Store lädt selbst).
 useHalloweenStore()
+// Weihnachten 2026: Adventskalender und Geschenke-Suche laden, sobald das Event läuft.
+useChristmasStore()
 
 const bigPicture = useBigPictureStore()
 

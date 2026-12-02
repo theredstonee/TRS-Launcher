@@ -353,6 +353,25 @@
   font-weight: 500;
 }
 
+/* Weihnachten */
+:root[data-event="christmas"] {
+  --xmas-night: #07161b;
+  --xmas-fir: #123a30;
+  --xmas-snow: #eceee4;
+  --xmas-lantern: #ffb650;
+  --xmas-lamp: #ff4a38;
+  --xmas-berry: #6e1b2b;
+  --color-lamp-300: #ffe3a0;
+  --color-lamp-400: #ffb650;
+}
+:root[data-event="christmas"][data-theme="light"] {
+  --color-lamp-300: #94560a;
+  --color-lamp-400: #c97a1f;
+}
+:root[data-event="christmas"][data-theme="light"] .xmas-dark {
+  opacity: 0.25;
+}
+
 /* „Erweitertes Rendering“ aus: keine Unschärfe-Effekte. */
 :root.no-blur *,
 :root.no-blur *::before,
@@ -468,6 +487,10 @@ textarea {
   .card {
     @apply rounded-xl border border-base-800 bg-base-900;
     box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.025);
+  }
+  /* Weihnachten: Schneekante oben auf jeder Karte. */
+  :where(:root[data-event="christmas"]:not([data-theme="light"])) .card {
+    box-shadow: inset 0 2px 0 rgb(236 238 228 / 0.14);
   }
   /*
    * Halloween 2026: Spinnweben in der rechten oberen Ecke jeder Karte (als Hintergrundbild,

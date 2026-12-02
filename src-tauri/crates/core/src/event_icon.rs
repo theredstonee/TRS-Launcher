@@ -15,7 +15,7 @@ use serde::{Deserialize, Serialize};
 use crate::{Error, Result};
 
 /// Events mit eigenem App-Symbol (Reihenfolge = Vorrang).
-pub const EVENT_ICONS: [&str; 1] = ["halloween"];
+pub const EVENT_ICONS: [&str; 2] = ["halloween", "christmas"];
 
 /// Name des normalen Symbols für die nativen Teile (Android-Alias, iOS).
 pub const DEFAULT_ICON: &str = "default";
@@ -46,6 +46,10 @@ fn images(id: &str) -> Option<Images> {
         "halloween" => Some(Images {
             ico: include_bytes!("../../../icons/events/halloween/icon.ico"),
             png: include_bytes!("../../../icons/events/halloween/256x256.png"),
+        }),
+        "christmas" => Some(Images {
+            ico: include_bytes!("../../../icons/events/christmas/icon.ico"),
+            png: include_bytes!("../../../icons/events/christmas/256x256.png"),
         }),
         _ => None,
     }
@@ -579,9 +583,10 @@ mod tests {
     fn pick_respects_switch_and_known_events() {
         let ev = |l: &[&str]| l.iter().map(|s| (*s).to_owned()).collect::<Vec<_>>();
         assert_eq!(pick(&ev(&["halloween"]), true), Some("halloween"));
-        assert_eq!(pick(&ev(&["xmas", "halloween"]), true), Some("halloween"));
+        assert_eq!(pick(&ev(&["christmas", "halloween"]), true), Some("halloween"));
+        assert_eq!(pick(&ev(&["christmas"]), true), Some("christmas"));
         assert_eq!(pick(&ev(&["halloween"]), false), None, "Schalter aus");
-        assert_eq!(pick(&ev(&["xmas"]), true), None, "Event ohne eigenes Symbol");
+        assert_eq!(pick(&ev(&["newyear"]), true), None, "Event ohne eigenes Symbol");
         assert_eq!(pick(&[], true), None);
         assert_eq!(native_name(pick(&ev(&["halloween"]), true)), "halloween");
         assert_eq!(native_name(None), DEFAULT_ICON);
@@ -592,9 +597,12 @@ mod tests {
         let (rgba, w, h) = window_rgba("halloween").unwrap();
         assert_eq!((w, h), (256, 256));
         assert_eq!(rgba.len(), 256 * 256 * 4);
-        assert!(window_rgba("xmas").is_none());
-        let img = images("halloween").unwrap();
-        assert_eq!(&img.ico[..4], &[0, 0, 1, 0], "ICO-Kopf");
+        assert!(window_rgba("newyear").is_none());
+        let (_, w, h) = window_rgba("christmas").unwrap();
+        assert_eq!((w, h), (256, 256));
+        for id in EVENT_ICONS {
+            assert_eq!(&images(id).unwrap().ico[..4], &[0, 0, 1, 0], "ICO-Kopf");
+        }
     }
 
     #[test]
@@ -623,7 +631,8 @@ mod tests {
         std::thread::sleep(std::time::Duration::from_millis(20));
         icons.icon_file("halloween", "ico").unwrap();
         assert_eq!(std::fs::metadata(&ico).unwrap().modified().unwrap(), before, "nicht neu geschrieben");
-        assert!(icons.icon_file("xmas", "ico").is_err());
+        assert!(icons.icon_file("newyear", "ico").is_err());
+        assert!(icons.icon_file("christmas", "png").is_ok());
     }
 
     /// Attrappe: Verknüpfungen als Tabelle, nur „unsere“ sind lesbar; zählt Schreibvorgänge.

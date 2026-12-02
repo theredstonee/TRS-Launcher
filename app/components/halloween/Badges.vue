@@ -20,7 +20,8 @@ watchEffect(() => {
 
 function label(id: string): string {
   const key = `halloween.badges.${id}`
-  return hasKey(key) ? tKey(key) : id
+  const christmas = `christmas.badges.${id}`
+  return hasKey(key) ? tKey(key) : hasKey(christmas) ? tKey(christmas) : id
 }
 </script>
 
