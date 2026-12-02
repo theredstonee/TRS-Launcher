@@ -27,7 +27,7 @@ function build() {
   const box = root.value
   if (!el || !box) return
   const aspect = box.clientWidth > 0 && box.clientHeight > 0 ? box.clientWidth / box.clientHeight : 16 / 9
-  const w = Math.max(240, Math.min(720, Math.round(SCENE_H * aspect)))
+  const w = Math.max(180, Math.min(1440, Math.round(SCENE_H * aspect)))
   if (w === builtWidth && frame) return
   builtWidth = w
   el.width = w
@@ -117,6 +117,8 @@ watch(lit, () => {
   inset: 0;
   width: 100%;
   height: 100%;
+  object-fit: cover;
+  object-position: 50% 100%;
   image-rendering: pixelated;
 }
 </style>
