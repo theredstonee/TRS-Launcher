@@ -31,10 +31,20 @@ How to write an entry:
 ## Unreleased
 
 ### English
-- **TRS Client: no more Halloween badges in front of names.** The pumpkin ("Pumpkin hunter 2026") and the moon with bat no longer show up in the tab list or above heads.
+- **Christmas event: a village in the snow.** Until January 6 the launcher, the website and the TRS Client show a snowy village with a cabin, a string of lights and a decorated tree, and snow falls in several layers across the screen. It builds on the Winter Night design. You can switch it off with "Show event design" in the launcher settings or the "Christmas look" switch in the TRS menu, and the app icon gets a Christmas hat for the event.
+- **Advent calendar.** 24 doors, one opens every day. Missed doors can be caught up. Behind them: cape colors, emotes, stickers, badges, the Snow Cloud and a Penguin scarf pet. The big doors 12 and 24 hide the animated capes "String Lights" and "Christmas Eve". Find it in the launcher, on the website and as a button on the TRS Client title screen.
+- **Gift hunt.** Twelve gifts hide on the website, in the launcher and in the TRS Client – four each, with a riddle for every one. Find all twelve for the "Star Bearer" cape and the "Gift Hunter" badge.
+- **Gift swap.** Send a friend a sticker, emote or cape color from the advent calendar. The gift moves to your friend and can be unwrapped from December 24.
+- **New Year's Eve.** Countdown and fireworks on the website, in the launcher and in the TRS Client. Everyone online in the first half hour of 2027 gets the badge "There in 2026".
+- **TRS Client: no badges next to names.** The Halloween badges no longer show up in the tab list or above heads, and the Christmas badges stay out of the game as well. You see them on your profile, the website and in the launcher.
 
 ### Deutsch
-- **TRS Client: keine Halloween-Abzeichen mehr vor Namen.** Der Kürbis („Kürbisjäger 2026“) und der Mond mit Fledermaus erscheinen nicht mehr in der Tab-Liste und über Köpfen.
+- **Weihnachts-Event: ein Dorf im Schnee.** Bis zum 6. Januar zeigen Launcher, Website und TRS Client ein verschneites Dorf mit Hütte, Lichterkette und geschmücktem Baum, und der Schnee fällt in mehreren Ebenen über den Bildschirm. Es baut auf dem Design Winternacht auf. Du schaltest es mit „Event-Design anzeigen“ in den Launcher-Einstellungen oder dem Schalter „Weihnachts-Look“ im TRS-Menü aus, und das App-Symbol bekommt für das Event eine Zipfelmütze.
+- **Adventskalender.** 24 Türchen, jeden Tag geht eins auf. Verpasste Türchen kannst du nachholen. Dahinter stecken Umhang-Farben, Emotes, Sticker, Abzeichen, die Schneewolke und ein Pinguin-Schal als Begleiter. Die großen Türchen 12 und 24 verstecken die animierten Umhänge „Lichterkette“ und „Heiligabend“. Du findest ihn im Launcher, auf der Website und als Knopf im Titelbild des TRS Clients.
+- **Geschenke-Suche.** Zwölf Geschenke verstecken sich auf der Website, im Launcher und im TRS Client – je vier, jedes mit einem Rätsel. Wer alle zwölf findet, bekommt den Umhang „Sternenträger“ und das Abzeichen „Geschenkejäger“.
+- **Wichteln.** Schick einem Freund einen Sticker, ein Emote oder eine Umhang-Farbe aus dem Adventskalender. Das Geschenk wandert zu deinem Freund und lässt sich ab dem 24. Dezember auspacken.
+- **Silvester.** Countdown und Feuerwerk auf der Website, im Launcher und im TRS Client. Wer in der ersten halben Stunde von 2027 online ist, bekommt das Abzeichen „Dabei 2026“.
+- **TRS Client: keine Abzeichen mehr vor Namen.** Die Halloween-Abzeichen erscheinen nicht mehr in der Tab-Liste und über Köpfen, und auch die Weihnachts-Abzeichen bleiben aus dem Spiel. Du siehst sie auf deinem Profil, der Website und im Launcher.
 
 ## 0.37.1 – 2026-11-22 – Partner Up Fix | Feinschliff
 <!-- banner: accent=#36b4ff motif=/news/0.37.1/banner.png -->
