@@ -6148,7 +6148,7 @@ Everything hangs on the event `christmas` (§32, seeded **off**). The **features
 the player (globally on or the player is on the list). Period (Europe/Berlin): 1 Dec 2026 – 6 Jan 2027
 (`2027-01-06T23:00:00Z` = end of the badges, gift hunt and present sending); doors can be caught up for 7 more days
 (`2027-01-13T23:00:00Z`). Everything won stays forever. All routes accept a Bearer token (launcher, TRS Client) **or**
-the website session (cookie + `X-CSRF-Token` for changes, §24.1). Migration 54, event `christmas_updated`.
+the website session (cookie + `X-CSRF-Token` for changes, §24.1). Migration 55, event `christmas_updated`.
 
 ### 45.1 Ids
 
@@ -6209,6 +6209,6 @@ Rate limits: doors 30/min, gifts 1 per 2 s, presents (send + unwrap) 20/min per 
   (sender, recipient and on unwrapping again the sender).
 - Public: `GET /v1/stickers` and `GET /v1/badges` also list the Christmas stickers/badges (PNG ×8, `…/{id}.png`, badge ids are lowercase
   e.g. `/v1/badges/gifthunter.png`).
-- Tables (migration 54): `advent_doors(uuid, door, opened_at, pending)`, `christmas_gifts(uuid, gift, found_at)`,
+- Tables (migration 55): `advent_doors(uuid, door, opened_at, pending)`, `christmas_gifts(uuid, gift, found_at)`,
   `christmas_presents(id, from_uuid, to_uuid, kind, item_id, paper, created_at, opened_at)`; 8 stickers, event `christmas`
   (off). Art: `assets/christmas/{stickers,badges}` from `scripts/generate-christmas.mjs`.

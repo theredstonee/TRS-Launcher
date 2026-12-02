@@ -70,7 +70,7 @@ function env(opts: { on?: boolean, capes?: boolean, at?: number } = {}): TestEnv
 const badgeRows = (e: TestEnv, uuid: string) =>
   all<{ badge: string }>(e.ctx.db, 'SELECT badge FROM user_badges WHERE uuid = ? ORDER BY badge', uuid).map((r) => r.badge)
 
-describe('migration 54: christmas 2026', () => {
+describe('migration 55: christmas 2026', () => {
   it('creates the tables, seeds 8 stickers and the event (off), is idempotent', () => {
     const e = makeEnv()
     for (const t of ['advent_doors', 'christmas_gifts', 'christmas_presents']) {
@@ -82,7 +82,7 @@ describe('migration 54: christmas 2026', () => {
     migrateChristmas2026(e.ctx.db)
     migrateChristmas2026(e.ctx.db)
     expect(all(e.ctx.db, "SELECT id FROM stickers WHERE reward = 'christmas2026'")).toHaveLength(8)
-    expect(MIGRATIONS.at(-1)!.version).toBeGreaterThanOrEqual(54)
+    expect(MIGRATIONS.at(-1)!.version).toBeGreaterThanOrEqual(55)
   })
 })
 

@@ -1150,12 +1150,12 @@ CREATE TABLE IF NOT EXISTS craftinghosting_admin (
   },
   {
     // Weihnachten 2026 (§45): Event christmas (aus), Türchen, Geschenke-Suche, Wichteln, 8 Sticker. Idempotent.
-    version: 54,
+    version: 55,
     run: migrateChristmas2026,
   },
 ]
 
-/** Migration 54 (siehe oben). Exportiert für den Idempotenz-Test. */
+/** Migration 55 (siehe oben). Exportiert für den Idempotenz-Test. */
 export function migrateChristmas2026(db: DatabaseSync): void {
   db.exec(`
 CREATE TABLE IF NOT EXISTS advent_doors (
