@@ -11,6 +11,7 @@ import type { IssueUpdatedEvent } from './issues'
 import type { PackView } from './packs'
 import type { CommandType, PeerView, RemoteStatus } from './remote'
 import type { CreatorTier, CreatorUpdateKind, HelperRight, Milestone } from './creators'
+import type { ChristmasView } from './christmas'
 import type { HalloweenView } from './halloween'
 import type { ScareKind } from './scare'
 import type { PartnerRef, PartnerRight, PartnerUpdateKind, RequestKind } from './partners'
@@ -163,6 +164,9 @@ export type ApiEvent =
   | ({ type: 'halloween_updated' } & HalloweenView)
   /** Owner-ausgelöster Schreck (§36, Part C): der Client läuft die genannte Art, wenn seine Sicherheits-/Opt-out-Prüfungen passen. */
   | { type: 'jumpscare', kind: ScareKind }
+  // ---------------------------------------------------------------- Weihnachten 2026 (§45, nur /v1/events/me)
+  /** Türchen, Geschenk, Abzeichen oder Wichtel-Geschenk geändert: Daten = Antwort von `GET /v1/me/christmas`. */
+  | ({ type: 'christmas_updated' } & ChristmasView)
   // ---------------------------------------------------------------- Live-Wegpunkte (§41, nur /v1/events/me)
   /**
    * Flüchtig: wer gerade mit dir in derselben Welt ist. `send` = Zahl der Freunde mit deiner Freigabe (nur dann Positionen

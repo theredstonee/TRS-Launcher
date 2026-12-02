@@ -64,7 +64,7 @@ describe('migration 21: events', () => {
     const db = env.ctx.db
     expect(one<{ v: number }>(db, 'SELECT MAX(version) AS v FROM schema_migrations')!.v).toBe(MIGRATIONS.at(-1)!.version)
     expect(MIGRATIONS.some((m) => m.version === 21)).toBe(true)
-    expect(all(db, 'SELECT id, enabled FROM events')).toEqual([{ id: 'halloween', enabled: 0 }])
+    expect(all(db, 'SELECT id, enabled FROM events ORDER BY id')).toEqual([{ id: 'christmas', enabled: 0 }, { id: 'halloween', enabled: 0 }])
     const perms = (id: string) => JSON.parse(one<{ permissions: string }>(db, 'SELECT permissions FROM team_roles WHERE id = ?', id)!.permissions) as string[]
     expect(perms('owner')).toContain('events.manage')
     expect(perms('admin')).toContain('events.manage')
@@ -72,7 +72,7 @@ describe('migration 21: events', () => {
     expect(perms('content')).not.toContain('events.manage')
     migrateEvents(db)
     migrateEvents(db)
-    expect(all(db, 'SELECT id FROM events')).toHaveLength(1)
+    expect(all(db, 'SELECT id FROM events')).toHaveLength(2)
     expect(perms('admin').filter((p) => p === 'events.manage')).toHaveLength(1)
   })
 
@@ -113,17 +113,17 @@ describe('GET /v1/events (public)', () => {
   it('lists only the global state, cacheable for 60 s, no login needed', async () => {
     const env = makeEnv()
     const off = await callRoute(env, publicRoute, { url: '/v1/events' })
-    expect(off.body).toEqual({ events: [{ id: 'halloween', active: false }] })
+    expect(off.body).toEqual({ events: [{ id: 'christmas', active: false }, { id: 'halloween', active: false }] })
     expect(String(off.headers['cache-control'])).toContain('max-age=60')
     setEventEnabled(env.ctx, ADMIN, 'halloween', true)
-    expect((await callRoute(env, publicRoute, { url: '/v1/events' })).body).toEqual({ events: [{ id: 'halloween', active: true }] })
+    expect((await callRoute(env, publicRoute, { url: '/v1/events' })).body).toEqual({ events: [{ id: 'christmas', active: false }, { id: 'halloween', active: true }] })
   })
 
   it('a single player allowlist does not show up in the public list', async () => {
     const env = makeEnv()
     const u = (await login(env, 'Steve')).user.uuid
     run(env.ctx.db, "INSERT INTO event_players (event_id, player_uuid, player_name, added_at) VALUES ('halloween', ?, 'Steve', 1)", u)
-    expect((await callRoute(env, publicRoute, { url: '/v1/events' })).body).toEqual({ events: [{ id: 'halloween', active: false }] })
+    expect((await callRoute(env, publicRoute, { url: '/v1/events' })).body).toEqual({ events: [{ id: 'christmas', active: false }, { id: 'halloween', active: false }] })
   })
 })
 
@@ -150,10 +150,10 @@ describe('admin routes', () => {
     expect((await callRoute(env, adminList, { url: '/v1/admin/events', headers: auth(m.token) })).error?.code).toBe('missing_permission')
     const put = (tok: string) => callRoute(env, adminPut, { method: 'PUT', url: '/v1/admin/events/halloween', params: { id: 'halloween' }, body: '{"enabled":true}', headers: auth(tok) })
     expect((await put(m.token)).error?.code).toBe('missing_permission')
-    expect(adminEvents(env.ctx)[0]!.enabled).toBe(false)
+    expect(adminEvents(env.ctx)[1]!.enabled).toBe(false)
     const ok = await put(a.token)
     expect(ok.body).toMatchObject({ id: 'halloween', enabled: true })
-    expect((await callRoute(env, adminList, { url: '/v1/admin/events', headers: auth(a.token) })).body).toMatchObject([{ id: 'halloween', enabled: true, players: [] }])
+    expect((await callRoute(env, adminList, { url: '/v1/admin/events', headers: auth(a.token) })).body).toMatchObject([{ id: 'christmas' }, { id: 'halloween', enabled: true, players: [] }])
   })
 
   it('validates the body and the event id', async () => {
@@ -300,8 +300,8 @@ describe('event look blocks (§32.6, migration 31)', () => {
     expect((await lookAddCall(env, a.token, { uuid: dashed })).status).toBe(201)
     expect((await lookAddCall(env, a.token, { uuid: 'z'.repeat(32) })).error?.status).toBe(404)
     // Die Freigabe-Liste ist davon unberührt.
-    expect(adminEvents(env.ctx)[0]!.players).toEqual([])
-    expect((await callRoute(env, adminList, { url: '/v1/admin/events', headers: auth(a.token) })).body).toMatchObject([{ id: 'halloween', lookBlocked: [{ name: 'Player' }, { name: 'Ghost' }, { uuid: 'd'.repeat(32) }] }])
+    expect(adminEvents(env.ctx)[1]!.players).toEqual([])
+    expect((await callRoute(env, adminList, { url: '/v1/admin/events', headers: auth(a.token) })).body).toMatchObject([{ id: 'christmas' }, { id: 'halloween', lookBlocked: [{ name: 'Player' }, { name: 'Ghost' }, { uuid: 'd'.repeat(32) }] }])
 
     const d = await lookDelCall(env, a.token, p.user.uuid)
     expect((d.body as { lookBlocked: { uuid: string }[] }).lookBlocked.some((x) => x.uuid === p.user.uuid)).toBe(false)

@@ -1,5 +1,6 @@
 import { defineEventHandler, getHeader } from 'h3'
 import { authenticate } from '../../lib/auth'
+import { ensureChristmasBadges } from '../../lib/christmas'
 import { useCtx } from '../../lib/context'
 import { limit, readJson } from '../../lib/http'
 import { reportPresence } from '../../lib/playerevents'
@@ -16,5 +17,12 @@ export default defineEventHandler(async (event) => {
   limit(`presence:${auth.uuid}`, RULES.presenceUser)
   const body = await readJson(event, presenceBody)
   reportPresence(ctx, auth.user, body)
+  if (body.state !== 'offline') {
+    try {
+      ensureChristmasBadges(ctx, auth.uuid)
+    } catch (err) {
+      console.error('[trs-api] christmas badge grant failed', (err as Error).message)
+    }
+  }
   return { state: body.state, expiresInSec: body.state === 'offline' ? 0 : Math.round(ctx.config.limits.presenceTtlMs / 1000) }
 })

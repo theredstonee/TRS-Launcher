@@ -6141,3 +6141,74 @@ one attempt). Delivery log: last 50 per partner.
   and after ending it (the launcher refreshes `GET /v1/me/partner`).
 - `partner_member_invite { partner, rights, createdAt }` / `partner_member_removed { partner }` to the invited/removed
   player.
+
+## 45. Christmas 2026 (advent calendar, gift hunt, present swapping)
+
+Everything hangs on the event `christmas` (§32, seeded **off**). The **features** work only while the event is active for
+the player (globally on or the player is on the list). Period (Europe/Berlin): 1 Dec 2026 – 6 Jan 2027
+(`2027-01-06T23:00:00Z` = end of the badges, gift hunt and present sending); doors can be caught up for 7 more days
+(`2027-01-13T23:00:00Z`). Everything won stays forever. All routes accept a Bearer token (launcher, TRS Client) **or**
+the website session (cookie + `X-CSRF-Token` for changes, §24.1). Migration 54, event `christmas_updated`.
+
+### 45.1 Ids
+
+| what | ids |
+|---|---|
+| Profile badges | `christmas2026` (login in the period), `newyear2026` ("Dabei 2026" / "There in 2026", online or sending a `/v1/me` or presence heartbeat on 1 Jan 2027 00:00–00:30 Berlin), `giftHunter` (all 12 gifts), `adventFan` (door 17), `bootFiller` (door 6) |
+| Gifts (12) | `gift-web-1..4`, `gift-launcher-1..4`, `gift-client-1..4` (hints in the view) |
+| Stickers | `xmas_snowball` (1), `xmas_cinnamon_star` (4), `xmas_icicle` (7), `xmas_candlelight` (10), `xmas_punch` (13), `xmas_reindeer` (16), `xmas_penguin_hat` (20), `xmas_almost_there` (23) |
+| Emotes (§12) | `bell_jingle` (3), `cookie_bake` (8), `sled_ride` (14), `snow_angel` (18), `shooting_star` (21) |
+| Cape colours (transferable) | `xmas_fir_green` (2), `xmas_berry_red` (5), `xmas_gingerbread` (9), `xmas_moon_silver` (15), `xmas_gold_shine` (19) |
+| Big capes (animated, not transferable) | `xmas_lights` (door 12), `xmas_eve` (door 24), `xmas_star_bearer` (12 gifts) |
+| Cosmetics | `snow_cloud` (door 11, existing winter part, granted directly), `penguin_scarf` (door 22) |
+
+Capes and emotes are **reward items**: `unlock: "reward"`, `rewardOf: "christmas2026"` (§5.1, §11.6), listed while the
+event is active for you or once owned, not claimable, no codes. A part that isn't deployed yet (cape/cosmetic asset
+missing) is recorded as pending (`reward.available: false`) and granted automatically at the next API start.
+
+**Badges never appear in the in-game name chain:** `GET /v1/players` lookup (`badges`) and the Halloween view never list
+Christmas badges. They are only in `ChristmasView.badges`, `GET /v1/badges` (names + PNG) and the profile/website/launcher.
+
+### 45.2 Routes
+
+| route | answer |
+|---|---|
+| `GET /v1/me/christmas` | `ChristmasView` (below). Also grants `christmas2026` (and `newyear2026` in its window) like `GET /v1/me`. |
+| `POST /v1/me/christmas/doors/{n}` | `{ door, openedAt, reward: Reward }` – `404 door_unknown` (n outside 1–24), `403 event_inactive` (also after the catch-up period), `409 door_early` with `opensAt` in the error body, `409 door_opened`. Today's door is by Berlin calendar day; any earlier door can be caught up. |
+| `POST /v1/me/christmas/gifts/{id}` | `{ found: string[], count, complete, reward?: { badge: "giftHunter", cape: "xmas_star_bearer" } }` – `404 gift_unknown`, `403 event_inactive`, `429` (one per 2 s). Idempotent; `reward` only in the answer to the 12th find. |
+| `GET /v1/me/christmas/presents` | `{ received: Present[], sent: Present[], unwrapFrom, canUnwrap }` (newest 100 each; unopened received first). |
+| `POST /v1/me/christmas/presents` | body `{ to: uuid, kind: "sticker"\|"emote"\|"cape", item: string, paper: 0\|1\|2 }` → `201 Present` (the sender's view). The part **moves**: it is removed from the sender (an equipped cape/emote is taken off) and sits wrapped at the friend. Errors: `403 event_inactive`, `403 not_friends` (not a friend, blocked either way), `404 player_not_found`, `400 invalid_recipient` (yourself), `400 not_transferable` (only Christmas stickers, emotes and cape colours), `409 not_owned`, `409 recipient_owns`, `409 inbox_full` (30 unopened per friend). |
+| `POST /v1/me/christmas/presents/{id}/unwrap` | `{ present: Present, reward: Reward }` – only the recipient, from 24 Dec 00:00 Berlin: `404 present_not_found`, `409 too_early` (+ `opensAt`), `409 already_opened`, `409 item_unavailable`. Works after the event ended. |
+
+```json
+ChristmasView = {
+  "active": true,                       // features on for you and before endsAt
+  "doorsActive": true,                  // doors on for you and before catchUpEndsAt
+  "startsAt": "2026-11-30T23:00:00.000Z",
+  "endsAt": "2027-01-06T23:00:00.000Z",
+  "catchUpEndsAt": "2027-01-13T23:00:00.000Z",
+  "newYearAt": "2026-12-31T23:00:00.000Z",
+  "today": 2,                           // 0 before 1 Dec, max 24
+  "nextDoorAt": "2026-12-02T23:00:00.000Z",   // null once today = 24
+  "doors": [ { "door": 1, "big": false, "state": "open|today|locked|missed", "opensAt": "…", "openedAt": "…"|null, "reward": Reward|null } ],   // 24 entries, reward only once opened
+  "gifts": { "total": 12, "found": ["gift-web-1"], "hints": [ { "id": "gift-web-1", "place": "web|launcher|client", "hint": { "de": "…", "en": "…", "es": "…" } } ] },
+  "badges": ["christmas2026"],
+  "presents": { "unopened": 1, "unwrapFrom": "2026-12-23T23:00:00.000Z", "canUnwrap": false }
+}
+Reward  = { "kind": "sticker|emote|cape|badge|cosmetic", "id": "xmas_snowball", "name": { "de": "…", "en": "…", "es": "…" }, "transferable": true, "available": true }
+Present = { "id": "<24 hex>", "from": { "uuid", "name" }, "to": { "uuid", "name" }, "kind": "sticker|emote|cape",
+            "item": { "id", "name": Lang3 } | null,   // null for the recipient until unwrapped
+            "paper": 0, "createdAt": "…", "openedAt": "…"|null, "canUnwrap": false }
+```
+
+Rate limits: doors 30/min, gifts 1 per 2 s, presents (send + unwrap) 20/min per account.
+
+### 45.3 Events and data
+
+- `GET /v1/events/me`: `christmas_updated` + the whole `ChristmasView` (flat) after a door, a gift, a badge or a present
+  (sender, recipient and on unwrapping again the sender).
+- Public: `GET /v1/stickers` and `GET /v1/badges` also list the Christmas stickers/badges (PNG ×8, `…/{id}.png`, badge ids are
+  camel-case, e.g. `/v1/badges/giftHunter.png`).
+- Tables (migration 54): `advent_doors(uuid, door, opened_at, pending)`, `christmas_gifts(uuid, gift, found_at)`,
+  `christmas_presents(id, from_uuid, to_uuid, kind, item_id, paper, created_at, opened_at)`; 8 stickers, event `christmas`
+  (off). Art: `assets/christmas/{stickers,badges}` from `scripts/generate-christmas.mjs`.

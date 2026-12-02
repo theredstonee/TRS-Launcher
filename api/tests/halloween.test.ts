@@ -72,10 +72,10 @@ describe('migration 26: halloween 2026', () => {
     for (const t of ['user_badges', 'halloween_pumpkins', 'halloween_tricks', 'halloween_effects', 'stickers', 'user_stickers']) {
       expect(one(db, "SELECT 1 AS x FROM sqlite_master WHERE type = 'table' AND name = ?", t)).toBeDefined()
     }
-    expect(all<{ id: string }>(db, 'SELECT id FROM stickers ORDER BY sort').map((r) => r.id)).toEqual(STICKERS.map((s) => s.id))
+    expect(all<{ id: string }>(db, "SELECT id FROM stickers WHERE reward = 'halloween2026' ORDER BY sort").map((r) => r.id)).toEqual(STICKERS.map((s) => s.id))
     migrateHalloween2026(db)
     migrateHalloween2026(db)
-    expect(all(db, 'SELECT id FROM stickers')).toHaveLength(6)
+    expect(all(db, "SELECT id FROM stickers WHERE reward = 'halloween2026'")).toHaveLength(6)
     const sql = (n: string) => one<{ sql: string }>(db, "SELECT sql FROM sqlite_master WHERE name = ?", n)!.sql
     expect(sql('user_capes')).toContain("'reward'")
     expect(sql('user_cosmetics')).toContain("'reward'")

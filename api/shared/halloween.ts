@@ -193,7 +193,7 @@ export const TRICK_POOL: readonly { kind: RewardKind, id: string, name: Lang3 }[
 export const SOUR_ONE_IN = 4
 
 /** Belohnungs-Schlüssel → Event, solange dessen Belohnungen im Katalog gezeigt werden. */
-export const REWARD_EVENTS: Record<string, string> = { [HALLOWEEN_REWARD]: HALLOWEEN_EVENT, [HUNTER_REWARD]: HALLOWEEN_EVENT }
+export const REWARD_EVENTS: Record<string, string> = { [HALLOWEEN_REWARD]: HALLOWEEN_EVENT, [HUNTER_REWARD]: HALLOWEEN_EVENT, christmas2026: 'christmas' }
 
 /** Name eines Belohnungs-Teils (für Antworten), sonst `null`. */
 export function rewardName(kind: RewardKind, id: string): Lang3 | null {

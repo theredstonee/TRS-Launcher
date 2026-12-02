@@ -1,4 +1,5 @@
 import { randomInt } from 'node:crypto'
+import { CHRISTMAS_BADGES, CHRISTMAS_STICKERS, isChristmasSticker, type ChristmasBadgeId } from '../../shared/christmas'
 import {
   BADGES,
   HALLOWEEN_END_ISO,
@@ -141,7 +142,7 @@ export function ownsSticker(ctx: AppContext, uuid: string, id: string): boolean 
 }
 
 export function grantSticker(ctx: AppContext, uuid: string, id: string, source: 'reward' | 'admin'): boolean {
-  if (!isStickerId(id)) return false
+  if (!isStickerId(id) && !isChristmasSticker(id)) return false
   return run(
     ctx.db,
     'INSERT INTO user_stickers (uuid, sticker, source, granted_at) VALUES (?, ?, ?, ?) ON CONFLICT DO NOTHING',
@@ -151,7 +152,7 @@ export function grantSticker(ctx: AppContext, uuid: string, id: string, source: 
 
 /** Prüft einen Sticker für eine Chat-Nachricht: unbekannt oder nicht freigeschaltet → `403 sticker_locked`. */
 export function assertStickerUsable(ctx: AppContext, uuid: string, id: string): void {
-  if (!isStickerId(id) || !ownsSticker(ctx, uuid, id)) throw forbidden('sticker_locked', 'You have not unlocked this sticker')
+  if ((!isStickerId(id) && !isChristmasSticker(id)) || !ownsSticker(ctx, uuid, id)) throw forbidden('sticker_locked', 'You have not unlocked this sticker')
 }
 
 /** Bild-Datei eines Stickers/Abzeichens im Asset-Ordner (`stickers/<id>.png`, `badges/<id>.png`). */
@@ -174,12 +175,14 @@ export function badgeUrl(ctx: AppContext, id: string): string {
 
 /** `GET /v1/stickers` (öffentlich). */
 export function stickerList(ctx: AppContext): { stickers: { id: string, name: Lang3, url: string }[] } {
-  return { stickers: STICKERS.map((s) => ({ id: s.id, name: s.name, url: stickerUrl(ctx, s.id) })) }
+  return { stickers: [...STICKERS, ...CHRISTMAS_STICKERS].map((s) => ({ id: s.id, name: s.name, url: stickerUrl(ctx, s.id) })) }
 }
 
 /** `GET /v1/badges` (öffentlich): alle Profil-Abzeichen mit Namen und Bild. */
 export function badgeList(ctx: AppContext): { badges: { id: string, name: Lang3, url: string }[] } {
-  return { badges: (Object.keys(BADGES) as BadgeId[]).map((id) => ({ id, name: BADGES[id].name, url: badgeUrl(ctx, id) })) }
+  const halloween = (Object.keys(BADGES) as BadgeId[]).map((id) => ({ id: id as string, name: BADGES[id].name, url: badgeUrl(ctx, id) }))
+  const christmas = (Object.keys(CHRISTMAS_BADGES) as ChristmasBadgeId[]).map((id) => ({ id: id as string, name: CHRISTMAS_BADGES[id].name, url: badgeUrl(ctx, id) }))
+  return { badges: [...halloween, ...christmas] }
 }
 
 // ---------------------------------------------------------------- Sicht

@@ -870,3 +870,13 @@ export const pushPendingQuery = z.strictObject({
 
 /** `PUT /v1/me/halloween/effects`: dürfen andere TRS-Spieler meine Spuk-Effekte sehen? */
 export const halloweenEffectsBody = z.strictObject({ hits: z.boolean(), trail: z.boolean() })
+
+// ---------------------------------------------------------------- Weihnachten 2026 (§45)
+
+/** `POST /v1/me/christmas/presents`: Teil an einen Freund verschenken. */
+export const christmasPresentBody = z.strictObject({
+  to: uuidSchema,
+  kind: z.enum(['sticker', 'emote', 'cape']),
+  item: z.string().min(1).max(48),
+  paper: z.number().int().min(0).max(2),
+})

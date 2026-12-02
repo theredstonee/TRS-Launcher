@@ -319,6 +319,13 @@ export const RULES = {
   halloweenPublicIp: { limit: 600, windowMs: MIN },
   /** Owner-ausgelöster Schreck (Part C): bremst die Auslöse-Knöpfe. */
   halloweenScareOwner: { limit: 30, windowMs: MIN },
+  // ------------------------------------------------ Weihnachten 2026 (§45)
+  /** Türchen öffnen. */
+  christmasDoorUser: { limit: 30, windowMs: MIN },
+  /** Geschenk melden: höchstens eines je 2 s und Konto. */
+  christmasGiftUser: { limit: 1, windowMs: 2000 },
+  /** Wichteln: Geschenke senden und auspacken. */
+  christmasPresentUser: { limit: 20, windowMs: MIN },
   /** Private MiyakoMC-Routen (Part A): Intro-Flag und Bündel, je Konto. */
   miyakoUser: { limit: 60, windowMs: MIN },
   // ---- Empfohlene Modpacks (§37)

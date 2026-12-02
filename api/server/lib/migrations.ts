@@ -1148,7 +1148,53 @@ CREATE TABLE IF NOT EXISTS craftinghosting_admin (
     version: 53,
     run: migratePartners3,
   },
+  {
+    // Weihnachten 2026 (§45): Event christmas (aus), Türchen, Geschenke-Suche, Wichteln, 8 Sticker. Idempotent.
+    version: 54,
+    run: migrateChristmas2026,
+  },
 ]
+
+/** Migration 54 (siehe oben). Exportiert für den Idempotenz-Test. */
+export function migrateChristmas2026(db: DatabaseSync): void {
+  db.exec(`
+CREATE TABLE IF NOT EXISTS advent_doors (
+  uuid TEXT NOT NULL REFERENCES users(uuid) ON DELETE CASCADE,
+  door INTEGER NOT NULL CHECK (door BETWEEN 1 AND 24),
+  opened_at INTEGER NOT NULL,
+  pending INTEGER NOT NULL DEFAULT 0 CHECK (pending IN (0, 1)),
+  PRIMARY KEY (uuid, door)
+);
+CREATE TABLE IF NOT EXISTS christmas_gifts (
+  uuid TEXT NOT NULL REFERENCES users(uuid) ON DELETE CASCADE,
+  gift TEXT NOT NULL CHECK (length(gift) BETWEEN 1 AND 32),
+  found_at INTEGER NOT NULL,
+  PRIMARY KEY (uuid, gift)
+);
+CREATE TABLE IF NOT EXISTS christmas_presents (
+  id TEXT PRIMARY KEY CHECK (length(id) BETWEEN 8 AND 40),
+  from_uuid TEXT NOT NULL REFERENCES users(uuid) ON DELETE CASCADE,
+  to_uuid TEXT NOT NULL REFERENCES users(uuid) ON DELETE CASCADE,
+  kind TEXT NOT NULL CHECK (kind IN ('sticker', 'emote', 'cape')),
+  item_id TEXT NOT NULL CHECK (length(item_id) BETWEEN 1 AND 48),
+  paper INTEGER NOT NULL DEFAULT 0 CHECK (paper BETWEEN 0 AND 2),
+  created_at INTEGER NOT NULL,
+  opened_at INTEGER
+);
+CREATE INDEX IF NOT EXISTS christmas_presents_to ON christmas_presents(to_uuid, opened_at);
+CREATE INDEX IF NOT EXISTS christmas_presents_from ON christmas_presents(from_uuid);
+INSERT OR IGNORE INTO stickers (id, reward, sort) VALUES
+  ('xmas_snowball', 'christmas2026', 10),
+  ('xmas_cinnamon_star', 'christmas2026', 11),
+  ('xmas_icicle', 'christmas2026', 12),
+  ('xmas_candlelight', 'christmas2026', 13),
+  ('xmas_punch', 'christmas2026', 14),
+  ('xmas_reindeer', 'christmas2026', 15),
+  ('xmas_penguin_hat', 'christmas2026', 16),
+  ('xmas_almost_there', 'christmas2026', 17);
+INSERT OR IGNORE INTO events (id, enabled) VALUES ('christmas', 0);
+`)
+}
 
 /** Migration 53 (siehe oben). Exportiert für den Idempotenz-Test. */
 export function migratePartners3(db: DatabaseSync): void {

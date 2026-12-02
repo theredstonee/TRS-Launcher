@@ -121,6 +121,7 @@ export default defineNuxtConfig({
       { baseName: 'circuits', dir: '../assets/circuits', pattern: '*.json' },
       // Halloween 2026 (§36): Sticker- und Abzeichen-Bilder (stickers/<id>.png, badges/<id>.png)
       { baseName: 'halloween', dir: '../assets/halloween' },
+      { baseName: 'christmas', dir: '../assets/christmas' },
       // Pitch-Präsentation (§38): nur über geheime Links /pitch/<token> (nie in public/), scripts/pitch-import.mjs
       { baseName: 'pitch', dir: '../assets/pitch' },
       // WebP-Dekoder für Chat-Bilder (libwebp als Wasm, Apache-2.0)

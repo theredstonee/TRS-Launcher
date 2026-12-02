@@ -10,7 +10,9 @@ import { seedBuiltins, type BuiltinCape } from '../lib/capes'
 import { syncAllCreatorPets } from '../lib/creator-pet'
 import { seedBuiltinCosmetics, seedEmotes, type AnyBuiltinCosmetic } from '../lib/cosmetics'
 import { sha256Hex } from '../lib/ids'
+import { grantPendingChristmasRewards } from '../lib/christmas'
 import { artKey, grantPendingHalloweenRewards } from '../lib/halloween'
+import { CHRISTMAS_BADGE_IDS, CHRISTMAS_STICKER_IDS } from '../../shared/christmas'
 import { BADGE_IDS, STICKER_IDS } from '../../shared/halloween'
 import { loadPrivateCapes, loadPrivateCosmetics, loadPrivateTemplates, mergeBuiltins, privateAssetsAvailable } from '../lib/private-assets'
 import { ConfigError, loadConfig, type Config } from '../lib/config'
@@ -92,6 +94,7 @@ export default defineNitroPlugin((nitroApp) => {
   const circuitAssets = assets('circuits')
   // Halloween 2026 (§36): Sticker- und Abzeichen-Bilder (vom Generator, scripts/generate-halloween.mjs).
   const halloweenAssets = assets('halloween')
+  const christmasAssets = assets('christmas')
   // WebP-Dekoder (libwebp als Wasm) aus den Server-Assets – im Bundle, ohne node_modules-Pfade.
   const codecAssets = assets('codecs')
   setWebpWasmLoader(async () => {
@@ -200,6 +203,16 @@ export default defineNitroPlugin((nitroApp) => {
         else warn(`assets/halloween/${key} not found`)
       }
     }
+    for (const [kind, ids] of [['stickers', CHRISTMAS_STICKER_IDS], ['badges', CHRISTMAS_BADGE_IDS]] as const) {
+      for (const id of ids) {
+        const key = artKey(kind, id)
+        const png = await christmasAssets.file(key)
+        if (png) ctx.halloweenArt.set(key, { png, sha256: sha256Hex(png) })
+        else warn(`assets/christmas/${key} not found`)
+      }
+    }
+    const advent = grantPendingChristmasRewards(ctx)
+    if (advent > 0) console.info(`[trs-api] granted ${advent} pending christmas rewards`)
     const hunters = grantPendingHalloweenRewards(ctx)
     if (hunters > 0) console.info(`[trs-api] granted ${hunters} pending halloween hunter capes`)
     // Erfolge (§31): Belohnungen nachreichen, deren Teil es jetzt gibt (z. B. neu im Katalog).

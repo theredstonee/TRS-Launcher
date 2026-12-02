@@ -1,6 +1,9 @@
+import { CHRISTMAS_BADGE_IDS } from '../../shared/christmas'
 import { HALLOWEEN_END_MS, HALLOWEEN_EVENT } from '../../shared/halloween'
 import type { AppContext } from './context'
 import { all, one, placeholders } from './db'
+
+const NOT_CHRISTMAS = `badge NOT IN (${placeholders(CHRISTMAS_BADGE_IDS.length)})`
 
 /**
  * Profil-Abzeichen und Spuk-Effekte für den Spieler-Lookup (§4.1, §36) – getrennt von halloween.ts, damit lookup.ts
@@ -14,9 +17,22 @@ export interface BadgeFx {
   fx: FxKind[]
 }
 
-/** Profil-Abzeichen eines Kontos (älteste zuerst) – ohne Privatsphäre-Regel. */
+/** Halloween-Abzeichen eines Kontos (älteste zuerst) – ohne Privatsphäre-Regel; Weihnachts-Abzeichen nie. */
 export function badgesOf(ctx: AppContext, uuid: string): string[] {
-  return all<{ badge: string }>(ctx.db, 'SELECT badge FROM user_badges WHERE uuid = ? ORDER BY granted_at, badge', uuid).map((r) => r.badge)
+  return all<{ badge: string }>(
+    ctx.db,
+    `SELECT badge FROM user_badges WHERE uuid = ? AND ${NOT_CHRISTMAS} ORDER BY granted_at, badge`,
+    uuid, ...CHRISTMAS_BADGE_IDS,
+  ).map((r) => r.badge)
+}
+
+/** Weihnachts-Abzeichen eines Kontos (nur Profil, Website, Launcher – nie in der Namenskette). */
+export function christmasBadgesOf(ctx: AppContext, uuid: string): string[] {
+  return all<{ badge: string }>(
+    ctx.db,
+    `SELECT badge FROM user_badges WHERE uuid = ? AND badge IN (${placeholders(CHRISTMAS_BADGE_IDS.length)}) ORDER BY granted_at, badge`,
+    uuid, ...CHRISTMAS_BADGE_IDS,
+  ).map((r) => r.badge)
 }
 
 /** Laufen die Halloween-Funktionen gerade für `uuid` (Event aktiv UND vor dem Ende)? */
@@ -52,8 +68,8 @@ export function badgeFxFor(
   const show = new Map(subjects.map((s) => [s.uuid, s.uuid === viewer || s.show_badge === 1]))
   for (const r of all<{ uuid: string, badge: string }>(
     ctx.db,
-    `SELECT uuid, badge FROM user_badges WHERE uuid IN (${placeholders(uuids.length)}) ORDER BY granted_at, badge`,
-    ...uuids,
+    `SELECT uuid, badge FROM user_badges WHERE uuid IN (${placeholders(uuids.length)}) AND ${NOT_CHRISTMAS} ORDER BY granted_at, badge`,
+    ...uuids, ...CHRISTMAS_BADGE_IDS,
   )) {
     if (show.get(r.uuid)) out.get(r.uuid)!.badges.push(r.badge)
   }

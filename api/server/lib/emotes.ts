@@ -33,6 +33,12 @@ export const EMOTES: readonly EmoteDef[] = [
   { id: 'ghost_float', name: 'Spuk-Schweben', unlock: 'admin', reward: 'halloween2026', durationMs: 4000, loop: true },
   { id: 'zombie_walk', name: 'Zombie-Gang', unlock: 'admin', reward: 'halloween2026', durationMs: 5000, loop: true },
   { id: 'moon_howl', name: 'Mondheulen', unlock: 'admin', reward: 'halloween2026', durationMs: 3000, loop: false },
+  // Weihnachten 2026 (§45): nur über den Adventskalender.
+  { id: 'bell_jingle', name: 'Glöckchen', unlock: 'admin', reward: 'christmas2026', durationMs: 3000, loop: false },
+  { id: 'cookie_bake', name: 'Plätzchen backen', unlock: 'admin', reward: 'christmas2026', durationMs: 5000, loop: true },
+  { id: 'sled_ride', name: 'Schlittenfahrt', unlock: 'admin', reward: 'christmas2026', durationMs: 5000, loop: true },
+  { id: 'snow_angel', name: 'Schneeengel', unlock: 'admin', reward: 'christmas2026', durationMs: 4000, loop: false },
+  { id: 'shooting_star', name: 'Sternschnuppe', unlock: 'admin', reward: 'christmas2026', durationMs: 3500, loop: false },
 ]
 
 export const EMOTE_BY_ID: ReadonlyMap<string, EmoteDef> = new Map(EMOTES.map((e) => [e.id, e]))
