@@ -239,7 +239,11 @@ class ChristmasTest {
 		assertTrue(c.fills > 0);
 		Fireworks fw = Fireworks.shared();
 		fw.clear();
-		for (int i = 0; i < 400; i++) fw.draw(c, 427, 240, true, 0.05f);
+		int[] px = new int[427 * 240];
+		for (int i = 0; i < 400; i++) {
+			fw.advance(0.05f, 427, 240, true);
+			fw.paint(px, 427, 240);
+		}
 		assertTrue(fw.bursts() > 0);
 		fw.clear();
 	}

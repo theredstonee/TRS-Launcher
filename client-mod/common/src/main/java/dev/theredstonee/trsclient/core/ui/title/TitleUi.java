@@ -448,7 +448,6 @@ public final class TitleUi extends UiScreen {
 		} else if (t.christmas) {
 			if (sceneEnabled) {
 				dev.theredstonee.trsclient.core.ui.christmas.ChristmasScene.shared().draw(bg, width, height, animated);
-				fireworks(bg, width, height, animated);
 			} else {
 				bg.fill(0, 0, width, height, t.background);
 			}
@@ -525,16 +524,6 @@ public final class TitleUi extends UiScreen {
 		frames++;
 		uiMicros = frames == 1 ? micros : uiMicros + (micros - uiMicros) * 0.05f;
 		frameMs = frames == 1 ? dt * 1000f : frameMs + (dt * 1000f - frameMs) * 0.05f;
-	}
-
-	private static void fireworks(Canvas c, int width, int height, boolean animated) {
-		dev.theredstonee.trsclient.core.module.ChristmasModules m = dev.theredstonee.trsclient.core.christmas.ChristmasOverlay.modules();
-		dev.theredstonee.trsclient.core.ui.christmas.Fireworks fw = dev.theredstonee.trsclient.core.ui.christmas.Fireworks.shared();
-		boolean on = dev.theredstonee.trsclient.core.ui.christmas.Fireworks.forced
-				|| (m != null && m.fireworksOn() && dev.theredstonee.trsclient.core.christmas.Christmas.midnightWindow(
-						dev.theredstonee.trsclient.core.christmas.Christmas.now()));
-		if (!animated) return;
-		if (on || fw.any()) fw.draw(c, width, height, on);
 	}
 
 	private void setReserved(int index, int[] r) {

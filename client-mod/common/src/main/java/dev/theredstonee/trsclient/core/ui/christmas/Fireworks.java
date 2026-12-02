@@ -1,7 +1,8 @@
 package dev.theredstonee.trsclient.core.ui.christmas;
 
-import dev.theredstonee.trsclient.core.ui.Canvas;
-import dev.theredstonee.trsclient.core.ui.ColorMath;
+import dev.theredstonee.trsclient.core.christmas.Christmas;
+import dev.theredstonee.trsclient.core.christmas.ChristmasOverlay;
+import dev.theredstonee.trsclient.core.module.ChristmasModules;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -15,6 +16,12 @@ public final class Fireworks {
 
 	public static Fireworks shared() {
 		return SHARED;
+	}
+
+	public static boolean wanted() {
+		if (forced) return true;
+		ChristmasModules m = ChristmasOverlay.modules();
+		return m != null && m.fireworksOn() && Christmas.midnightWindow(Christmas.now());
 	}
 
 	private static final class Rocket {
@@ -37,7 +44,6 @@ public final class Fireworks {
 	private final List<Rocket> rockets = new ArrayList<Rocket>();
 	private final List<Spark> sparks = new ArrayList<Spark>();
 	private final Random random = new Random(2027);
-	private long last;
 	private float nextShot;
 	private int bursts;
 
@@ -45,19 +51,17 @@ public final class Fireworks {
 		return bursts;
 	}
 
+	public String info() {
+		return "Raketen " + rockets.size() + ", Funken " + sparks.size() + ", Zuendungen " + bursts + (rockets.isEmpty() ? "" : ", y " + rockets.get(0).y + "/" + rockets.get(0).goal);
+	}
+
 	public boolean any() {
 		return !rockets.isEmpty() || !sparks.isEmpty();
 	}
 
-	public void draw(Canvas c, int width, int height, boolean launching) {
-		long now = System.nanoTime();
-		float dt = last == 0 ? 0.05f : Math.min(0.1f, (now - last) / 1e9f);
-		last = now;
-		draw(c, width, height, launching, dt);
-	}
-
-	public void draw(Canvas c, int width, int height, boolean launching, float dt) {
+	public void advance(float dt, int width, int height, boolean launching) {
 		float scale = height / 180f;
+		dt = Math.min(dt, 0.2f);
 		nextShot -= dt;
 		if (launching && nextShot <= 0 && rockets.size() < 6) {
 			shoot(width, height, 0.1f + random.nextFloat() * 0.8f);
@@ -66,9 +70,8 @@ public final class Fireworks {
 		for (int i = rockets.size() - 1; i >= 0; i--) {
 			Rocket r = rockets.get(i);
 			r.y += r.vy * dt * scale;
-			c.fill(Math.round(r.x), Math.round(r.y), Math.round(r.x) + 1, Math.round(r.y) + 3, 0xFFFFE3A0);
 			if (r.y < r.goal) {
-				burst(r, scale);
+				burst(r);
 				rockets.remove(i);
 			}
 		}
@@ -78,12 +81,32 @@ public final class Fireworks {
 			s.y += s.vy * dt * scale;
 			s.vy += 22f * dt;
 			s.life -= dt * 0.7f;
-			if (s.life <= 0) {
-				sparks.remove(i);
-				continue;
+			if (s.life <= 0) sparks.remove(i);
+		}
+	}
+
+	public void paint(int[] px, int width, int height) {
+		int size = Math.max(1, Math.round(height / 180f));
+		for (Rocket r : rockets) put(px, width, height, Math.round(r.x), Math.round(r.y), size, 4 * size, 0xFFFFE3A0, 1f);
+		for (Spark s : sparks) {
+			float alpha = Math.min(1f, s.life * 1.3f);
+			int x = Math.round(s.x);
+			int y = Math.round(s.y);
+			put(px, width, height, x - size, y - size, 4 * size, 4 * size, s.color, alpha * 0.22f);
+			put(px, width, height, x, y, 2 * size, 2 * size, s.color, alpha);
+		}
+	}
+
+	private static void put(int[] px, int w, int h, int x, int y, int sw, int sh, int color, float alpha) {
+		int a = Math.round(alpha * 256);
+		for (int yy = Math.max(0, y); yy < Math.min(h, y + sh); yy++) {
+			for (int xx = Math.max(0, x); xx < Math.min(w, x + sw); xx++) {
+				int d = px[yy * w + xx];
+				int rr = (((d >> 16) & 255) * (256 - a) + ((color >> 16) & 255) * a) >> 8;
+				int gg = (((d >> 8) & 255) * (256 - a) + ((color >> 8) & 255) * a) >> 8;
+				int bb = ((d & 255) * (256 - a) + (color & 255) * a) >> 8;
+				px[yy * w + xx] = 0xFF000000 | (rr << 16) | (gg << 8) | bb;
 			}
-			int px = Math.max(1, Math.round(scale));
-			c.fill(Math.round(s.x), Math.round(s.y), Math.round(s.x) + px, Math.round(s.y) + px, ColorMath.fade(s.color, Math.min(1f, s.life * 1.2f)));
 		}
 	}
 
@@ -97,7 +120,7 @@ public final class Fireworks {
 		rockets.add(r);
 	}
 
-	private void burst(Rocket r, float scale) {
+	private void burst(Rocket r) {
 		bursts++;
 		for (int k = 0; k < 44; k++) {
 			double a = k / 44.0 * 6.283;
@@ -116,7 +139,6 @@ public final class Fireworks {
 	public void clear() {
 		rockets.clear();
 		sparks.clear();
-		last = 0;
 		nextShot = 0;
 	}
 }

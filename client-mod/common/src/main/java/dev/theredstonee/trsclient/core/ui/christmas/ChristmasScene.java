@@ -116,7 +116,7 @@ public final class ChristmasScene {
 		advance(start, animated);
 		if (dirty) {
 			dirty = false;
-			compose(animated ? seconds : 1.35);
+			compose(animated ? seconds : 1.35, animated);
 			Textures.Store store = Textures.store();
 			texture = store != null && c.images() ? store.upload(textureName, cols, rows, frame) : null;
 		}
@@ -448,7 +448,9 @@ public final class ChristmasScene {
 		t[i] = 0xFF000000 | (rr << 16) | (gg << 8) | bb;
 	}
 
-	private void compose(double t) {
+	private double lastFirework;
+
+	private void compose(double t, boolean animated) {
 		System.arraycopy(bg, 0, frame, 0, bg.length);
 		for (Star s : stars) if (s.big) pix(frame, s.x, s.y, 0xFFFFFFFF, (float) (.5 + .5 * Math.sin(t * 2 + s.phase)));
 		double fl = .5 + .5 * Math.sin(t * 5) * Math.sin(t * 3.1);
@@ -480,6 +482,14 @@ public final class ChristmasScene {
 		for (Bulb b : wireBulbs) bulb(b, t, 2.4, sz);
 		double ph = t % 26;
 		if (ph < 13) cart(-sc(30) + ph / 13 * (cols + sc(60)));
+		Fireworks fw = Fireworks.shared();
+		boolean launching = animated && Fireworks.wanted();
+		if (animated) {
+			float dt = lastFirework == 0 ? 0.08f : (float) Math.max(0, Math.min(0.2, t - lastFirework));
+			lastFirework = t;
+			fw.advance(dt, cols, rows, launching);
+		}
+		if (launching || fw.any()) fw.paint(frame, cols, rows);
 		for (Flake f : flakes) {
 			double y = (f.y + t * f.speed) % rows;
 			double x = (f.x + Math.sin(y * .05 / u + f.phase) * 3 * u + cols) % cols;

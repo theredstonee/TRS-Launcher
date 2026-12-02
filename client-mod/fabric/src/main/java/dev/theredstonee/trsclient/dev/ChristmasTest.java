@@ -96,6 +96,7 @@ public final class ChristmasTest {
 				return;
 			case 3:
 				shot(mc, "title-fireworks");
+				log("Feuerwerk: " + Fireworks.shared().info() + ", gewollt " + Fireworks.wanted());
 				Fireworks.forced = false;
 				Mc.setScreen(christmasMenu(new TrsTitleScreen()));
 				phase++;
