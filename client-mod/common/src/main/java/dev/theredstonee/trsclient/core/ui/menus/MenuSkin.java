@@ -194,6 +194,10 @@ public final class MenuSkin {
 			NightScene.shared().draw(c, width, height, animated);
 			return;
 		}
+		if (Theme.get().christmas) {
+			dev.theredstonee.trsclient.core.ui.christmas.ChristmasScene.shared().draw(c, width, height, animated);
+			return;
+		}
 		if (winter()) {
 			WinterScene.shared().draw(c, width, height, animated);
 			return;
@@ -231,7 +235,12 @@ public final class MenuSkin {
 		}
 		c.fill(0, 0, width, h, barFill(t, inWorld));
 		c.fill(0, 0, width, 1, ColorMath.withAlpha(bevelLight(t), 0x60));
-		Redstone.dustH(c, 0, width, h - 2, ColorMath.lerp(t.dustOff, t.dustOn, 0.8f), 0.7f);
+		if (t.christmas) {
+			dev.theredstonee.trsclient.core.ui.christmas.ChristmasLook.string(c, 0, width, h - 4, seconds(),
+					dev.theredstonee.trsclient.core.menus.MenuStyle.animated());
+		} else {
+			Redstone.dustH(c, 0, width, h - 2, ColorMath.lerp(t.dustOff, t.dustOn, 0.8f), 0.7f);
+		}
 		logo(c, 8, (h - PixelFont.HEIGHT * 2) / 2, 2, 1f);
 	}
 
@@ -314,6 +323,11 @@ public final class MenuSkin {
 		boolean hot = hover && active;
 		if (t.halloween) {
 			HalloweenLook.vanillaButton(c, x, y, w, h, hot, active);
+			return;
+		}
+		if (t.christmas) {
+			dev.theredstonee.trsclient.core.ui.christmas.ChristmasLook.lamp(c, x, y, w, h, hot ? 1f : (active ? 0f : -0.0f), 0f, false);
+			if (!active) c.fill(x + 1, y + 1, x + w - 1, y + h - 1, 0x80000000);
 			return;
 		}
 		if (t.winter) {
@@ -625,6 +639,10 @@ public final class MenuSkin {
 		int pw = Math.min(width - 16, Math.max(220, Math.max(c.textWidth(title), c.textWidth(detail == null ? "" : detail)) + 40));
 		int ph = blockH + 20;
 		Redstone.window(c, cx - pw / 2, top - 10, pw, ph);
+		if (t.christmas) {
+			dev.theredstonee.trsclient.core.ui.christmas.ChristmasLook.string(c, cx - pw / 2 + 4, cx + pw / 2 - 4, top - 8, time,
+					dev.theredstonee.trsclient.core.menus.MenuStyle.animated());
+		}
 		logo(c, cx - logoW / 2, top, scale, 1f);
 		int y = top + PixelFont.HEIGHT * scale + 12;
 		if (title != null && !title.isEmpty()) {

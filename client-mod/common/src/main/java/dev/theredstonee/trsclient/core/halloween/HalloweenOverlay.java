@@ -39,6 +39,7 @@ public final class HalloweenOverlay {
 	 * – dann nur Toasts.
 	 */
 	public static void afterScreen(Canvas c, Hits hits, int width, int height, int mouseX, int mouseY, boolean overlay) {
+		dev.theredstonee.trsclient.core.christmas.ChristmasOverlay.poll();
 		if (Halloween.lookActive()) {
 			if (!overlay) HorrorLayer.draw(c, width, height, false);
 			infoOnce();
@@ -49,6 +50,7 @@ public final class HalloweenOverlay {
 
 	/** Im HUD (in der Welt): Toasts (Kürbisse findet man in Menüs, der Toast läuft weiter). */
 	public static void hud(Canvas c, int width, int height) {
+		dev.theredstonee.trsclient.core.christmas.ChristmasOverlay.poll();
 		if (Halloween.lookActive()) infoOnce();
 		HalloweenToast.draw(c, width, height);
 	}

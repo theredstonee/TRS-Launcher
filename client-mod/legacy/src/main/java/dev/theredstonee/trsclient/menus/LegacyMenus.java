@@ -344,6 +344,7 @@ public final class LegacyMenus {
 				// Schnell verbinden: was gerade passiert, wenn es länger als 1 s dauert.
 				String detail = s instanceof GuiConnecting ? dev.theredstonee.trsclient.core.connect.FastConnect.STATUS.line() : null;
 				MenuSkin.loading(c, s.width, s.height, title, detail, -1f, false, bottom < 0 ? -1 : top, bottom);
+				dev.theredstonee.trsclient.core.christmas.ChristmasOverlay.vanilla(c, dev.theredstonee.trsclient.core.christmas.Gifts.CLIENT_LOADING, s.width - 16, s.height - 16, mouseX, mouseY);
 			} else if (listScreen(s)) {
 				// Die Liste (GuiSlot) übermalt alles mit Erde – Kopf- und Fußleiste im Stil neu zeichnen.
 				if (k == MenuStyle.Kind.MULTIPLAYER && s instanceof GuiMultiplayer) pingLabels((GuiMultiplayer) s, c);
