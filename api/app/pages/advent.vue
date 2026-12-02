@@ -182,7 +182,7 @@ watch(() => xm.account.value?.uuid, () => void loadPresents())
   <div class="xm-page mx-auto max-w-6xl px-4 pt-14 pb-10 sm:px-6" :style="{ '--xm-holz': wood, '--xm-tuer': doorWood }">
     <header>
       <p class="text-xs font-semibold tracking-[0.2em] text-lamp-300 uppercase">{{ t.eyebrow }}</p>
-      <h1 class="display mt-2 text-5xl leading-tight text-base-50">{{ t.title }}</h1>
+      <h1 class="display mt-2 text-3xl leading-tight break-words sm:text-5xl text-base-50">{{ t.title }}</h1>
       <p class="mt-3 max-w-2xl text-lg text-base-400">{{ t.lead }}</p>
     </header>
 

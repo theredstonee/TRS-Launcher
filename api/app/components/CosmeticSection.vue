@@ -21,7 +21,7 @@ const { lang, m, fill } = useLang()
 
 const unlockLabel = (c: SiteHat) =>
   c.unlock === 'reward'
-    ? m.value.cosmetics.halloweenReward
+    ? (c.rewardOf === 'christmas2026' ? m.value.cosmetics.christmasReward : m.value.cosmetics.halloweenReward)
     : c.unlock === 'event'
       ? m.value.cosmetics.halloween
       : c.achievement
