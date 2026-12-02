@@ -282,6 +282,7 @@ onBeforeUnmount(() => void backListener?.unregister())
     <CurseForgeBlockedDialog v-if="curseforge.blockedFor" :key="curseforge.blockedFor" :instance-id="curseforge.blockedFor" @close="curseforge.closeBlocked()" />
     <!-- Halloween 2026: Mondnacht-Atmosphäre über jeder Seite, nur solange das Event läuft. -->
     <HalloweenAtmosphere v-if="events.lookHalloween && !isBig" />
+    <ChristmasSnow v-if="events.lookChristmas && !isBig" />
     <StartIntroHint v-if="!isBig" />
     <MinigamesLaunchMinigame v-if="!isBig" />
     <ToastHost />
