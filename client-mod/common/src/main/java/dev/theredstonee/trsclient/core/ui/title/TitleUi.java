@@ -178,6 +178,19 @@ public final class TitleUi extends UiScreen {
 				return h.openClips();
 			}
 		});
+		if (dev.theredstonee.trsclient.core.christmas.Christmas.active()) {
+			sideLamp("advent", "gift", null, new Area() {
+				@Override
+				public boolean open() {
+					dev.theredstonee.trsclient.core.christmas.ChristmasService service = dev.theredstonee.trsclient.core.christmas.ChristmasService.get();
+					service.ensure();
+					int door = service.nextDoor();
+					if (door > 0) service.openDoor(door);
+					else notice(I18n.tr(service.state() == null ? "christmas.error.offline" : "christmas.title.doorNone"));
+					return true;
+				}
+			});
+		}
 		sideLamp("trsSettings", "gear", null, new Area() {
 			@Override
 			public boolean open() {
@@ -432,6 +445,12 @@ public final class TitleUi extends UiScreen {
 			// Halloween: die Mondnacht (Standbild ohne Animation), leichter Schleier zu den Rändern wie .veil.
 			if (sceneEnabled) NightScene.shared().draw(bg, width, height, animated);
 			else bg.fill(0, 0, width, height, HalloweenPalette.NIGHT);
+		} else if (t.christmas) {
+			if (sceneEnabled) {
+				dev.theredstonee.trsclient.core.ui.christmas.ChristmasScene.shared().draw(bg, width, height, animated);
+			} else {
+				bg.fill(0, 0, width, height, t.background);
+			}
 		} else if (t.winter) {
 			if (sceneEnabled) WinterScene.shared().draw(bg, width, height, animated);
 			else bg.fill(0, 0, width, height, t.background);
@@ -756,9 +775,14 @@ public final class TitleUi extends UiScreen {
 			Lamp l = side.get(i);
 			float lit = lampLit(l);
 			int dy = l.flash > 0.45f ? 1 : 0;
-			Redstone.lamp(c, l.x, l.y + dy, l.w, l.h, lit, l.flash);
+			if (t.christmas && "advent".equals(l.id)) {
+				dev.theredstonee.trsclient.core.ui.christmas.ChristmasLook.lamp(c, l.x, l.y + dy, l.w, l.h, lit, l.flash, true);
+			} else {
+				Redstone.lamp(c, l.x, l.y + dy, l.w, l.h, lit, l.flash);
+			}
 			int iconColor = lit > 0.5f ? t.lampTextLit : t.lampText;
 			boolean isNew = isNew(l.newId)
+					|| ("advent".equals(l.id) && dev.theredstonee.trsclient.core.christmas.ChristmasService.get().nextDoor() > 0)
 					|| ((NewSince.MENU_SOCIAL.equals(l.newId) || NewSince.MENU_WARDROBE.equals(l.newId)) && unseenOffers())
 					|| (NewSince.MENU_WARDROBE.equals(l.newId) && (isNew(NewSince.WARDROBE_COSMETICS) || isNew(NewSince.WARDROBE_COMPANION)));
 			if (sideMode == SIDE_FULL) {
@@ -1149,6 +1173,8 @@ public final class TitleUi extends UiScreen {
 		// Halloween: Kürbis „client-title“ gleich neben der Versionszeile (Kürbis-Suche). Hängt am Event (Funktion), nicht
 		// am Look – auch mit „Event-Design“ aus bleibt er im normalen Titelbild auffindbar (draw prüft Halloween.active()).
 		dev.theredstonee.trsclient.core.halloween.Pumpkins.draw(c, hits, dev.theredstonee.trsclient.core.halloween.Pumpkins.CLIENT_TITLE,
+				4 + c.textWidth(version) + 10, height - 7, mx, my);
+		dev.theredstonee.trsclient.core.christmas.Gifts.draw(c, hits, dev.theredstonee.trsclient.core.christmas.Gifts.CLIENT_TITLE,
 				4 + c.textWidth(version) + 10, height - 7, mx, my);
 		boolean hover = inside(mx, my, lx - 10, height - 12, cw + 10, 12);
 		boolean on = hover || focus == linkIndex();

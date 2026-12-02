@@ -1,0 +1,10 @@
+{
+  "status": 409,
+  "body": {
+    "error": {
+      "code": "door_early",
+      "message": "Door 3 opens on 12/3",
+      "opensAt": "2026-12-02T23:00:00.000Z"
+    }
+  }
+}

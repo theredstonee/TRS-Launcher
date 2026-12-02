@@ -16,6 +16,9 @@ public final class HalloweenToast {
 	public static final String PUMPKIN = "pumpkin";
 	public static final String HUNTER = "pk8";
 	public static final String GHOST = "ghost";
+	public static final String GIFT = "xmas:gift";
+	public static final String STAR = "xmas:star";
+	public static final String BELL = "xmas:bell";
 	static final long SHOW_MS = 3200L;
 	static final long IN_MS = 220L;
 	static final long OUT_MS = 300L;
@@ -87,14 +90,16 @@ public final class HalloweenToast {
 					: dev.theredstonee.trsclient.core.ui.Paint.wrap(c, t.text, w - 32);
 			int h = lines.size() > 1 ? HEIGHT + 10 : HEIGHT;
 			int x = width - w - 6 + Math.round((1 - vis) * (w + 10));
-			panel(c, x, y, w, h, vis);
-			Sprites.Sprite s = Sprites.get(t.sprite);
+			boolean xmas = t.sprite.startsWith("xmas:");
+			if (xmas) dev.theredstonee.trsclient.core.ui.christmas.ChristmasLook.toastPanel(c, x, y, w, h, vis);
+			else panel(c, x, y, w, h, vis);
+			Sprites.Sprite s = xmas ? dev.theredstonee.trsclient.core.ui.christmas.ChristmasSprites.get(t.sprite.substring(5)) : Sprites.get(t.sprite);
 			if (s != null) Sprites.draw(c, s, x + 7, y + (h - s.h) / 2, 1, vis);
 			int tx = x + 26;
 			int tw = w - 32;
-			c.text(c.clip(t.title, tw), tx, y + 6, ColorMath.fade(0xFFF3F5FB, Math.max(0.05f, vis)), false);
+			c.text(c.clip(t.title, tw), tx, y + 6, ColorMath.fade(xmas ? 0xFFFFE3A0 : 0xFFF3F5FB, Math.max(0.05f, vis)), false);
 			for (int i = 0; i < lines.size() && i < 2; i++) {
-				c.text(c.clip(lines.get(i), tw), tx, y + 19 + i * 10, ColorMath.fade(0xFF9A94B4, Math.max(0.05f, vis)), false);
+				c.text(c.clip(lines.get(i), tw), tx, y + 19 + i * 10, ColorMath.fade(xmas ? 0xFFDCE8F8 : 0xFF9A94B4, Math.max(0.05f, vis)), false);
 			}
 			y += h + 4;
 		}

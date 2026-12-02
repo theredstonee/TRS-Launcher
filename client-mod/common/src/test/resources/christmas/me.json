@@ -1,0 +1,27 @@
+{
+  "status": 200,
+  "body": {
+    "uuid": "00000000000000000000000000000001",
+    "name": "PlayerOne",
+    "admin": false,
+    "role": null,
+    "team": null,
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "settings": {
+      "showBadge": true,
+      "showCapeToOthers": true,
+      "presenceVisibility": "friends",
+      "shareServer": false,
+      "showCosmeticsToOthers": true,
+      "chatReadReceipts": true,
+      "chatTypingIndicator": true
+    },
+    "activeCape": null,
+    "events": [
+      "christmas"
+    ],
+    "eventLook": [
+      "christmas"
+    ]
+  }
+}

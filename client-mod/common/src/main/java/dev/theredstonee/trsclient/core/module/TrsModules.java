@@ -112,6 +112,8 @@ public final class TrsModules {
 	public final CinematicModules cinematic;
 	/** Halloween 2026 (nur während des Events sichtbar). */
 	public final HalloweenModules halloween;
+	/** Weihnachten 2026 (nur während des Events sichtbar). */
+	public final ChristmasModules christmas;
 	/** Minispiele: Redstone-Stapler und Loren-Rausch. */
 	public final MinigameModules minigames;
 	/** Server-Profile (automatischer Wechsel je Server; nach den HUD-Profilen gelesen/geschrieben). */
@@ -1052,6 +1054,7 @@ public final class TrsModules {
 		notes = new NotesModules(registry);
 		cinematic = new CinematicModules(registry);
 		halloween = new HalloweenModules(registry);
+		christmas = new ChristmasModules(registry);
 		minigames = new MinigameModules(registry);
 
 		registry.addPart(keyDefaults);

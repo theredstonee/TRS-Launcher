@@ -36,7 +36,7 @@ public final class Sprites {
 			}
 		}
 
-		Sprite(String id, int w, int h, int[] px) {
+		public Sprite(String id, int w, int h, int[] px) {
 			this.id = id;
 			this.w = w;
 			this.h = h;

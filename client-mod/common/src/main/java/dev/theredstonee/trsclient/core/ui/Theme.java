@@ -47,6 +47,8 @@ public final class Theme {
 	private static Theme current = new Theme("dark", "redstone", 0xFFE0281E, REDSTONE);
 	/** Halloween-Variante des aktuellen Themas (zwischengespeichert, solange {@link #current} gleich bleibt). */
 	private static volatile Theme spooky;
+	private static volatile Theme festive;
+	private static volatile Theme festiveFrom;
 
 	public final String themeName;
 	public final String accentName;
@@ -64,6 +66,8 @@ public final class Theme {
 	 * Mondsilber – liegt über Redstone und Winternacht, immer dunkel.
 	 */
 	public final boolean halloween;
+	/** Weihnachten 2026: Winternacht mit Dorf-Szene, Fichtenholz und Lichterkette. */
+	public final boolean christmas;
 	/** Thema, aus dem die Halloween-Variante entstand (sonst null). */
 	private final Theme base;
 
@@ -112,7 +116,12 @@ public final class Theme {
 	public final int lampTextLit;
 
 	private Theme(String themeName, String accentName, int accent, String design) {
+		this(themeName, accentName, accent, design, false);
+	}
+
+	private Theme(String themeName, String accentName, int accent, String design, boolean christmas) {
 		this.halloween = false;
+		this.christmas = christmas;
 		this.base = null;
 		this.themeName = themeName;
 		this.accentName = accentName;
@@ -136,7 +145,7 @@ public final class Theme {
 			this.lampOnEdge = 0xFF2A6E9E;
 			this.lampGlow = 0xFF8FDCFF;
 			this.lampText = 0xFFDBE8F8;
-			this.lampTextLit = 0xFF06263B;
+			this.lampTextLit = christmas ? 0xFFFFF1CC : 0xFF06263B;
 			if (light) {
 				background = 0xFFE8EFF7;
 				surface = 0xFFFFFFFF;
@@ -266,6 +275,7 @@ public final class Theme {
 	private Theme(Theme base) {
 		this.base = base;
 		this.halloween = true;
+		this.christmas = false;
 		this.themeName = base.themeName;
 		this.accentName = base.accentName;
 		this.designName = base.designName;
@@ -311,9 +321,25 @@ public final class Theme {
 		return ColorMath.lerp(ColorMath.lerp(dustOff, dustOn, 0.45f), dustOn, f);
 	}
 
-	/** Aktuelles Thema (nie null) – während Halloween (Look an) dessen Halloween-Variante. */
+	/** Winternacht-Variante für Weihnachten (immer dunkel, Eis-Akzent, solange keine eigene Farbe gewählt ist). */
+	private static Theme festive(Theme c) {
+		Theme f = festive;
+		if (f != null && festiveFrom == c) return f;
+		String name = "light".equals(c.themeName) ? "dark" : c.themeName;
+		String accentName = accentForDesign(WINTER, c.accentName);
+		int accent = accentName.equals(c.accentName) ? c.accent : accentColor(accentName, null);
+		f = new Theme(name, accentName, accent, WINTER, true);
+		festive = f;
+		festiveFrom = c;
+		return f;
+	}
+
+	/** Aktuelles Thema (nie null) – während Weihnachten bzw. Halloween (Look an) deren Variante. */
 	public static Theme get() {
 		Theme c = current;
+		if (dev.theredstonee.trsclient.core.halloween.Halloween.eventLookActive(dev.theredstonee.trsclient.core.christmas.Christmas.ID)) {
+			return festive(c);
+		}
 		if (!dev.theredstonee.trsclient.core.halloween.Halloween.lookActive()) return c;
 		Theme h = spooky;
 		if (h == null || h.base != c) {

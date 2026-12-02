@@ -36,7 +36,7 @@ import java.util.Map;
  */
 public final class ModMenu extends UiScreen {
 	private enum Page {
-		GRID, SETTINGS, PROFILES, PACKS, SERVERS, CIRCUITS, BUG_REPORT, NOTES, HALLOWEEN, ABOUT
+		GRID, SETTINGS, PROFILES, PACKS, SERVERS, CIRCUITS, BUG_REPORT, NOTES, HALLOWEEN, CHRISTMAS, ABOUT
 	}
 
 	private static final int HEADER_H = 30;
@@ -96,6 +96,7 @@ public final class ModMenu extends UiScreen {
 	private final dev.theredstonee.trsclient.core.ui.notes.NotesPage notesPage;
 	/** Halloween 2026 (nur während des Events in der Leiste). */
 	private final HalloweenPage halloweenPage;
+	private final ChristmasPage christmasPage;
 	/** „Info“: Urheberhinweis und Lizenz (immer in der Leiste, kein Schalter). */
 	private final AboutPage aboutPage;
 	/** Seite beim letzten Zeichnen (Notizen beim Verlassen sichern). */
@@ -206,6 +207,22 @@ public final class ModMenu extends UiScreen {
 			@Override
 			public dev.theredstonee.trsclient.core.module.HalloweenModules modules() {
 				return ModMenu.this.host.modules().halloween;
+			}
+		});
+		christmasPage = new ChristmasPage(new ChristmasPage.Host() {
+			@Override
+			public void click() {
+				ModMenu.this.host.playClick();
+			}
+
+			@Override
+			public void save() {
+				ModMenu.this.host.save();
+			}
+
+			@Override
+			public dev.theredstonee.trsclient.core.module.ChristmasModules modules() {
+				return ModMenu.this.host.modules().christmas;
 			}
 		});
 		aboutPage = new AboutPage(new Runnable() {
@@ -322,6 +339,18 @@ public final class ModMenu extends UiScreen {
 			halloweenPage.opened();
 		}
 		return this;
+	}
+
+	public ModMenu showChristmas() {
+		if (ChristmasPage.available()) {
+			page = Page.CHRISTMAS;
+			christmasPage.opened();
+		}
+		return this;
+	}
+
+	public ChristmasPage christmasPage() {
+		return christmasPage;
 	}
 
 	/** Halloween-Seite (Selbsttest). */
@@ -441,12 +470,27 @@ public final class ModMenu extends UiScreen {
 				}
 				halloweenPage.draw(c, hits, cx + 2, cy, cw - 4, ch, mouseX, mouseY, dt);
 				break;
+			case CHRISTMAS:
+				if (!ChristmasPage.available()) {
+					page = Page.GRID;
+					grid(c, cx, cy, cw, ch, mouseX, mouseY, dt);
+					break;
+				}
+				christmasPage.draw(c, hits, cx + 2, cy, cw - 4, ch, mouseX, mouseY, dt);
+				break;
 			case ABOUT:
 				aboutPage.draw(c, hits, cx + 2, cy, cw - 4, ch, mouseX, mouseY);
 				break;
 			default:
 				grid(c, cx, cy, cw, ch, mouseX, mouseY, dt);
 				break;
+		}
+		if (page == Page.SETTINGS) {
+			dev.theredstonee.trsclient.core.christmas.Gifts.draw(c, hits, dev.theredstonee.trsclient.core.christmas.Gifts.CLIENT_OPTIONS,
+					cx + cw - 14, cy + ch - 12, mouseX, mouseY);
+		} else if (page == Page.SERVERS) {
+			dev.theredstonee.trsclient.core.christmas.Gifts.draw(c, hits, dev.theredstonee.trsclient.core.christmas.Gifts.CLIENT_SERVERS,
+					cx + cw - 14, cy + ch - 12, mouseX, mouseY);
 		}
 		noticeWarning(c, px, py + ph - PAD, pw);
 		if (t.winter && open < 0.999f) {
@@ -614,6 +658,7 @@ public final class ModMenu extends UiScreen {
 				+ (host.hasWardrobe() ? 1 : 0) + (host.hasFriends() ? 1 : 0) + (host.hasClips() ? 1 : 0)
 				+ (dev.theredstonee.trsclient.core.bugreport.BugReports.get() != null ? 1 : 0) + (notesAvailable() ? 1 : 0)
 				+ (HalloweenPage.available() ? 1 : 0)
+				+ (ChristmasPage.available() ? 1 : 0)
 				+ (minigamesAvailable() ? 1 : 0)
 				+ 2; // Hilfe (Docs), Info
 		int rowH = 18;
@@ -683,6 +728,18 @@ public final class ModMenu extends UiScreen {
 						public void run() {
 							if (page != Page.HALLOWEEN) halloweenPage.opened();
 							page = Page.HALLOWEEN;
+						}
+					});
+			cy += rowH + gap;
+		}
+
+		if (ChristmasPage.available()) {
+			railItem(c, x, cy, w, rowH, "gift", I18n.tr("menu.christmas"), page == Page.CHRISTMAS, mx, my, NewSince.MENU_CHRISTMAS,
+					new Runnable() {
+						@Override
+						public void run() {
+							if (page != Page.CHRISTMAS) christmasPage.opened();
+							page = Page.CHRISTMAS;
 						}
 					});
 			cy += rowH + gap;
@@ -1498,6 +1555,7 @@ public final class ModMenu extends UiScreen {
 		if (page == Page.BUG_REPORT) return bugPage.mouseScrolled(mouseX, mouseY, amount);
 		if (page == Page.NOTES) return notesPage.mouseScrolled(mouseX, mouseY, amount);
 		if (page == Page.HALLOWEEN) return halloweenPage.mouseScrolled(mouseX, mouseY, amount);
+		if (page == Page.CHRISTMAS) return christmasPage.mouseScrolled(mouseX, mouseY, amount);
 		if (page == Page.ABOUT) return aboutPage.mouseScrolled(amount);
 		int step = (int) Math.signum(amount) * (page == Page.SETTINGS ? 16 : TILE_H + TILE_GAP);
 		if (page == Page.SETTINGS) settingsScroll = Math.max(0, settingsScroll - step);

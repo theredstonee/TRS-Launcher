@@ -131,6 +131,11 @@ public final class AutoTest {
 			MinigamesTest.install();
 			return;
 		}
+		// -PtrsAutotestOnly=christmas: Weihnachten 2026 (Titel mit Dorf, Menü, Ladebild, Toast, Look aus, Feuerwerk)
+		if ("christmas".equals(System.getProperty("trsclient.autotest.only"))) {
+			ChristmasTest.install();
+			return;
+		}
 		// -PtrsAutotestOnly=halloween: Halloween 2026 (Startbildschirm, Seite Halloween, Mondlauf, Spuk-Effekte, Jumpscares)
 		if ("halloween".equals(System.getProperty("trsclient.autotest.only"))) {
 			HalloweenTest.install();

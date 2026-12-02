@@ -1,0 +1,9 @@
+{
+  "status": 409,
+  "body": {
+    "error": {
+      "code": "door_opened",
+      "message": "This door is already open"
+    }
+  }
+}

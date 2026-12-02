@@ -1,0 +1,25 @@
+{
+  "status": 200,
+  "body": {
+    "found": [
+      "gift-web-1",
+      "gift-web-2",
+      "gift-web-3",
+      "gift-web-4",
+      "gift-launcher-1",
+      "gift-launcher-2",
+      "gift-launcher-3",
+      "gift-launcher-4",
+      "gift-client-1",
+      "gift-client-2",
+      "gift-client-3",
+      "gift-client-4"
+    ],
+    "count": 12,
+    "complete": true,
+    "reward": {
+      "badge": "gifthunter",
+      "cape": "xmas_star_bearer"
+    }
+  }
+}

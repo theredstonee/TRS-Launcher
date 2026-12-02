@@ -1,0 +1,9 @@
+{
+  "status": 403,
+  "body": {
+    "error": {
+      "code": "event_inactive",
+      "message": "The advent calendar is not active for you"
+    }
+  }
+}

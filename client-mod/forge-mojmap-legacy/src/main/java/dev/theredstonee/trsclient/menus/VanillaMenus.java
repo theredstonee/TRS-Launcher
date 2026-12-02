@@ -450,6 +450,8 @@ public final class VanillaMenus {
 			final int h = s.height;
 			final boolean world = inWorld() && !(s instanceof LevelLoadingScreen);
 			final Canvas fc = c;
+			final int mx = mouseX;
+			final int my = mouseY;
 			// Bereich der Knöpfe (z. B. „Abbrechen“ bei h/4+132): Logo, Titel und Lampen darüber, nie darunter.
 			int top = Integer.MAX_VALUE;
 			int bottom = -1;
@@ -466,6 +468,7 @@ public final class VanillaMenus {
 				@Override
 				public void run() {
 					MenuSkin.loading(fc, w, h, ft, fd, -1f, world, avoidTop, avoidBottom);
+					dev.theredstonee.trsclient.core.christmas.ChristmasOverlay.vanilla(fc, dev.theredstonee.trsclient.core.christmas.Gifts.CLIENT_LOADING, w - 16, h - 16, mx, my);
 				}
 			});
 			// Knöpfe (z. B. „Abbrechen“ beim Verbinden) liegen unter der Fläche – im Stil neu zeichnen.

@@ -106,6 +106,10 @@ public final class Redstone {
 			dev.theredstonee.trsclient.core.ui.halloween.HalloweenLook.lamp(c, x, y, w, h, lit, flash);
 			return;
 		}
+		if (t.christmas) {
+			dev.theredstonee.trsclient.core.ui.christmas.ChristmasLook.lamp(c, x, y, w, h, lit, flash, false);
+			return;
+		}
 		if (t.winter) {
 			dev.theredstonee.trsclient.core.ui.winter.Frost.lantern(c, x, y, w, h, lit, flash);
 			return;
