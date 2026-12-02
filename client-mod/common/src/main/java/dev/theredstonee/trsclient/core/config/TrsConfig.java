@@ -34,6 +34,8 @@ public final class TrsConfig {
 	public ServerProfilesData serverProfiles;
 	/** Halloween 2026: lokaler Zustand (eigene Wahl „Flackern &amp; Rauschen“, Hinweise gesehen); optional, bleibt lokal. */
 	public HalloweenData halloween;
+	/** Weihnachten 2026: lokaler Zustand (gezeigte Hinweise); optional, bleibt lokal. */
+	public ChristmasData christmas;
 	/** Minispiele: eigene Rekorde; optional, bleibt lokal. */
 	public MinigamesData minigames;
 
@@ -41,6 +43,13 @@ public final class TrsConfig {
 	public static final class MinigamesData {
 		public Long stapler;
 		public Long loren;
+	}
+
+	/** Siehe {@code core.christmas.ChristmasLocal}. */
+	public static final class ChristmasData {
+		public Integer doorToastDay;
+		public Boolean warnShown;
+		public Boolean greetShown;
 	}
 
 	/** Siehe {@code core.halloween.HalloweenLocal}. */

@@ -542,6 +542,10 @@ public final class Social {
 			dev.theredstonee.trsclient.core.halloween.HalloweenService.get().fromEvent(e.halloweenData);
 			return;
 		}
+		if (t.equals("christmas_updated")) {
+			dev.theredstonee.trsclient.core.christmas.ChristmasService.get().fromEvent(e.christmasData);
+			return;
+		}
 		if (t.equals("jumpscare")) {
 			// Besitzer-Auslöser (Vertrag Part C): benannten Schreck zeigen, wenn die lokalen Schutzregeln passen.
 			dev.theredstonee.trsclient.core.halloween.Jumpscares.Type type =

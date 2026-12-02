@@ -38,6 +38,7 @@ public final class Halloween {
 	private static volatile Set<String> online;
 	/** null = kein Testschalter. */
 	private static volatile Boolean forced = parseForce(System.getProperty("trsclient.halloween"));
+	private static volatile Boolean forcedChristmas = parseForce(System.getProperty("trsclient.christmas"));
 	/** Steigt bei jeder Änderung (Oberflächen bauen damit Zwischenspeicher neu). */
 	private static volatile int version;
 	/** „Flackern &amp; Rauschen“ laut Launcher ({@code launcher-theme.json → halloweenFlicker}); null = Launcher sagt nichts. */
@@ -51,6 +52,7 @@ public final class Halloween {
 	private static volatile boolean launcherLook = true;
 	/** Eigener Schalter „Event-Design anzeigen“ (Halloween-Modul); null = keiner registriert (Tests ohne Spiel) = an. */
 	private static volatile BooleanSupplier ownLook;
+	private static volatile BooleanSupplier ownLookChristmas;
 
 	private Halloween() {
 	}
@@ -74,9 +76,8 @@ public final class Halloween {
 	 */
 	public static boolean eventLookActive(String id) {
 		if (!eventActive(id)) return false;
-		if (!ownLookOn()) return false;
-		Boolean f = forced;
-		if (f != null && ID.equals(id)) return true;
+		if (!ownLookOn(id)) return false;
+		if (forcedFor(id) != null) return true;
 		if (!launcherLook) return false;
 		Set<String> look = onlineLook;
 		return online == null || look == null || look.contains(id);
@@ -84,7 +85,12 @@ public final class Halloween {
 
 	/** Eigener Schalter „Event-Design anzeigen“ (ohne registrierten Schalter: an). */
 	public static boolean ownLookOn() {
-		BooleanSupplier s = ownLook;
+		return ownLookOn(ID);
+	}
+
+	/** Eigener Schalter des Events {@code id} (Halloween: Event-Design, Weihnachten: Weihnachts-Look). */
+	public static boolean ownLookOn(String id) {
+		BooleanSupplier s = "christmas".equals(id) ? ownLookChristmas : ownLook;
 		if (s == null) return true;
 		try {
 			return s.getAsBoolean();
@@ -103,6 +109,23 @@ public final class Halloween {
 		ownLook = source;
 	}
 
+	/** Quelle des eigenen Schalters „Weihnachts-Look“. */
+	public static void ownLookChristmas(BooleanSupplier source) {
+		ownLookChristmas = source;
+	}
+
+	/** Testschalter des Events {@code id} oder null. */
+	private static Boolean forcedFor(String id) {
+		if (ID.equals(id)) return forced;
+		if ("christmas".equals(id)) return forcedChristmas;
+		return null;
+	}
+
+	/** Ist der Look von {@code id} nur durch Launcher/Team aus? */
+	public static boolean lookBlocked(String id) {
+		return eventActive(id) && ownLookOn(id) && !eventLookActive(id);
+	}
+
 	/** Feld {@code eventLook} aus {@code launcher-theme.json} (null = Feld fehlt, alter Launcher = an). */
 	public static void lookFromLauncher(Boolean show) {
 		boolean next = show == null || show;
@@ -115,8 +138,8 @@ public final class Halloween {
 	/** Ist das Event {@code id} gerade für diesen Spieler aktiv (Testschalter beachtet nur {@value #ID})? */
 	public static boolean eventActive(String id) {
 		if (id == null) return false;
-		Boolean f = forced;
-		if (f != null && ID.equals(id)) return f;
+		Boolean f = forcedFor(id);
+		if (f != null) return f;
 		Set<String> o = online;
 		return (o != null ? o : launcher).contains(id);
 	}
@@ -194,6 +217,12 @@ public final class Halloween {
 		version++;
 	}
 
+	/** Testschalter für Weihnachten. */
+	public static void forceChristmas(Boolean on) {
+		forcedChristmas = on;
+		version++;
+	}
+
 	/** Aktive Events (für Tests und Protokolle). */
 	public static List<String> activeEvents() {
 		Set<String> o = online;
@@ -203,6 +232,11 @@ public final class Halloween {
 			out.remove(ID);
 			if (f) out.add(0, ID);
 		}
+		Boolean x = forcedChristmas;
+		if (x != null) {
+			out.remove("christmas");
+			if (x) out.add(0, "christmas");
+		}
 		return out;
 	}
 
@@ -211,6 +245,8 @@ public final class Halloween {
 		launcher = Collections.emptySet();
 		online = null;
 		forced = null;
+		forcedChristmas = null;
+		ownLookChristmas = null;
 		launcherFlicker = null;
 		onlineLook = null;
 		launcherLook = true;

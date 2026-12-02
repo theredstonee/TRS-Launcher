@@ -63,6 +63,8 @@ public final class MeEvent {
 	public final List<String> look;
 	/** Rohes JSON von {@code halloween_updated} (≤ 16 KiB, wie {@code GET /v1/me/halloween}) – ausgewertet in core.halloween. */
 	public final String halloweenData;
+	/** Rohes JSON von {@code christmas_updated} (≤ 16 KiB, wie {@code GET /v1/me/christmas}). */
+	public final String christmasData;
 	/** {@code jumpscare} (Besitzer-Auslöser, Part C): Art des Schrecks ({@code [a-z_]{1,40}}) oder null. */
 	public final String jumpscareKind;
 
@@ -72,6 +74,7 @@ public final class MeEvent {
 		this.hostingData = data != null && type.startsWith("hosting_") && data.length() <= 16 * 1024 ? data : null;
 		this.wpshareData = data != null && type.startsWith("wpshare_") && data.length() <= 16 * 1024 ? data : null;
 		this.halloweenData = data != null && type.equals("halloween_updated") && data.length() <= 16 * 1024 ? data : null;
+		this.christmasData = data != null && type.equals("christmas_updated") && data.length() <= 16 * 1024 ? data : null;
 		this.events = d == null ? null : d.events;
 		this.look = d == null ? null : d.look;
 		this.resumed = d != null && Boolean.TRUE.equals(d.resumed);
@@ -197,7 +200,7 @@ public final class MeEvent {
 		// Live-Wegpunkte: eigenes Format (Position, Peers) – roh weiterreichen, core.waypoint.live prüft selbst.
 		if (event.startsWith("wpshare_")) return new MeEvent(event, id, null, data);
 		// Halloween: Zustand wie GET /v1/me/halloween – roh weiterreichen, core.halloween liest ihn selbst.
-		if (event.equals("halloween_updated")) return new MeEvent(event, id, null, data);
+		if (event.equals("halloween_updated") || event.equals("christmas_updated")) return new MeEvent(event, id, null, data);
 		ChatJson.EventDto d = null;
 		if (data != null && !data.isEmpty()) {
 			try {

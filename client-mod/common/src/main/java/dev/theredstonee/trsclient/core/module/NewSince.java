@@ -196,6 +196,10 @@ public final class NewSince {
 	public static final String EFFECTS_HUD = "0.29.0";
 	/** Partner-Server in der Serverliste (an die nächste Client-Version anpassen). */
 	public static final String PARTNER_SERVERS = "0.30.0";
+	/** Weihnachten 2026: Look, Türchen, Geschenke-Suche, Silvester. */
+	public static final String CHRISTMAS = "0.31.0";
+	/** Leisten-Eintrag „Weihnachten“ im TRS-Menü. */
+	public static final String MENU_CHRISTMAS = "menu:christmas";
 
 	private static final Map<String, String> SINCE = new LinkedHashMap<String, String>();
 	/** Zusatzbereiche je Modul (Modul-ID → Einträge). */
@@ -290,6 +294,7 @@ public final class NewSince {
 		// Neue Wegpunkte: Einstellungen des Moduls.
 		add(WAYPOINTS_2, "waypoints.quickKey", "waypoints.labels", "waypoints.deathKeep", "waypoints.deathGuide", "waypoints.teleport", "waypoints.sort");
 		add(PARTNER_SERVERS, "trsOnline.showPartnerServers");
+		add(CHRISTMAS, "christmas", "christmas.eventLook", "christmas.fireworks", "christmas.doorToast", MENU_CHRISTMAS);
 		add(EFFECTS_HUD, "effects.layout", "effects.timeStyle", "effects.sort", "effects.blink", "effects.border", "effects.level");
 		add(WAYPOINT_LIVE, "waypoints.shareLive", "waypoints.shareDeath", "waypoints.sharePosition", "waypoints.friendWaypoints",
 				"waypoints.friendPositions", FRIENDS_WAYPOINTS, WORLD_MAP_FRIENDS);
