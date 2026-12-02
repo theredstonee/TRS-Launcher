@@ -90,7 +90,7 @@ onMounted(() => {
 
 <template>
   <div class="relative flex min-h-screen flex-col bg-base-950 text-base-200">
-    <ChristmasSnow v-if="xm.look.value && route.path !== '/'" />
+    <ClientOnly><ChristmasSnow v-if="xm.look.value" /></ClientOnly>
     <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 btn btn-primary">Skip to content</a>
 
     <header class="site-header sticky top-0 z-30">

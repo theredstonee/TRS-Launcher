@@ -865,3 +865,29 @@ html.theme-christmas .dust-line {
     linear-gradient(#4a1511, #4a1511) 0 50% / 100% 2px no-repeat;
   box-shadow: none;
 }
+/* Schnee auf Kopfzeile und Karten (nur Optik, kein Platz) */
+html.theme-christmas .site-header::before,
+html.theme-christmas .adm-top::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 2;
+  height: 8px;
+  pointer-events: none;
+  background: var(--xm-cap) 0 0 / 48px 8px repeat-x;
+  image-rendering: pixelated;
+}
+html.theme-christmas {
+  --xm-cap: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 4' shape-rendering='crispEdges'%3E%3Cg fill='%23eef6f3'%3E%3Cpath d='M0 0h24v1H0z'/%3E%3Cpath d='M0 1h6v1H0zM8 1h6v1H8zM16 1h7v1h-7z' fill-opacity='.8'/%3E%3Cpath d='M2 2h3v1H2zM10 2h3v1h-3zM18 2h4v1h-4z' fill-opacity='.55'/%3E%3C/g%3E%3C/svg%3E");
+}
+@layer components {
+  :where(html.theme-christmas) .card {
+    background-image: var(--xm-cap);
+    background-repeat: repeat-x;
+    background-position: top left;
+    background-size: 48px 8px;
+    image-rendering: auto;
+  }
+}
