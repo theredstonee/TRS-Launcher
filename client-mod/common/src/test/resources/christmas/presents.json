@@ -1,0 +1,51 @@
+{
+  "status": 200,
+  "body": {
+    "received": [
+      {
+        "id": "c47f63224632a20e15f9cb22",
+        "from": {
+          "uuid": "00000000000000000000000000000001",
+          "name": "PlayerOne"
+        },
+        "to": {
+          "uuid": "00000000000000000000000000000002",
+          "name": "PlayerTwo"
+        },
+        "kind": "cape",
+        "item": null,
+        "paper": 2,
+        "createdAt": "2026-12-01T00:00:00.000Z",
+        "openedAt": null,
+        "canUnwrap": false
+      },
+      {
+        "id": "08e2f51a43da8f5e511d3827",
+        "from": {
+          "uuid": "00000000000000000000000000000001",
+          "name": "PlayerOne"
+        },
+        "to": {
+          "uuid": "00000000000000000000000000000002",
+          "name": "PlayerTwo"
+        },
+        "kind": "sticker",
+        "item": null,
+        "paper": 1,
+        "createdAt": "2026-12-02T15:14:23.246Z",
+        "openedAt": null,
+        "canUnwrap": false
+      }
+    ],
+    "sent": [],
+    "unwrapFrom": "2026-12-23T23:00:00.000Z",
+    "canUnwrap": false,
+    "giftable": [],
+    "friends": [
+      {
+        "uuid": "00000000000000000000000000000001",
+        "name": "PlayerOne"
+      }
+    ]
+  }
+}

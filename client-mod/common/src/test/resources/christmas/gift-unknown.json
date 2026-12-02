@@ -1,0 +1,9 @@
+{
+  "status": 404,
+  "body": {
+    "error": {
+      "code": "gift_unknown",
+      "message": "Unknown gift"
+    }
+  }
+}

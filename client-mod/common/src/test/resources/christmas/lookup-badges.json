@@ -1,0 +1,29 @@
+{
+  "status": 200,
+  "body": {
+    "players": [
+      {
+        "uuid": "00000000000000000000000000000001",
+        "badge": false,
+        "cape": {
+          "id": "xmas_star_bearer",
+          "url": "https://trs.example.test/v1/capes/xmas_star_bearer.png?v=80f657a84898",
+          "scale": 8,
+          "animated": true,
+          "frames": 4,
+          "frameTimeMs": 150
+        },
+        "cosmetics": {
+          "hat": null,
+          "wings": null,
+          "back": null,
+          "aura": null,
+          "companion": null,
+          "pet": null
+        },
+        "badges": [],
+        "fx": []
+      }
+    ]
+  }
+}

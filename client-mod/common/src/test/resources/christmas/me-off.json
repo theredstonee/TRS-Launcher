@@ -1,0 +1,37 @@
+{
+  "status": 200,
+  "body": {
+    "uuid": "00000000000000000000000000000001",
+    "name": "PlayerOne",
+    "admin": false,
+    "role": null,
+    "team": null,
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "settings": {
+      "showBadge": true,
+      "showCapeToOthers": true,
+      "presenceVisibility": "friends",
+      "shareServer": false,
+      "showCosmeticsToOthers": true,
+      "chatReadReceipts": true,
+      "chatTypingIndicator": true
+    },
+    "activeCape": {
+      "id": "xmas_star_bearer",
+      "name": "Sternenträger",
+      "kind": "builtin",
+      "unlock": "reward",
+      "rewardOf": "christmas2026",
+      "status": "approved",
+      "url": "https://trs.example.test/v1/capes/xmas_star_bearer.png?v=80f657a84898",
+      "width": 512,
+      "height": 256,
+      "scale": 8,
+      "animated": true,
+      "frames": 4,
+      "frameTimeMs": 150
+    },
+    "events": [],
+    "eventLook": []
+  }
+}

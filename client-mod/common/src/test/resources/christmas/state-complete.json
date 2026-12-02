@@ -1,0 +1,363 @@
+{
+  "status": 200,
+  "body": {
+    "active": true,
+    "doorsActive": true,
+    "startsAt": "2026-11-30T23:00:00.000Z",
+    "endsAt": "2027-01-06T23:00:00.000Z",
+    "catchUpEndsAt": "2027-01-13T23:00:00.000Z",
+    "newYearAt": "2026-12-31T23:00:00.000Z",
+    "today": 2,
+    "nextDoorAt": "2026-12-02T23:00:00.000Z",
+    "doors": [
+      {
+        "door": 1,
+        "big": false,
+        "state": "open",
+        "opensAt": "2026-11-30T23:00:00.000Z",
+        "openedAt": "2026-12-02T15:13:57.307Z",
+        "reward": {
+          "kind": "sticker",
+          "id": "xmas_snowball",
+          "name": {
+            "de": "Schneeball",
+            "en": "Snowball",
+            "es": "Bola de nieve"
+          },
+          "transferable": true,
+          "available": true
+        }
+      },
+      {
+        "door": 2,
+        "big": false,
+        "state": "open",
+        "opensAt": "2026-12-01T23:00:00.000Z",
+        "openedAt": "2026-12-02T15:13:57.304Z",
+        "reward": {
+          "kind": "cape",
+          "id": "xmas_fir_green",
+          "name": {
+            "de": "Tannengrün",
+            "en": "Fir Green",
+            "es": "Verde abeto"
+          },
+          "transferable": true,
+          "available": true
+        }
+      },
+      {
+        "door": 3,
+        "big": false,
+        "state": "locked",
+        "opensAt": "2026-12-02T23:00:00.000Z",
+        "openedAt": null,
+        "reward": null
+      },
+      {
+        "door": 4,
+        "big": false,
+        "state": "locked",
+        "opensAt": "2026-12-03T23:00:00.000Z",
+        "openedAt": null,
+        "reward": null
+      },
+      {
+        "door": 5,
+        "big": false,
+        "state": "locked",
+        "opensAt": "2026-12-04T23:00:00.000Z",
+        "openedAt": null,
+        "reward": null
+      },
+      {
+        "door": 6,
+        "big": false,
+        "state": "locked",
+        "opensAt": "2026-12-05T23:00:00.000Z",
+        "openedAt": null,
+        "reward": null
+      },
+      {
+        "door": 7,
+        "big": false,
+        "state": "locked",
+        "opensAt": "2026-12-06T23:00:00.000Z",
+        "openedAt": null,
+        "reward": null
+      },
+      {
+        "door": 8,
+        "big": false,
+        "state": "locked",
+        "opensAt": "2026-12-07T23:00:00.000Z",
+        "openedAt": null,
+        "reward": null
+      },
+      {
+        "door": 9,
+        "big": false,
+        "state": "locked",
+        "opensAt": "2026-12-08T23:00:00.000Z",
+        "openedAt": null,
+        "reward": null
+      },
+      {
+        "door": 10,
+        "big": false,
+        "state": "locked",
+        "opensAt": "2026-12-09T23:00:00.000Z",
+        "openedAt": null,
+        "reward": null
+      },
+      {
+        "door": 11,
+        "big": false,
+        "state": "locked",
+        "opensAt": "2026-12-10T23:00:00.000Z",
+        "openedAt": null,
+        "reward": null
+      },
+      {
+        "door": 12,
+        "big": true,
+        "state": "locked",
+        "opensAt": "2026-12-11T23:00:00.000Z",
+        "openedAt": null,
+        "reward": null
+      },
+      {
+        "door": 13,
+        "big": false,
+        "state": "locked",
+        "opensAt": "2026-12-12T23:00:00.000Z",
+        "openedAt": null,
+        "reward": null
+      },
+      {
+        "door": 14,
+        "big": false,
+        "state": "locked",
+        "opensAt": "2026-12-13T23:00:00.000Z",
+        "openedAt": null,
+        "reward": null
+      },
+      {
+        "door": 15,
+        "big": false,
+        "state": "locked",
+        "opensAt": "2026-12-14T23:00:00.000Z",
+        "openedAt": null,
+        "reward": null
+      },
+      {
+        "door": 16,
+        "big": false,
+        "state": "locked",
+        "opensAt": "2026-12-15T23:00:00.000Z",
+        "openedAt": null,
+        "reward": null
+      },
+      {
+        "door": 17,
+        "big": false,
+        "state": "locked",
+        "opensAt": "2026-12-16T23:00:00.000Z",
+        "openedAt": null,
+        "reward": null
+      },
+      {
+        "door": 18,
+        "big": false,
+        "state": "locked",
+        "opensAt": "2026-12-17T23:00:00.000Z",
+        "openedAt": null,
+        "reward": null
+      },
+      {
+        "door": 19,
+        "big": false,
+        "state": "locked",
+        "opensAt": "2026-12-18T23:00:00.000Z",
+        "openedAt": null,
+        "reward": null
+      },
+      {
+        "door": 20,
+        "big": false,
+        "state": "locked",
+        "opensAt": "2026-12-19T23:00:00.000Z",
+        "openedAt": null,
+        "reward": null
+      },
+      {
+        "door": 21,
+        "big": false,
+        "state": "locked",
+        "opensAt": "2026-12-20T23:00:00.000Z",
+        "openedAt": null,
+        "reward": null
+      },
+      {
+        "door": 22,
+        "big": false,
+        "state": "locked",
+        "opensAt": "2026-12-21T23:00:00.000Z",
+        "openedAt": null,
+        "reward": null
+      },
+      {
+        "door": 23,
+        "big": false,
+        "state": "locked",
+        "opensAt": "2026-12-22T23:00:00.000Z",
+        "openedAt": null,
+        "reward": null
+      },
+      {
+        "door": 24,
+        "big": true,
+        "state": "locked",
+        "opensAt": "2026-12-23T23:00:00.000Z",
+        "openedAt": null,
+        "reward": null
+      }
+    ],
+    "gifts": {
+      "total": 12,
+      "found": [
+        "gift-web-1",
+        "gift-web-2",
+        "gift-web-3",
+        "gift-web-4",
+        "gift-launcher-1",
+        "gift-launcher-2",
+        "gift-launcher-3",
+        "gift-launcher-4",
+        "gift-client-1",
+        "gift-client-2",
+        "gift-client-3",
+        "gift-client-4"
+      ],
+      "hints": [
+        {
+          "id": "gift-web-1",
+          "place": "web",
+          "hint": {
+            "de": "Auf der Startseite hängt ein Paket an der Lichterkette. Du siehst es nur, wenn du lange genug wartest.",
+            "en": "On the home page a parcel hangs from the string of lights. You only see it if you wait long enough.",
+            "es": "En la portada cuelga un paquete de la guirnalda. Solo lo ves si esperas lo suficiente."
+          }
+        },
+        {
+          "id": "gift-web-2",
+          "place": "web",
+          "hint": {
+            "de": "Das Impressum ist langweilig, die Fußzeile nicht.",
+            "en": "The imprint is boring, the footer is not.",
+            "es": "El aviso legal es aburrido, el pie de página no."
+          }
+        },
+        {
+          "id": "gift-web-3",
+          "place": "web",
+          "hint": {
+            "de": "Ein Creator-Profil trägt ein Geschenk im Hintergrund.",
+            "en": "A creator profile carries a gift in the background.",
+            "es": "Un perfil de creador lleva un regalo al fondo."
+          }
+        },
+        {
+          "id": "gift-web-4",
+          "place": "web",
+          "hint": {
+            "de": "Die Suche in der Schaltungs-Bibliothek mag es leer.",
+            "en": "The circuit library search likes it empty.",
+            "es": "Al buscador de la biblioteca de circuitos le gusta vacío."
+          }
+        },
+        {
+          "id": "gift-launcher-1",
+          "place": "launcher",
+          "hint": {
+            "de": "Das Dorf hat ein Fenster, das nie ausgeht.",
+            "en": "The village has a window that never goes dark.",
+            "es": "El pueblo tiene una ventana que nunca se apaga."
+          }
+        },
+        {
+          "id": "gift-launcher-2",
+          "place": "launcher",
+          "hint": {
+            "de": "Eine Instanz-Karte hat ein Paket, das nur im Dunkeln glänzt.",
+            "en": "An instance card has a parcel that only shines in the dark.",
+            "es": "Una tarjeta de instancia tiene un paquete que solo brilla en la oscuridad."
+          }
+        },
+        {
+          "id": "gift-launcher-3",
+          "place": "launcher",
+          "hint": {
+            "de": "Unter dem Umhang-Podest liegt etwas.",
+            "en": "Something lies under the cape pedestal.",
+            "es": "Algo yace bajo el pedestal de la capa."
+          }
+        },
+        {
+          "id": "gift-launcher-4",
+          "place": "launcher",
+          "hint": {
+            "de": "Der Schalter für den Event-Look versteckt etwas.",
+            "en": "The switch for the event look hides something.",
+            "es": "El interruptor del aspecto del evento esconde algo."
+          }
+        },
+        {
+          "id": "gift-client-1",
+          "place": "client",
+          "hint": {
+            "de": "Ein Schlitten fährt alle paar Minuten durchs Titelbild.",
+            "en": "A sleigh crosses the title screen every few minutes.",
+            "es": "Un trineo cruza la pantalla de título cada pocos minutos."
+          }
+        },
+        {
+          "id": "gift-client-2",
+          "place": "client",
+          "hint": {
+            "de": "In den Optionen friert etwas fest.",
+            "en": "Something is frozen stiff in the options.",
+            "es": "Algo se congela en las opciones."
+          }
+        },
+        {
+          "id": "gift-client-3",
+          "place": "client",
+          "hint": {
+            "de": "Bei 100 % den Stern anklicken.",
+            "en": "Click the star at 100 %.",
+            "es": "Haz clic en la estrella al 100 %."
+          }
+        },
+        {
+          "id": "gift-client-4",
+          "place": "client",
+          "hint": {
+            "de": "Die Server-Liste hat einen Gast mit roter Mütze.",
+            "en": "The server list has a guest with a red hat.",
+            "es": "La lista de servidores tiene un invitado con gorro rojo."
+          }
+        }
+      ]
+    },
+    "badges": [
+      "christmas2026",
+      "gifthunter"
+    ],
+    "presents": {
+      "unopened": 0,
+      "unwrapFrom": "2026-12-23T23:00:00.000Z",
+      "canUnwrap": false
+    }
+  }
+}
