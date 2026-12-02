@@ -13,6 +13,7 @@ import { achievementEventSchemas } from './achievements'
 import { remoteEventSchemas } from './remote'
 import { creatorEventSchemas } from './creator'
 import { partnerEventSchemas } from './partner'
+import { christmasEventSchemas } from './christmas'
 import { halloweenEventSchemas } from './halloween'
 
 // Chat (Sozial): Schemas für alles, was der Kern liefert (wird beim Empfang
@@ -276,6 +277,7 @@ export const liveEventSchema = z.discriminatedUnion('type', [
   ...creatorEventSchemas,
   ...partnerEventSchemas,
   ...halloweenEventSchemas,
+  ...christmasEventSchemas,
 ])
 
 export type ChatReaction = z.infer<typeof chatReactionSchema>

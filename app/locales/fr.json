@@ -361,7 +361,21 @@
       "server_blocked": "Ton serveur a été bloqué par l’équipe TRS.",
       "feature_disabled": "Cette fonction est désactivée pour le moment.",
       "partner_code_used": "Ce code à usage unique a déjà été utilisé ou bloqué.",
-      "partner_not_found": "Ce partenaire n'existe pas (ou plus)."
+      "partner_not_found": "Ce partenaire n'existe pas (ou plus).",
+      "door_opened": "Tu as déjà ouvert cette case.",
+      "door_unknown": "Cette case n'existe pas.",
+      "gift_unknown": "Ce cadeau n'existe pas.",
+      "present_invalid": "Cet objet ne peut pas être offert.",
+      "door_early": "Cette case ne s'ouvre qu'à sa date.",
+      "invalid_recipient": "Tu ne peux pas t’offrir un cadeau à toi-même.",
+      "not_transferable": "Cet objet ne peut pas être offert.",
+      "not_owned": "Tu n'as pas cet objet.",
+      "recipient_owns": "Ton ami a déjà cet objet.",
+      "inbox_full": "Ton ami a déjà trop de cadeaux non ouverts.",
+      "present_not_found": "Ce cadeau n'existe plus.",
+      "too_early": "Les cadeaux s'ouvrent à partir du 24 décembre.",
+      "already_opened": "Ce cadeau est déjà déballé.",
+      "item_unavailable": "Cet objet n'est pas disponible pour le moment."
     },
     "auth": {
       "accountMismatch": "Cette connexion appartient à un autre compte – reconnecte-toi.",
@@ -2472,9 +2486,9 @@
       "animatedBackgroundTitle": "Arrière-plan animé",
       "animatedBackgroundDescription": "Une scène animée et paisible derrière chaque page – un circuit de redstone, un paysage d'hiver ou une forêt au crépuscule, selon le design. Désactivé, seul le motif d'arrière-plan s'affiche.",
       "eventIconsTitle": "Icônes d'événement",
-      "eventIconsDescription": "Pendant des événements comme Halloween, l'icône de l'application change aussi : fenêtre, barre des tâches, raccourcis du bureau et du menu Démarrer, et l'écran d'accueil du téléphone. L'icône habituelle revient d'elle-même à la fin de l'événement.",
-      "eventLookTitle": "Afficher le design de l'événement (p. ex. Halloween)",
-      "eventLookDescription": "Couleurs, arrière-plans, barres de progression, ambiance et icône de l'événement pendant un événement. Désactivé = apparence normale. La chasse aux citrouilles, « des bonbons ou un sort » et les récompenses restent.",
+      "eventIconsDescription": "Pendant des événements comme Halloween ou Noël, l'icône de l'application change aussi : fenêtre, barre des tâches, raccourcis du bureau et du menu Démarrer, et l'écran d'accueil du téléphone. L'icône habituelle revient d'elle-même à la fin de l'événement.",
+      "eventLookTitle": "Afficher le design de l'événement (p. ex. Halloween, Noël)",
+      "eventLookDescription": "Couleurs, arrière-plans, barres de progression, ambiance et icône de l'événement pendant un événement. Désactivé = apparence normale. La chasse aux citrouilles, « des bonbons ou un sort », le calendrier de l'Avent, la chasse aux cadeaux et les récompenses restent.",
       "motionTitle": "Animations",
       "motionDescription": "Arrière-plan animé, lumières défilantes, transitions des pages et des fenêtres, et listes qui glissent à leur place. « Réduire les animations » désactive tout ; « Comme Windows/système » suit le réglage des animations de Windows ou du bureau, souvent désactivé sur les PC optimisés ou à distance.",
       "motionModes": {
@@ -3140,7 +3154,8 @@
     "localServers": "Mes serveurs",
     "controls": "Commandes",
     "pc": "PC",
-    "hosting": "Hébergement"
+    "hosting": "Hébergement",
+    "advent": "Calendrier de l'Avent"
   },
   "accountMenu": {
     "menuLabel": "Comptes",
@@ -3199,7 +3214,8 @@
       "myApplications": "candidatures postuler équipe poste statut",
       "achievements": "succès trophées points récompenses badges débloquer achievements",
       "docs": "aide docs documentation guide wiki faq manuel support questions help",
-      "bigPicture": "big picture tv télé manette gamepad steam deck plein écran canapé console"
+      "bigPicture": "big picture tv télé manette gamepad steam deck plein écran canapé console",
+      "advent": "avent calendrier portes noel cadeaux"
     },
     "actions": {
       "newInstance": {
@@ -4167,7 +4183,8 @@
       "noPlayers": "Personne sur la liste. Tant que l’événement est éteint, personne ne le voit.",
       "invalidPlayer": "Saisis un nom Minecraft (1–16 caractères : lettres, chiffres, _) ou un UUID.",
       "names": {
-        "halloween": "Halloween"
+        "halloween": "Halloween",
+        "christmas": "Noël"
       },
       "removeTitle": "Retirer de la liste ?",
       "removeText": "Retirer {name} de cet événement ?",
@@ -8150,6 +8167,70 @@
     },
     "toast": {
       "open": "Voir"
+    }
+  },
+  "christmas": {
+    "advent": {
+      "title": "Calendrier de l'Avent",
+      "subtitle": "24 cases, une récompense par jour.",
+      "needsTrs": "Le calendrier de l'Avent a besoin des services TRS. Active-les dans les réglages et connecte-toi.",
+      "noData": "Le calendrier n'est pas disponible pour le moment. Réessaie plus tard.",
+      "locked": "La case {n} ouvre le {n} décembre.",
+      "opened": "Case {n} : {kind} « {name} ». C’est maintenant dans ton compte.",
+      "reward": "Case {n} : {kind} « {name} ».",
+      "toast": "Case {n} ouverte !",
+      "ended": "Le calendrier est fermé. Les cases ouvertes te restent.",
+      "catchUp": "rattraper",
+      "doorLabel": "Case {n}",
+      "waiting": "Cases en attente : {n}",
+      "until": "Les cases manquées peuvent être ouvertes une semaine après la fin."
+    },
+    "hunt": {
+      "title": "Chasse aux cadeaux",
+      "text": "12 cadeaux cachés dans le site, le launcher et le TRS Client. Le serveur vérifie chaque trouvaille, les doublons ne comptent pas.",
+      "count": "{n} sur {total} trouvés",
+      "hint": "Indice : {text}",
+      "reward": "Pour les 12 : le badge « Chasseur de cadeaux » et la cape « Porteur d’étoile ».",
+      "found": "Cadeau trouvé ! {n}/{total}",
+      "complete": "Les 12 ! Badge et cape « Porteur d’étoile » débloqués.",
+      "giftLabel": "Un cadeau caché"
+    },
+    "badges": {
+      "title": "Badges",
+      "christmas2026": "Noël 2026",
+      "newyear2026": "Présent en 2026",
+      "gifthunter": "Chasseur de cadeaux",
+      "adventfan": "Fan de l'Avent",
+      "bootfiller": "Bottes remplies"
+    },
+    "kinds": {
+      "sticker": "Autocollant",
+      "emote": "Emote",
+      "cape": "Cape",
+      "badge": "Badge",
+      "other": "Objet",
+      "cosmetic": "Cosmétique"
+    },
+    "present": {
+      "menu": "Cadeau : envoyer un présent",
+      "title": "Cadeau pour {name}",
+      "nothing": "Tu n'as rien à offrir pour le moment. Autocollants, emotes et couleurs de cape peuvent être offerts.",
+      "stepItem": "1. Que offres-tu ?",
+      "stepPaper": "2. Quel papier ?",
+      "papers": {
+        "berry": "Rouge baie",
+        "fir": "Sapin",
+        "gold": "Or"
+      },
+      "tag": "Pour {name}",
+      "moves": "L’objet passe à ton ami et tu ne l’as plus.",
+      "send": "Emballer et envoyer",
+      "sent": "Le cadeau est sous le sapin de {name}. Il s'ouvre à partir du 24 décembre.",
+      "incoming": "Cadeaux reçus",
+      "from": "Cadeau de {name}",
+      "fromDate": "À ouvrir à partir du 24 décembre",
+      "unwrap": "Déballer",
+      "unwrapped": "Déballé : {name}"
     }
   }
 }

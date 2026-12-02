@@ -361,7 +361,21 @@
       "server_blocked": "Twój serwer został zablokowany przez zespół TRS.",
       "feature_disabled": "Ta funkcja jest teraz wyłączona.",
       "partner_code_used": "Ten jednorazowy kod został już wykorzystany lub zablokowany.",
-      "partner_not_found": "Ten partner nie istnieje (już)."
+      "partner_not_found": "Ten partner nie istnieje (już).",
+      "door_opened": "Te drzwiczki są już otwarte.",
+      "door_unknown": "Takich drzwiczek nie ma.",
+      "gift_unknown": "Takiego prezentu nie ma.",
+      "present_invalid": "Tego przedmiotu nie można podarować.",
+      "door_early": "Te drzwiczki otworzą się dopiero w swoim dniu.",
+      "invalid_recipient": "Nie możesz podarować prezentu samemu sobie.",
+      "not_transferable": "Tego przedmiotu nie można podarować.",
+      "not_owned": "Nie masz tego przedmiotu.",
+      "recipient_owns": "Twój znajomy ma już ten przedmiot.",
+      "inbox_full": "Twój znajomy ma już zbyt wiele nierozpakowanych paczek.",
+      "present_not_found": "Tej paczki już nie ma.",
+      "too_early": "Prezenty można rozpakować dopiero od 24 grudnia.",
+      "already_opened": "Ta paczka jest już rozpakowana.",
+      "item_unavailable": "Ten przedmiot jest teraz niedostępny."
     },
     "auth": {
       "accountMismatch": "To logowanie należy do innego konta – zaloguj się ponownie.",
@@ -2472,9 +2486,9 @@
       "animatedBackgroundTitle": "Animowane tło",
       "animatedBackgroundDescription": "Spokojna, animowana scena za każdą stroną – obwód z redstone, zimowy krajobraz albo las o zmierzchu, zależnie od wyglądu. Po wyłączeniu widoczny jest tylko wzór tła.",
       "eventIconsTitle": "Ikony wydarzeń",
-      "eventIconsDescription": "Podczas wydarzeń takich jak Halloween zmienia się też ikona aplikacji – okno, pasek zadań, skróty na pulpicie i w menu Start oraz ekran główny telefonu. Po zakończeniu wydarzenia zwykła ikona wraca sama.",
-      "eventLookTitle": "Pokazuj wygląd wydarzenia (np. Halloween)",
-      "eventLookDescription": "Kolory, tła, paski postępu, klimat i ikona wydarzenia w trakcie wydarzenia. Wyłączone = zwykły wygląd. Polowanie na dynie, cukierek albo psikus i nagrody zostają.",
+      "eventIconsDescription": "Podczas wydarzeń takich jak Halloween czy Boże Narodzenie zmienia się też ikona aplikacji – okno, pasek zadań, skróty na pulpicie i w menu Start oraz ekran główny telefonu. Po zakończeniu wydarzenia zwykła ikona wraca sama.",
+      "eventLookTitle": "Pokazuj wygląd wydarzenia (np. Halloween, Boże Narodzenie)",
+      "eventLookDescription": "Kolory, tła, paski postępu, klimat i ikona wydarzenia w trakcie wydarzenia. Wyłączone = zwykły wygląd. Polowanie na dynie, cukierek albo psikus, kalendarz adwentowy, szukanie prezentów i nagrody zostają.",
       "motionTitle": "Animacje",
       "motionDescription": "Animowane tło, biegnące światła, przejścia stron i okien oraz listy, które płynnie wskakują na swoje miejsce. „Ogranicz animacje” wyłącza wszystko; „Jak Windows/system” stosuje ustawienie animacji z Windows lub pulpitu – na zoptymalizowanych lub zdalnych komputerach jest ono często wyłączone.",
       "motionModes": {
@@ -3140,7 +3154,8 @@
     "localServers": "Moje serwery",
     "controls": "Sterowanie",
     "pc": "PC",
-    "hosting": "Hosting"
+    "hosting": "Hosting",
+    "advent": "Kalendarz adwentowy"
   },
   "accountMenu": {
     "menuLabel": "Konta",
@@ -3199,7 +3214,8 @@
       "myApplications": "zgłoszenia aplikuj zespół stanowisko status",
       "achievements": "osiągnięcia trofea punkty nagrody odznaki odblokuj achievements",
       "docs": "pomoc docs dokumentacja poradnik wiki faq instrukcja wsparcie pytania help",
-      "bigPicture": "big picture telewizor tv kontroler pad gamepad steam deck pełny ekran kanapa konsola"
+      "bigPicture": "big picture telewizor tv kontroler pad gamepad steam deck pełny ekran kanapa konsola",
+      "advent": "adwent kalendarz drzwiczki swieta prezenty"
     },
     "actions": {
       "newInstance": {
@@ -4167,7 +4183,8 @@
       "noPlayers": "Nikogo na liście. Gdy wydarzenie jest wyłączone, nikt go nie widzi.",
       "invalidPlayer": "Podaj nazwę Minecraft (1–16 znaków: litery, cyfry, _) albo UUID.",
       "names": {
-        "halloween": "Halloween"
+        "halloween": "Halloween",
+        "christmas": "Boże Narodzenie"
       },
       "removeTitle": "Usunąć z listy?",
       "removeText": "Usunąć {name} z tego wydarzenia?",
@@ -8150,6 +8167,70 @@
     },
     "toast": {
       "open": "Zobacz"
+    }
+  },
+  "christmas": {
+    "advent": {
+      "title": "Kalendarz adwentowy",
+      "subtitle": "24 drzwiczki, każdego dnia nagroda.",
+      "needsTrs": "Kalendarz adwentowy wymaga usług TRS. Włącz je w ustawieniach i zaloguj się.",
+      "noData": "Kalendarz jest teraz niedostępny. Spróbuj ponownie później.",
+      "locked": "Drzwiczki {n} otwierają się {n} grudnia.",
+      "opened": "Drzwiczki {n}: {kind} „{name}”. Jest już na Twoim koncie.",
+      "reward": "Drzwiczki {n}: {kind} „{name}”.",
+      "toast": "Drzwiczki {n} otwarte!",
+      "ended": "Kalendarz jest zamknięty. Otwarte drzwiczki zostają Twoje.",
+      "catchUp": "nadrób",
+      "doorLabel": "Drzwiczki {n}",
+      "waiting": "Czekające drzwiczki: {n}",
+      "until": "Pominięte drzwiczki można otworzyć jeszcze tydzień po zakończeniu."
+    },
+    "hunt": {
+      "title": "Szukanie prezentów",
+      "text": "12 paczek ukrytych na stronie, w launcherze i w TRS Client. Serwer sprawdza każde znalezisko, duplikaty się nie liczą.",
+      "count": "Znaleziono {n} z {total}",
+      "hint": "Wskazówka: {text}",
+      "reward": "Za wszystkie 12: odznaka „Łowca prezentów” i peleryna „Niosący gwiazdę”.",
+      "found": "Znaleziono prezent! {n}/{total}",
+      "complete": "Wszystkie 12! Odblokowano odznakę i pelerynę „Niosący gwiazdę”.",
+      "giftLabel": "Ukryty prezent"
+    },
+    "badges": {
+      "title": "Odznaki",
+      "christmas2026": "Boże Narodzenie 2026",
+      "newyear2026": "Byłem w 2026",
+      "gifthunter": "Łowca prezentów",
+      "adventfan": "Fan adwentu",
+      "bootfiller": "Wypełniacz buta"
+    },
+    "kinds": {
+      "sticker": "Naklejka",
+      "emote": "Emotka",
+      "cape": "Peleryna",
+      "badge": "Odznaka",
+      "other": "Przedmiot",
+      "cosmetic": "Kosmetyk"
+    },
+    "present": {
+      "menu": "Prezent: wyślij podarunek",
+      "title": "Prezent dla {name}",
+      "nothing": "Nie masz teraz nic do podarowania. Można dawać naklejki, emotki i kolory peleryn.",
+      "stepItem": "1. Co podarujesz?",
+      "stepPaper": "2. Jaki papier?",
+      "papers": {
+        "berry": "Jagodowa czerwień",
+        "fir": "Jodła",
+        "gold": "Złoto"
+      },
+      "tag": "Dla {name}",
+      "moves": "Przedmiot trafia do znajomego i znika z Twojej kolekcji.",
+      "send": "Zapakuj i wyślij",
+      "sent": "Paczka leży pod choinką {name}. Można ją rozpakować od 24 grudnia.",
+      "incoming": "Otrzymane prezenty",
+      "from": "Paczka od {name}",
+      "fromDate": "Rozpakuj od 24 grudnia",
+      "unwrap": "Rozpakuj",
+      "unwrapped": "Rozpakowano: {name}"
     }
   }
 }

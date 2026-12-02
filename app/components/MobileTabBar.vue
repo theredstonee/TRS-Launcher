@@ -9,6 +9,8 @@ const trs = useTrsStore()
 const chat = useChatStore()
 const games = useGamesStore()
 const settings = useSettingsStore()
+const events = useEventsStore()
+const christmas = useChristmasStore()
 const ui = useUiStore()
 const openDocs = useDocs()
 
@@ -17,7 +19,7 @@ const active = computed(() => activeMobileTab(route.path))
 const moreOpen = ref(false)
 // Hosting nur mit TRS-Diensten und eingeschaltetem Reiter.
 const moreItems = computed(() =>
-  mobileMoreItems(platformCaps.value).filter((i) => i.to !== '/hosting' || (trs.enabled && settings.current?.ui.hostingTab !== false)),
+  mobileMoreItems(platformCaps.value, events.active).filter((i) => i.to !== '/hosting' || (trs.enabled && settings.current?.ui.hostingTab !== false)),
 )
 
 // Seitenwechsel schließt das Sheet (auch per Zurück-Taste).
@@ -92,7 +94,10 @@ function isOn(item: MobileNavItem) {
       >
         <img v-if="item.image" :src="item.image" alt="" class="size-6 object-contain" draggable="false" />
         <svg v-else viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path :d="icons[item.icon]" /></svg>
-        <span class="line-clamp-2 leading-tight">{{ t(item.label) }}</span>
+        <span class="relative line-clamp-2 leading-tight">
+          {{ t(item.label) }}
+          <span v-if="item.to === '/advent' && christmas.waiting" class="absolute -top-5 -right-3 size-2 rounded-full bg-lamp-400" data-testid="nav-advent-mark" />
+        </span>
       </button>
     </div>
   </MobileSheet>

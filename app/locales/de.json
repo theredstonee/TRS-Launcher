@@ -408,7 +408,21 @@
       "server_blocked": "Dein Server wurde vom TRS-Team gesperrt.",
       "feature_disabled": "Diese Funktion ist gerade abgeschaltet.",
       "partner_code_used": "Dieser Einmal-Code wurde schon eingelöst oder gesperrt.",
-      "partner_not_found": "Diesen Partner gibt es nicht (mehr)."
+      "partner_not_found": "Diesen Partner gibt es nicht (mehr).",
+      "door_opened": "Dieses Türchen hast du schon geöffnet.",
+      "door_unknown": "Dieses Türchen gibt es nicht.",
+      "gift_unknown": "Dieses Geschenk gibt es nicht.",
+      "present_invalid": "Dieses Teil lässt sich nicht verschenken.",
+      "door_early": "Dieses Türchen öffnet sich erst an seinem Tag.",
+      "invalid_recipient": "Du kannst dir nicht selbst etwas schenken.",
+      "not_transferable": "Dieses Teil lässt sich nicht verschenken.",
+      "not_owned": "Dieses Teil hast du nicht.",
+      "recipient_owns": "Dein Freund hat dieses Teil schon.",
+      "inbox_full": "Dein Freund hat schon zu viele ungeöffnete Pakete.",
+      "present_not_found": "Dieses Paket gibt es nicht (mehr).",
+      "too_early": "Auspacken geht erst ab dem 24. Dezember.",
+      "already_opened": "Dieses Paket ist schon ausgepackt.",
+      "item_unavailable": "Dieses Teil ist gerade nicht verfügbar."
     },
     "auth": {
       "accountMismatch": "Die Anmeldung gehört zu einem anderen Account – bitte erneut anmelden.",
@@ -2561,9 +2575,9 @@
       "animatedBackgroundTitle": "Animierter Hintergrund",
       "animatedBackgroundDescription": "Eine ruhige, animierte Szene hinter allen Seiten – je nach Design eine Redstone-Schaltung, eine Winterlandschaft oder ein Wald in der Abenddämmerung. Aus zeigt nur das Hintergrundmuster.",
       "eventIconsTitle": "Event-Symbole",
-      "eventIconsDescription": "Bei Events wie Halloween wechselt auch das App-Symbol – Fenster, Taskleiste, Verknüpfungen auf dem Desktop und im Startmenü sowie der Startbildschirm am Handy. Nach dem Event kommt das normale Symbol von selbst zurück.",
-      "eventLookTitle": "Event-Design anzeigen (z. B. Halloween)",
-      "eventLookDescription": "Farben, Hintergründe, Ladebalken, Atmosphäre und Event-Symbol während eines Events. Aus = normales Aussehen. Kürbis-Suche, Süßes oder Saures und Belohnungen bleiben.",
+      "eventIconsDescription": "Bei Events wie Halloween oder Weihnachten wechselt auch das App-Symbol – Fenster, Taskleiste, Verknüpfungen auf dem Desktop und im Startmenü sowie der Startbildschirm am Handy. Nach dem Event kommt das normale Symbol von selbst zurück.",
+      "eventLookTitle": "Event-Design anzeigen (z. B. Halloween, Weihnachten)",
+      "eventLookDescription": "Farben, Hintergründe, Ladebalken, Atmosphäre und Event-Symbol während eines Events. Aus = normales Aussehen. Kürbis-Suche, Süßes oder Saures, Adventskalender, Geschenke-Suche und Belohnungen bleiben.",
       "motionTitle": "Animationen",
       "motionDescription": "Animierter Hintergrund, Lauflichter, Seiten- und Dialog-Übergänge und Listen, die an ihren Platz gleiten. „Animationen reduzieren“ schaltet alles ab; „Wie Windows/System“ folgt der Animations-Einstellung von Windows bzw. des Desktops – auf optimierten oder Remote-PCs ist sie oft aus.",
       "motionModes": {
@@ -3241,7 +3255,8 @@
     "pc": "PC",
     "creator": "Creator",
     "minigames": "Minispiele",
-    "hosting": "Hosting"
+    "hosting": "Hosting",
+    "advent": "Adventskalender"
   },
   "accountMenu": {
     "menuLabel": "Konten",
@@ -3302,7 +3317,8 @@
       "docs": "hilfe docs dokumentation anleitung wiki faq handbuch support fragen help",
       "bigPicture": "big picture fernseher tv controller gamepad steam deck vollbild sofa konsole",
       "creator": "creator code fans unterstützen youtuber streamer fan-symbol fan-umhang",
-      "minigames": "spiele arcade redstone stapler loren rausch rangliste rekord"
+      "minigames": "spiele arcade redstone stapler loren rausch rangliste rekord",
+      "advent": "adventskalender türchen weihnachten geschenke wichteln"
     },
     "actions": {
       "newInstance": {
@@ -4295,7 +4311,8 @@
       "noPlayers": "Niemand auf der Liste. Solange das Event aus ist, sieht es niemand.",
       "invalidPlayer": "Bitte einen Minecraft-Namen (1–16 Zeichen: A–Z, 0–9, _) oder eine UUID eingeben.",
       "names": {
-        "halloween": "Halloween"
+        "halloween": "Halloween",
+        "christmas": "Weihnachten"
       },
       "removeTitle": "Von der Allowlist nehmen?",
       "removeText": "{name} von diesem Event nehmen?",
@@ -8955,6 +8972,70 @@
     },
     "toast": {
       "open": "Ansehen"
+    }
+  },
+  "christmas": {
+    "advent": {
+      "title": "Adventskalender",
+      "subtitle": "24 Türchen, jeden Tag eine Belohnung.",
+      "needsTrs": "Der Adventskalender braucht die TRS-Dienste. Schalte sie in den Einstellungen ein und melde dich an.",
+      "noData": "Der Kalender ist gerade nicht erreichbar. Versuch es später noch einmal.",
+      "locked": "Türchen {n} öffnet am {n}. Dezember.",
+      "opened": "Türchen {n}: {kind} „{name}“. Liegt jetzt in deinem Konto.",
+      "reward": "Türchen {n}: {kind} „{name}“.",
+      "toast": "Türchen {n} geöffnet!",
+      "ended": "Der Kalender ist zu. Geöffnete Türchen bleiben dir.",
+      "catchUp": "nachholen",
+      "doorLabel": "Türchen {n}",
+      "waiting": "Türchen warten: {n}",
+      "until": "Verpasste Türchen lassen sich nach dem Ende noch eine Woche nachholen."
+    },
+    "hunt": {
+      "title": "Geschenke-Suche",
+      "text": "12 Pakete, versteckt in Website, Launcher und TRS Client. Der Server prüft jeden Fund, doppelt zählt nicht.",
+      "count": "{n} von {total} gefunden",
+      "hint": "Hinweis: {text}",
+      "reward": "Für alle 12: Abzeichen „Geschenkejäger“ und der Umhang „Sternenträger“.",
+      "found": "Geschenk gefunden! {n}/{total}",
+      "complete": "Alle 12! Abzeichen und Umhang „Sternenträger“ freigeschaltet.",
+      "giftLabel": "Ein verstecktes Geschenk"
+    },
+    "badges": {
+      "title": "Abzeichen",
+      "christmas2026": "Weihnachten 2026",
+      "newyear2026": "Dabei 2026",
+      "gifthunter": "Geschenkejäger",
+      "adventfan": "Adventsfan",
+      "bootfiller": "Stiefelfüller"
+    },
+    "kinds": {
+      "sticker": "Sticker",
+      "emote": "Emote",
+      "cape": "Umhang",
+      "badge": "Abzeichen",
+      "other": "Teil",
+      "cosmetic": "Kosmetik"
+    },
+    "present": {
+      "menu": "Wichteln: Geschenk schicken",
+      "title": "Geschenk für {name}",
+      "nothing": "Du hast gerade nichts, was sich verschenken lässt. Sticker, Emotes und Umhang-Farben kannst du weitergeben.",
+      "stepItem": "1. Was schenkst du?",
+      "stepPaper": "2. Welches Papier?",
+      "papers": {
+        "berry": "Beerenrot",
+        "fir": "Tanne",
+        "gold": "Gold"
+      },
+      "tag": "Für {name}",
+      "moves": "Das Teil wandert zum Freund und fehlt dir danach.",
+      "send": "Einpacken und schicken",
+      "sent": "Das Paket liegt bei {name} unterm Baum. Auspacken geht ab dem 24. Dezember.",
+      "incoming": "Wichtel-Pakete",
+      "from": "Paket von {name}",
+      "fromDate": "Auspacken ab 24. Dezember",
+      "unwrap": "Auspacken",
+      "unwrapped": "Ausgepackt: {name}"
     }
   }
 }

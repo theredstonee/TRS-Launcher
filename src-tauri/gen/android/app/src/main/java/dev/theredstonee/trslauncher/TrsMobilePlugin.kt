@@ -54,6 +54,7 @@ class TrsMobilePlugin(private val activity: Activity) : Plugin(activity) {
         private val LAUNCHER_ICONS = linkedMapOf(
             "default" to Pair("dev.theredstonee.trslauncher.LauncherDefault", true),
             "halloween" to Pair("dev.theredstonee.trslauncher.LauncherHalloween", false),
+            "christmas" to Pair("dev.theredstonee.trslauncher.LauncherChristmas", false),
         )
     }
 

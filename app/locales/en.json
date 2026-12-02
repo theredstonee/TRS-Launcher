@@ -408,7 +408,21 @@
       "server_blocked": "Your server was blocked by the TRS team.",
       "feature_disabled": "This function is switched off right now.",
       "partner_code_used": "This one-time code has already been redeemed or blocked.",
-      "partner_not_found": "This partner doesn't exist (anymore)."
+      "partner_not_found": "This partner doesn't exist (anymore).",
+      "door_opened": "You already opened this door.",
+      "door_unknown": "There is no such door.",
+      "gift_unknown": "There is no such gift.",
+      "present_invalid": "This item cannot be given away.",
+      "door_early": "This door only opens on its day.",
+      "invalid_recipient": "You cannot give a present to yourself.",
+      "not_transferable": "This item cannot be given away.",
+      "not_owned": "You do not own this item.",
+      "recipient_owns": "Your friend already has this item.",
+      "inbox_full": "Your friend already has too many unopened presents.",
+      "present_not_found": "This present does not exist (any more).",
+      "too_early": "Presents can only be unwrapped from December 24.",
+      "already_opened": "This present is already unwrapped.",
+      "item_unavailable": "This item is not available right now."
     },
     "auth": {
       "accountMismatch": "This sign-in belongs to a different account – please sign in again.",
@@ -2561,9 +2575,9 @@
       "animatedBackgroundTitle": "Animated background",
       "animatedBackgroundDescription": "A calm animated scene behind every page – a redstone circuit, a winter landscape or a forest at dusk, depending on the design. When off, only the background pattern is shown.",
       "eventIconsTitle": "Event icons",
-      "eventIconsDescription": "During events like Halloween, the app icon changes too – window, taskbar, desktop and Start menu shortcuts, and the home screen on phones. The normal icon comes back by itself when the event ends.",
-      "eventLookTitle": "Show event design (e.g. Halloween)",
-      "eventLookDescription": "Colours, backgrounds, progress bars, atmosphere and the event icon during an event. Off = normal look. The pumpkin hunt, trick or treat and rewards stay.",
+      "eventIconsDescription": "During events like Halloween or Christmas, the app icon changes too – window, taskbar, desktop and Start menu shortcuts, and the home screen on phones. The normal icon comes back by itself when the event ends.",
+      "eventLookTitle": "Show event design (e.g. Halloween, Christmas)",
+      "eventLookDescription": "Colours, backgrounds, progress bars, atmosphere and the event icon during an event. Off = normal look. The pumpkin hunt, trick or treat, advent calendar, gift hunt and rewards stay.",
       "motionTitle": "Animations",
       "motionDescription": "Animated background, running lights, page and dialog transitions, and lists that glide into place. “Reduce animations” turns them all off; “Follow Windows/system” uses the animation setting of Windows or your desktop – it is often off on tuned or remote PCs.",
       "motionModes": {
@@ -3241,7 +3255,8 @@
     "pc": "PC",
     "creator": "Creator",
     "minigames": "Minigames",
-    "hosting": "Hosting"
+    "hosting": "Hosting",
+    "advent": "Advent calendar"
   },
   "accountMenu": {
     "menuLabel": "Accounts",
@@ -3302,7 +3317,8 @@
       "docs": "help docs documentation guide wiki faq manual support questions",
       "bigPicture": "big picture tv controller gamepad steam deck fullscreen couch console",
       "creator": "creator code fans support youtuber streamer fan symbol fan cape",
-      "minigames": "games arcade redstone stacker minecart rush leaderboard highscore"
+      "minigames": "games arcade redstone stacker minecart rush leaderboard highscore",
+      "advent": "advent calendar doors christmas gifts presents"
     },
     "actions": {
       "newInstance": {
@@ -4295,7 +4311,8 @@
       "noPlayers": "Nobody on the allowlist. While the event is off, nobody sees it.",
       "invalidPlayer": "Enter a Minecraft name (1–16 characters: letters, digits, _) or a UUID.",
       "names": {
-        "halloween": "Halloween"
+        "halloween": "Halloween",
+        "christmas": "Christmas"
       },
       "removeTitle": "Remove from the allowlist?",
       "removeText": "Remove {name} from this event?",
@@ -8955,6 +8972,70 @@
     },
     "toast": {
       "open": "View"
+    }
+  },
+  "christmas": {
+    "advent": {
+      "title": "Advent calendar",
+      "subtitle": "24 doors, one reward every day.",
+      "needsTrs": "The advent calendar needs the TRS services. Turn them on in the settings and sign in.",
+      "noData": "The calendar is not available right now. Try again later.",
+      "locked": "Door {n} opens on December {n}.",
+      "opened": "Door {n}: {kind} “{name}”. It is in your account now.",
+      "reward": "Door {n}: {kind} “{name}”.",
+      "toast": "Door {n} opened!",
+      "ended": "The calendar is closed. Doors you opened stay yours.",
+      "catchUp": "catch up",
+      "doorLabel": "Door {n}",
+      "waiting": "Doors waiting: {n}",
+      "until": "Missed doors can still be opened for a week after the event ends."
+    },
+    "hunt": {
+      "title": "Gift hunt",
+      "text": "12 presents hidden in the website, the launcher and the TRS Client. The server checks every find, duplicates do not count.",
+      "count": "{n} of {total} found",
+      "hint": "Hint: {text}",
+      "reward": "For all 12: the “Gift hunter” badge and the “Star bearer” cape.",
+      "found": "Gift found! {n}/{total}",
+      "complete": "All 12! Badge and the “Star bearer” cape unlocked.",
+      "giftLabel": "A hidden gift"
+    },
+    "badges": {
+      "title": "Badges",
+      "christmas2026": "Christmas 2026",
+      "newyear2026": "There in 2026",
+      "gifthunter": "Gift hunter",
+      "adventfan": "Advent fan",
+      "bootfiller": "Boot filler"
+    },
+    "kinds": {
+      "sticker": "Sticker",
+      "emote": "Emote",
+      "cape": "Cape",
+      "badge": "Badge",
+      "other": "Item",
+      "cosmetic": "Cosmetic"
+    },
+    "present": {
+      "menu": "Gift swap: send a present",
+      "title": "Present for {name}",
+      "nothing": "You have nothing to give away right now. Stickers, emotes and cape colours can be passed on.",
+      "stepItem": "1. What do you give?",
+      "stepPaper": "2. Which wrapping?",
+      "papers": {
+        "berry": "Berry red",
+        "fir": "Fir",
+        "gold": "Gold"
+      },
+      "tag": "For {name}",
+      "moves": "The item moves to your friend and is gone from your collection.",
+      "send": "Wrap and send",
+      "sent": "The present is under {name}’s tree. It can be unwrapped from December 24.",
+      "incoming": "Gift swap presents",
+      "from": "Present from {name}",
+      "fromDate": "Unwrap from December 24",
+      "unwrap": "Unwrap",
+      "unwrapped": "Unwrapped: {name}"
     }
   }
 }

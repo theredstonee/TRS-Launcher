@@ -1,0 +1,9 @@
+{
+  "status": 409,
+  "body": {
+    "error": {
+      "code": "not_owned",
+      "message": "You do not own this item"
+    }
+  }
+}

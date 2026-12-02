@@ -1,0 +1,10 @@
+{
+  "status": 409,
+  "body": {
+    "error": {
+      "code": "too_early",
+      "message": "Presents can be unwrapped from December 24",
+      "opensAt": "2026-12-23T23:00:00.000Z"
+    }
+  }
+}

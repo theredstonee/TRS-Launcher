@@ -6,7 +6,7 @@ import MobileSheet from '~/components/MobileSheet.vue'
 // Bibliothekskachel: Banner oben, darüber das Instanz-Bild, darunter Name,
 // Loader und Version. Beim Überfahren erscheint der Spielen-Knopf auf dem
 // Banner; laufende Instanzen leuchten wie eine Redstone-Lampe.
-const props = defineProps<{ instance: Instance; groups: string[]; compact?: boolean; showPlayTime?: boolean }>()
+const props = defineProps<{ instance: Instance; groups: string[]; compact?: boolean; showPlayTime?: boolean; gift?: boolean }>()
 const emit = defineEmits<{ delete: [instance: Instance]; move: [group: string | null]; newGroup: [instance: Instance] }>()
 
 const games = useGamesStore()
@@ -102,6 +102,7 @@ onBeforeUnmount(() => document.removeEventListener('mousedown', closeMenu))
         <RedstoneWire :percent="percent" :segments="16" class="mt-1" />
       </div>
 
+      <ChristmasGift v-if="gift" id="gift-launcher-2" :size="12" class="xmas-dark absolute bottom-1.5 left-2 z-10" />
       <span v-if="game.phase === 'running'" class="badge absolute top-2 left-2 bg-lamp-400 text-base-950">
         <span class="size-1.5 animate-lamp rounded-full bg-base-950" />{{ t('common.status.running') }}
       </span>

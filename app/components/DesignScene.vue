@@ -13,6 +13,8 @@ const props = defineProps<{
   still?: boolean
   /** Halloween: Blitze an die Atmosphäre melden – nur die eine große Hintergrund-Szene. */
   bolts?: boolean
+  /** Weihnachten: Fensterlage der Szene melden (Startseite). */
+  gift?: boolean
   /** Event-Szene nie zeigen, immer das Design. */
   noEvent?: boolean
 }>()
@@ -20,10 +22,14 @@ const props = defineProps<{
 const design = useDesign()
 const events = useEventsStore()
 const moonnight = computed(() => events.lookHalloween && !props.noEvent)
+const village = computed(() => events.lookChristmas && !props.noEvent)
 </script>
 
 <template>
-  <MoonnightScene v-if="moonnight" :seed="seed" :still="still" :bolts="bolts">
+  <ChristmasScene v-if="village" :mode="mode" :progress="progress" :seed="seed" :still="still" :gift="gift">
+    <slot />
+  </ChristmasScene>
+  <MoonnightScene v-else-if="moonnight" :seed="seed" :still="still" :bolts="bolts">
     <slot />
   </MoonnightScene>
   <WinterScene v-else-if="design === 'winter'" :mode="mode" :progress="progress" :anchor="anchor" :fill="fill" :seed="seed">

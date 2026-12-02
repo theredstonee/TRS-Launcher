@@ -30,6 +30,24 @@ function storedDesign(): Design {
 
 /** Gerade angezeigtes Design (folgt auch der Vorschau im Einstellungsfenster). */
 const active = ref<Design>(storedDesign())
+/** Gewähltes Design, unabhängig von einem Event-Zwang. */
+let wanted: Design = active.value
+/** Event-Look (Weihnachten) erzwingt Winternacht, solange er läuft. */
+let override: Design | null = null
+
+function show(design: Design) {
+  if (typeof document === 'undefined') return
+  if (design === 'redstone') delete document.documentElement.dataset.design
+  else document.documentElement.dataset.design = design
+  active.value = design
+}
+
+/** Design vorübergehend erzwingen (`null` = wieder das gewählte); die gespeicherte Wahl bleibt. */
+export function setDesignOverride(design: Design | null): void {
+  if (override === design) return
+  override = design
+  show(override ?? wanted)
+}
 
 /** Reaktives Design für Komponenten (Hintergrund-Szene, Banner, Knöpfe). */
 export function useDesign() {
@@ -42,13 +60,15 @@ type DesignStorage = { setItem(key: string, value: string): void; removeItem(key
 /** Design anwenden; `target` nur für Tests, sonst Dokument und localStorage. */
 export function applyDesign(value: unknown, target?: { root: DesignRoot | null; storage: DesignStorage | null }): Design {
   const design = normalizeDesign(value)
+  if (!target) wanted = design
   const root = target ? target.root : typeof document === 'undefined' ? null : document.documentElement
   const storage = target ? target.storage : typeof localStorage === 'undefined' ? null : localStorage
+  const shown = !target && override ? override : design
   if (root) {
-    if (design === 'redstone') delete root.dataset.design
-    else root.dataset.design = design
+    if (shown === 'redstone') delete root.dataset.design
+    else root.dataset.design = shown
   }
-  if (!target) active.value = design
+  if (!target) active.value = shown
   if (storage) {
     try {
       if (design === 'redstone') storage.removeItem(DESIGN_STORAGE_KEY)

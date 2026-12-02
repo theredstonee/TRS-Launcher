@@ -1,0 +1,65 @@
+{
+  "status": 200,
+  "body": {
+    "received": [],
+    "sent": [
+      {
+        "id": "c47f63224632a20e15f9cb22",
+        "from": {
+          "uuid": "a11ce0a11ce0a11ce0a11ce0a11ce0a1",
+          "name": "TestAlice"
+        },
+        "to": {
+          "uuid": "b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0",
+          "name": "TestBob"
+        },
+        "kind": "cape",
+        "item": {
+          "id": "xmas_fir_green",
+          "name": {
+            "de": "Tannengrün",
+            "en": "Fir Green",
+            "es": "Verde abeto"
+          }
+        },
+        "paper": 2,
+        "createdAt": "2026-12-02T15:14:23.252Z",
+        "openedAt": null,
+        "canUnwrap": false
+      },
+      {
+        "id": "08e2f51a43da8f5e511d3827",
+        "from": {
+          "uuid": "a11ce0a11ce0a11ce0a11ce0a11ce0a1",
+          "name": "TestAlice"
+        },
+        "to": {
+          "uuid": "b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0",
+          "name": "TestBob"
+        },
+        "kind": "sticker",
+        "item": {
+          "id": "xmas_snowball",
+          "name": {
+            "de": "Schneeball",
+            "en": "Snowball",
+            "es": "Bola de nieve"
+          }
+        },
+        "paper": 1,
+        "createdAt": "2026-12-02T15:14:23.246Z",
+        "openedAt": null,
+        "canUnwrap": false
+      }
+    ],
+    "unwrapFrom": "2026-12-23T23:00:00.000Z",
+    "canUnwrap": false,
+    "giftable": [],
+    "friends": [
+      {
+        "uuid": "b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0",
+        "name": "TestBob"
+      }
+    ]
+  }
+}

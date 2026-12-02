@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { Component } from 'vue'
 import type { Instance, Server } from '~/types'
+import { villageWindow } from '~/utils/christmas/scene'
 
 // Startseite: oben eine lebendige Redstone-Schaltung als Bühne für die zuletzt
 // gespielte Instanz – die Hauptleitung läuft in die Spielen-Lampe und lädt sich
@@ -118,11 +119,18 @@ function play(instance: Instance) {
       <MoonnightScene v-if="events.lookHalloween">
         <div class="scrim scrim-moon" />
       </MoonnightScene>
-      <DesignScene v-else :mode="sceneMode" :progress="sceneProgress" :anchor="lamp">
+      <DesignScene v-else :mode="sceneMode" :progress="sceneProgress" :anchor="lamp" gift>
         <div class="scrim" />
       </DesignScene>
       <!-- Halloween 2026: Event-Karte oben rechts (Kürbis-Suche, Süßes oder Saures). -->
       <HalloweenEventCard v-if="events.halloween" class="hw-card" />
+      <ChristmasGift
+        v-if="events.christmas"
+        id="gift-launcher-1"
+        :size="16"
+        class="absolute z-10 -translate-x-1/2 -translate-y-1/2"
+        :style="{ left: `${(events.lookChristmas && villageWindow ? villageWindow.x : 0.93) * 100}%`, top: `${(events.lookChristmas && villageWindow ? villageWindow.y : 0.62) * 100}%` }"
+      />
 
       <div class="relative flex h-full flex-col justify-between gap-6 px-8 pt-7 pb-8 mobile:gap-5 mobile:px-4 mobile:pt-5 mobile:pb-6">
         <div class="flex items-start justify-between gap-4" :class="{ 'hw-room': events.halloween }">

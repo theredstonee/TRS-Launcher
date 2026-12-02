@@ -292,6 +292,15 @@ import type {
 } from '~/types'
 import { presetCheckSchema, presetPickListSchema, sharedFolderStatusSchema } from './schemas'
 import { pingStatusSchema } from './ping'
+import {
+  christmasStateSchema,
+  doorOpenedSchema,
+  giftFoundSchema,
+  presentsSchema,
+  unwrappedSchema,
+  type LauncherGift,
+  type PresentKind,
+} from './christmas'
 import { badgeImageSchema, halloweenStateSchema, pumpkinFoundSchema, stickerSchema, trickOutcomeSchema, type LauncherPumpkin } from './halloween'
 
 export class BackendError extends Error {
@@ -1299,6 +1308,16 @@ export const backend = {
     badgeImages: (ids: string[]) => checked(z.array(badgeImageSchema), 'trs_badge_images', { ids }),
     /** Flügel nach allen 13 Kürbissen wählen (endgültig) – liefert den neuen Stand. */
     chooseWings: (id: string) => checked(halloweenStateSchema, 'halloween_choose_wings', { id }),
+  },
+
+  /** Weihnachten 2026: Adventskalender, Geschenke-Suche, Wichteln (`/v1/me/christmas…`). */
+  christmas: {
+    state: () => checked(christmasStateSchema, 'christmas_state'),
+    openDoor: (door: number) => checked(doorOpenedSchema, 'christmas_open_door', { door }),
+    findGift: (id: LauncherGift) => checked(giftFoundSchema, 'christmas_find_gift', { id }),
+    presents: () => checked(presentsSchema, 'christmas_presents'),
+    sendPresent: (to: string, kind: PresentKind, item: string, paper: number) => call<void>('christmas_send_present', { to, kind, item, paper }),
+    unwrapPresent: (id: string) => checked(unwrappedSchema, 'christmas_unwrap_present', { id }),
   },
 
   /**

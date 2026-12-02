@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Event-Symbol Weihnachten (Aktivitaets-Alias LauncherChristmas in AndroidManifest.xml). -->
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+  <foreground android:drawable="@mipmap/ic_launcher_christmas_foreground"/>
+  <background android:drawable="@color/ic_launcher_christmas_background"/>
+</adaptive-icon>

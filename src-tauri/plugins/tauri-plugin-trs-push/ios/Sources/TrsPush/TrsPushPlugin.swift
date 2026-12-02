@@ -193,6 +193,7 @@ class TrsPushPlugin: Plugin {
     switch args.icon {
     case "default": name = nil
     case "halloween": name = "AppIcon-Halloween"
+    case "christmas": name = "AppIcon-Christmas"
     default:
       invoke.reject("invalid_icon", code: "invalid_icon")
       return

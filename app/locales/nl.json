@@ -361,7 +361,21 @@
       "server_blocked": "Je server is door het TRS-team geblokkeerd.",
       "feature_disabled": "Deze functie is op dit moment uitgeschakeld.",
       "partner_code_used": "Deze eenmalige code is al ingewisseld of geblokkeerd.",
-      "partner_not_found": "Deze partner bestaat niet (meer)."
+      "partner_not_found": "Deze partner bestaat niet (meer).",
+      "door_opened": "Dit deurtje heb je al geopend.",
+      "door_unknown": "Dit deurtje bestaat niet.",
+      "gift_unknown": "Dit cadeau bestaat niet.",
+      "present_invalid": "Dit item kun je niet weggeven.",
+      "door_early": "Dit deurtje gaat pas open op zijn dag.",
+      "invalid_recipient": "Je kunt jezelf geen cadeau geven.",
+      "not_transferable": "Dit item kun je niet weggeven.",
+      "not_owned": "Je hebt dit item niet.",
+      "recipient_owns": "Je vriend heeft dit item al.",
+      "inbox_full": "Je vriend heeft al te veel ongeopende pakjes.",
+      "present_not_found": "Dit pakje bestaat niet (meer).",
+      "too_early": "Uitpakken kan pas vanaf 24 december.",
+      "already_opened": "Dit pakje is al uitgepakt.",
+      "item_unavailable": "Dit item is nu niet beschikbaar."
     },
     "auth": {
       "accountMismatch": "Deze login hoort bij een ander account – log opnieuw in.",
@@ -2472,9 +2486,9 @@
       "animatedBackgroundTitle": "Geanimeerde achtergrond",
       "animatedBackgroundDescription": "Een rustige, geanimeerde scène achter elke pagina – een redstonecircuit, een winterlandschap of een bos in de schemering, afhankelijk van het ontwerp. Als dit uit staat, wordt alleen het achtergrondpatroon getoond.",
       "eventIconsTitle": "Evenementpictogrammen",
-      "eventIconsDescription": "Tijdens evenementen zoals Halloween verandert ook het app-pictogram – venster, taakbalk, snelkoppelingen op het bureaublad en in het startmenu en het startscherm van je telefoon. Na het evenement komt het gewone pictogram vanzelf terug.",
-      "eventLookTitle": "Evenementontwerp tonen (bijv. Halloween)",
-      "eventLookDescription": "Kleuren, achtergronden, voortgangsbalken, sfeer en het evenementpictogram tijdens een evenement. Uit = normaal uiterlijk. De pompoenjacht, trick or treat en beloningen blijven.",
+      "eventIconsDescription": "Tijdens evenementen zoals Halloween of Kerst verandert ook het app-pictogram – venster, taakbalk, snelkoppelingen op het bureaublad en in het startmenu en het startscherm van je telefoon. Na het evenement komt het gewone pictogram vanzelf terug.",
+      "eventLookTitle": "Evenementontwerp tonen (bijv. Halloween, Kerst)",
+      "eventLookDescription": "Kleuren, achtergronden, voortgangsbalken, sfeer en het evenementpictogram tijdens een evenement. Uit = normaal uiterlijk. De pompoenjacht, trick or treat, de adventskalender, de cadeaujacht en beloningen blijven.",
       "motionTitle": "Animaties",
       "motionDescription": "Geanimeerde achtergrond, looplichten, overgangen van pagina’s en vensters, en lijsten die naar hun plek glijden. „Animaties beperken” zet alles uit; „Zoals Windows/systeem” volgt de animatie-instelling van Windows of het bureaublad – die staat op geoptimaliseerde of externe pc’s vaak uit.",
       "motionModes": {
@@ -3140,7 +3154,8 @@
     "localServers": "Mijn servers",
     "controls": "Bediening",
     "pc": "PC",
-    "hosting": "Hosting"
+    "hosting": "Hosting",
+    "advent": "Adventskalender"
   },
   "accountMenu": {
     "menuLabel": "Accounts",
@@ -3199,7 +3214,8 @@
       "myApplications": "sollicitaties solliciteren team functie status",
       "achievements": "prestaties trofeeën punten beloningen badges ontgrendelen achievements",
       "docs": "hulp docs documentatie handleiding wiki faq support vragen help",
-      "bigPicture": "big picture tv televisie controller gamepad steam deck volledig scherm bank console"
+      "bigPicture": "big picture tv televisie controller gamepad steam deck volledig scherm bank console",
+      "advent": "advent kalender deurtjes kerst cadeaus"
     },
     "actions": {
       "newInstance": {
@@ -4167,7 +4183,8 @@
       "noPlayers": "Niemand op de lijst. Zolang het evenement uit staat, ziet niemand het.",
       "invalidPlayer": "Vul een Minecraft-naam in (1–16 tekens: letters, cijfers, _) of een UUID.",
       "names": {
-        "halloween": "Halloween"
+        "halloween": "Halloween",
+        "christmas": "Kerst"
       },
       "removeTitle": "Van de lijst halen?",
       "removeText": "{name} van dit evenement halen?",
@@ -8150,6 +8167,70 @@
     },
     "toast": {
       "open": "Bekijken"
+    }
+  },
+  "christmas": {
+    "advent": {
+      "title": "Adventskalender",
+      "subtitle": "24 deurtjes, elke dag een beloning.",
+      "needsTrs": "De adventskalender heeft de TRS-diensten nodig. Zet ze aan in de instellingen en log in.",
+      "noData": "De kalender is nu niet bereikbaar. Probeer het later opnieuw.",
+      "locked": "Deurtje {n} gaat open op {n} december.",
+      "opened": "Deurtje {n}: {kind} “{name}”. Zit nu in je account.",
+      "reward": "Deurtje {n}: {kind} “{name}”.",
+      "toast": "Deurtje {n} geopend!",
+      "ended": "De kalender is dicht. Geopende deurtjes blijven van jou.",
+      "catchUp": "inhalen",
+      "doorLabel": "Deurtje {n}",
+      "waiting": "Deurtjes wachten: {n}",
+      "until": "Gemiste deurtjes kun je na het einde nog een week inhalen."
+    },
+    "hunt": {
+      "title": "Cadeaujacht",
+      "text": "12 pakjes verstopt op de website, in de launcher en in de TRS Client. De server controleert elke vondst, dubbel telt niet.",
+      "count": "{n} van {total} gevonden",
+      "hint": "Hint: {text}",
+      "reward": "Voor alle 12: de badge “Cadeaujager” en de cape “Sterrendrager”.",
+      "found": "Cadeau gevonden! {n}/{total}",
+      "complete": "Alle 12! Badge en de cape “Sterrendrager” ontgrendeld.",
+      "giftLabel": "Een verstopt cadeau"
+    },
+    "badges": {
+      "title": "Badges",
+      "christmas2026": "Kerst 2026",
+      "newyear2026": "Erbij in 2026",
+      "gifthunter": "Cadeaujager",
+      "adventfan": "Adventsfan",
+      "bootfiller": "Laarzenvuller"
+    },
+    "kinds": {
+      "sticker": "Sticker",
+      "emote": "Emote",
+      "cape": "Cape",
+      "badge": "Badge",
+      "other": "Item",
+      "cosmetic": "Cosmetic"
+    },
+    "present": {
+      "menu": "Wichtelen: cadeau sturen",
+      "title": "Cadeau voor {name}",
+      "nothing": "Je hebt nu niets om weg te geven. Stickers, emotes en capekleuren kun je doorgeven.",
+      "stepItem": "1. Wat geef je?",
+      "stepPaper": "2. Welk papier?",
+      "papers": {
+        "berry": "Bessenrood",
+        "fir": "Den",
+        "gold": "Goud"
+      },
+      "tag": "Voor {name}",
+      "moves": "Het item gaat naar je vriend en is daarna niet meer van jou.",
+      "send": "Inpakken en sturen",
+      "sent": "Het pakje ligt bij {name} onder de boom. Uitpakken kan vanaf 24 december.",
+      "incoming": "Wichtelpakketten",
+      "from": "Pakje van {name}",
+      "fromDate": "Uitpakken vanaf 24 december",
+      "unwrap": "Uitpakken",
+      "unwrapped": "Uitgepakt: {name}"
     }
   }
 }

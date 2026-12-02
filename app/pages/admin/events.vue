@@ -22,7 +22,9 @@ const lookError = ref<Record<string, string>>({})
 const playerSchema = z.string().trim().refine(isEventPlayer)
 
 function titleOf(id: string): string {
-  return id === 'halloween' ? t('admin.events.names.halloween') : id
+  if (id === 'halloween') return t('admin.events.names.halloween')
+  if (id === 'christmas') return t('admin.events.names.christmas')
+  return id
 }
 
 function when(value: string | number | null): string {

@@ -242,6 +242,7 @@ onBeforeUnmount(() => document.removeEventListener('mousedown', closeFilter))
             :groups="groups"
             :compact="ui?.compactLibrary"
             :show-play-time="ui?.showPlayTime !== false"
+            :gift="i.id === visible[0]?.id"
             @delete="toDelete = $event"
             @move="move(i, $event)"
             @new-group="newGroupFor = { preselect: $event.id }"

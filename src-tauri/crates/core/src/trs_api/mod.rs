@@ -23,6 +23,7 @@ pub mod applications;
 pub mod cape_import;
 pub mod cape_video;
 pub mod chat;
+pub mod christmas;
 pub mod craftinghosting;
 pub mod craftinghosting_backups;
 pub mod craftinghosting_files;
@@ -494,6 +495,21 @@ fn message_for(code: &str) -> Msg {
         "sticker_locked" => msg!("trsApi.sticker_locked", "Diesen Sticker hast du noch nicht."),
         "wings_chosen" => msg!("trsApi.wings_chosen", "Du hast deine Halloween-Flügel schon gewählt."),
         "hunt_incomplete" => msg!("trsApi.hunt_incomplete", "Erst alle 13 Kürbisse finden – dann darfst du Flügel wählen."),
+        // --- Weihnachten (§45) ---
+        "door_early" => msg!("trsApi.door_early", "Dieses Türchen öffnet sich erst an seinem Tag."),
+        "door_opened" => msg!("trsApi.door_opened", "Dieses Türchen hast du schon geöffnet."),
+        "door_unknown" => msg!("trsApi.door_unknown", "Dieses Türchen gibt es nicht."),
+        "gift_unknown" => msg!("trsApi.gift_unknown", "Dieses Geschenk gibt es nicht."),
+        "present_invalid" => msg!("trsApi.present_invalid", "Dieses Teil lässt sich nicht verschenken."),
+        "invalid_recipient" => msg!("trsApi.invalid_recipient", "Du kannst dir nicht selbst etwas schenken."),
+        "not_transferable" => msg!("trsApi.not_transferable", "Dieses Teil lässt sich nicht verschenken."),
+        "not_owned" => msg!("trsApi.not_owned", "Dieses Teil hast du nicht."),
+        "recipient_owns" => msg!("trsApi.recipient_owns", "Dein Freund hat dieses Teil schon."),
+        "inbox_full" => msg!("trsApi.inbox_full", "Dein Freund hat schon zu viele ungeöffnete Pakete."),
+        "present_not_found" => msg!("trsApi.present_not_found", "Dieses Paket gibt es nicht (mehr)."),
+        "too_early" => msg!("trsApi.too_early", "Auspacken geht erst ab dem 24. Dezember."),
+        "already_opened" => msg!("trsApi.already_opened", "Dieses Paket ist schon ausgepackt."),
+        "item_unavailable" => msg!("trsApi.item_unavailable", "Dieses Teil ist gerade nicht verfügbar."),
         // --- Empfohlene Modpacks (Team, featured.manage) ---
         "invalid_link" => msg!("trsApi.invalid_link", "Das ist kein gültiger Link zu einem Modrinth- oder CurseForge-Projekt."),
         "project_not_found" => msg!("trsApi.project_not_found", "Dieses Projekt gibt es auf Modrinth bzw. CurseForge nicht."),
@@ -1082,6 +1098,8 @@ mod achievements_tests;
 mod creator_tests;
 #[cfg(test)]
 mod creator_pet_tests;
+#[cfg(test)]
+mod christmas_tests;
 #[cfg(test)]
 mod halloween_tests;
 #[cfg(test)]

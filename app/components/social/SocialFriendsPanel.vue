@@ -8,7 +8,9 @@ const props = defineProps<{ search: string }>()
 const emit = defineEmits<{ message: [uuid: string]; report: [friend: TrsUserRef] }>()
 
 const trs = useTrsStore()
+const events = useEventsStore()
 const toasts = useToasts()
+const presentTo = ref<TrsUserRef | null>(null)
 const busy = ref<string | null>(null)
 const capes = ref<Record<string, TrsPlayerCape>>({})
 let capesFor = ''
@@ -221,6 +223,9 @@ function join(f: TrsFriend) {
                 <button class="menu-item" role="menuitem" data-testid="friend-share-cape" @click="menuFor = null; shareWith = { uuid: f.uuid, name: f.name }">
                   <SocialIcon name="skins" class="size-4" />{{ t('capeShare.friendMenu') }}
                 </button>
+                <button v-if="events.christmas" class="menu-item" role="menuitem" data-testid="friend-present" @click="menuFor = null; presentTo = { uuid: f.uuid, name: f.name }">
+                  <ChristmasSprite name="gift" class="size-4" />{{ t('christmas.present.menu') }}
+                </button>
                 <button class="menu-item" role="menuitem" data-testid="friend-achievements-menu" @click="menuFor = null; openAchievements(f)">
                   <SocialIcon name="trophy" class="size-4" />{{ t('achievements.friend.menu') }}
                 </button>
@@ -254,6 +259,7 @@ function join(f: TrsFriend) {
       <h2 class="display border-b border-base-800 px-4 py-3 text-base text-base-50">{{ t('social.friends.requests') }}</h2>
       <div class="min-h-0 flex-1 space-y-4 overflow-y-auto p-2">
         <p v-if="!incoming.length && !outgoing.length && !offers" class="px-2 py-6 text-center text-sm text-base-400">{{ t('friends.requests.empty') }}</p>
+        <ChristmasPresents v-if="events.christmas" />
         <CapeOffersList v-if="offers" outgoing compact />
         <div v-if="incoming.length">
           <h3 class="section-title mb-1.5 px-1 text-xs text-base-400">{{ t('friends.requests.incoming') }}</h3>
@@ -305,6 +311,7 @@ function join(f: TrsFriend) {
     </section>
 
     <!-- Dialoge -->
+    <ChristmasPresentDialog v-if="presentTo" :friend="presentTo" @close="presentTo = null" />
     <FriendCapeShareDialog v-if="shareWith" :friend="shareWith" @close="shareWith = null; trs.loadCapeOffers()" />
     <BaseDialog v-if="confirm" :title="confirm.kind === 'remove' ? t('friends.confirm.removeTitle') : t('friends.confirm.blockTitle')" @close="confirm = null">
       <p class="text-sm text-base-200">{{ confirm.kind === 'remove' ? t('social.confirm.remove', { name: confirm.name }) : t('social.confirm.block', { name: confirm.name }) }}</p>

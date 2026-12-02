@@ -475,7 +475,10 @@ async function allowFirewall() {
         <ToggleSwitch v-model="form.ui.animatedBackground" :label="t('settings.appearance.animatedBackgroundTitle')" />
       </SettingRow>
       <SettingRow :title="t('settings.appearance.eventLookTitle')" :description="t('settings.appearance.eventLookDescription')" data-testid="settings-event-look">
-        <ToggleSwitch v-model="form.ui.eventLook" :label="t('settings.appearance.eventLookTitle')" />
+        <div class="flex items-center gap-2">
+          <ChristmasGift v-if="events.christmas" id="gift-launcher-4" :size="12" />
+          <ToggleSwitch v-model="form.ui.eventLook" :label="t('settings.appearance.eventLookTitle')" />
+        </div>
       </SettingRow>
       <SettingRow :title="t('settings.appearance.eventIconsTitle')" :description="t('settings.appearance.eventIconsDescription')">
         <ToggleSwitch v-model="form.ui.eventIcons" :label="t('settings.appearance.eventIconsTitle')" />

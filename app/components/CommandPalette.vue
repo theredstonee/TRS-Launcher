@@ -17,6 +17,8 @@ const settings = useSettingsStore()
 const toasts = useToasts()
 const ui = useUiStore()
 const trs = useTrsStore()
+const events = useEventsStore()
+const christmas = useChristmasStore()
 const openDocs = useDocs()
 
 type Group = 'instances' | 'mods' | 'servers' | 'settings' | 'pages' | 'actions'
@@ -33,6 +35,8 @@ interface Command {
   /** Zusätzliche Wörter, unter denen der Eintrag gefunden werden soll. */
   keywords?: string
   icon?: IconName
+  /** Kleine Marke am Eintrag (z. B. ungeöffnetes Türchen). */
+  mark?: boolean
   instance?: Instance
   iconUrl?: string | null
   run: () => void
@@ -83,6 +87,7 @@ const pages = computed<Command[]>(() => {
     { to: '/skins', label: 'nav.skins', icon: 'skins', keywords: 'palette.keywords.skins' },
     { to: '/social', label: 'nav.social', icon: 'chat', keywords: 'palette.keywords.social' },
     { to: '/achievements', label: 'nav.achievements', icon: 'trophy', keywords: 'palette.keywords.achievements' },
+    ...(events.christmas ? [{ to: '/advent', label: 'nav.advent' as MessageKey, icon: 'gift' as IconName, keywords: 'palette.keywords.advent' as MessageKey }] : []),
     ...(trs.enabled && !messeRestricted.value ? [{ to: '/creator', label: 'nav.creator' as MessageKey, icon: 'star' as IconName, keywords: 'palette.keywords.creator' as MessageKey }] : []),
     // Team-Bereich: für alle Team-Rollen (was sie darin sehen, regeln ihre Rechte).
     ...(trs.isStaff && !messeRestricted.value ? [{ to: '/admin', label: 'nav.admin' as MessageKey, icon: 'admin' as IconName, keywords: 'palette.keywords.admin' as MessageKey }] : []),
@@ -94,9 +99,10 @@ const pages = computed<Command[]>(() => {
       id: `page:${p.to}`,
       group: 'pages' as const,
       title: t(p.label),
-      subtitle: t('palette.openPage'),
+      subtitle: p.to === '/advent' && christmas.waiting ? t('christmas.advent.waiting', christmas.waiting) : t('palette.openPage'),
       keywords: t(p.keywords),
       icon: p.icon,
+      mark: p.to === '/advent' && christmas.waiting > 0,
       run: () => go(p.to),
     }))
 })
@@ -422,6 +428,7 @@ onMounted(async () => {
               </span>
               <span v-if="entry.item.subtitle" class="block truncate text-xs text-base-400">{{ entry.item.subtitle }}</span>
             </span>
+            <span v-if="entry.item.mark" class="size-2 shrink-0 rounded-full bg-lamp-400 shadow-[0_0_6px_var(--color-lamp-400)]" data-testid="palette-advent-mark" />
 
             <button
               v-if="entry.item.second"

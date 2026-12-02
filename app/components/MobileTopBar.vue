@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { logoUrl } from '~/utils/christmas/pixel'
 // Handy: schmale Kopfzeile statt Titelleiste (keine Fenstersteuerung). Auf Unterseiten
 // ein Zurück-Pfeil, sonst das Logo; rechts Aufgaben, Suche und das Konto.
 const route = useRoute()
@@ -23,8 +24,8 @@ function back() {
         <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7" /></svg>
       </button>
       <NuxtLink v-else to="/" class="flex h-11 items-center gap-2 px-2 text-base-200" :aria-label="t('nav.home')">
-        <img src="/icon.png" alt="" class="pointer-events-none size-5 [image-rendering:pixelated]" />
-        <PixelSnowflake v-if="design === 'winter' && !events.lookHalloween" />
+        <img :src="events.lookChristmas ? logoUrl() : '/icon.png'" alt="" class="pointer-events-none size-5 [image-rendering:pixelated]" />
+        <PixelSnowflake v-if="design === 'winter' && !events.lookHalloween && !events.lookChristmas" />
         <PixelFoxMark v-else-if="design === 'fox' && !events.lookHalloween" />
         <span class="display text-[15px] leading-none">TRS Launcher</span>
       </NuxtLink>

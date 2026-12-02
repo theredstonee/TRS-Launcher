@@ -14,6 +14,7 @@ pub mod curseforge;
 pub mod export;
 pub mod extras;
 pub mod files;
+pub mod christmas;
 pub mod halloween;
 pub mod games;
 pub mod hosting;

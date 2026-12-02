@@ -1,0 +1,9 @@
+{
+  "status": 404,
+  "body": {
+    "error": {
+      "code": "door_unknown",
+      "message": "Unknown door"
+    }
+  }
+}
