@@ -151,7 +151,7 @@ describe('advent doors', () => {
     const p = (await players(e, 'Dora'))[0]!
     e.clock.t = DEC24
     for (let n = 1; n <= 24; n++) openDoor(e.ctx, p.uuid, n)
-    expect(badgeRows(e, p.uuid)).toEqual(['adventFan', 'bootFiller'])
+    expect(badgeRows(e, p.uuid)).toEqual(['adventfan', 'bootfiller'])
     expect(ownedEmotes(e.ctx, p.uuid)).toEqual(expect.arrayContaining(['bell_jingle', 'cookie_bake', 'sled_ride', 'snow_angel', 'shooting_star']))
     expect(ownedStickers(e.ctx, p.uuid)).toHaveLength(8)
     expect(one(e.ctx.db, 'SELECT COUNT(*) AS n FROM advent_doors WHERE uuid = ? AND pending = 1', p.uuid)).toEqual({ n: 9 })
@@ -175,8 +175,8 @@ describe('gift hunt', () => {
     expect(last).toEqual({ found: ['gift-web-1'], count: 1, complete: false })
     expect(findGift(e.ctx, p.uuid, GIFT_IDS[0]!)).toEqual({ found: ['gift-web-1'], count: 1, complete: false })
     for (const id of GIFT_IDS) last = findGift(e.ctx, p.uuid, id)
-    expect(last).toEqual({ found: [...GIFT_IDS], count: 12, complete: true, reward: { badge: 'giftHunter', cape: 'xmas_star_bearer' } })
-    expect(badgeRows(e, p.uuid)).toEqual(['giftHunter'])
+    expect(last).toEqual({ found: [...GIFT_IDS], count: 12, complete: true, reward: { badge: 'gifthunter', cape: 'xmas_star_bearer' } })
+    expect(badgeRows(e, p.uuid)).toEqual(['gifthunter'])
     expect(one(e.ctx.db, "SELECT source FROM user_capes WHERE uuid = ? AND cape_id = 'xmas_star_bearer'", p.uuid)).toEqual({ source: 'reward' })
     expect(l.of('christmas_updated')).toHaveLength(12)
     expect(findGift(e.ctx, p.uuid, GIFT_IDS[3]!)).toEqual({ found: [...GIFT_IDS], count: 12, complete: true })
@@ -272,7 +272,7 @@ describe('present swapping', () => {
     openDoor(e.ctx, b.uuid, 1)
     expect(send(b.uuid, 'sticker', 'xmas_snowball')).toBe('recipient_owns')
     expect(ownedStickers(e.ctx, a.uuid)).toEqual(['xmas_snowball'])
-    expect(isTransferable('badge', 'bootFiller')).toBe(false)
+    expect(isTransferable('badge', 'bootfiller')).toBe(false)
     expect(isTransferable('cosmetic', 'snow_cloud')).toBe(false)
     expect(CHRISTMAS_COLOR_CAPE_IDS).toHaveLength(5)
   })
@@ -290,7 +290,7 @@ describe('present swapping', () => {
     const { e, a, b } = await setup()
     const tok = (await login(e, 'Schenker', a.uuid)).token
     const post = (body: unknown) => callRoute(e, presentsPost, { method: 'POST', url: '/v1/me/christmas/presents', headers: auth(tok), body: JSON.stringify(body) })
-    expect((await post({ to: b.uuid, kind: 'badge', item: 'bootFiller', paper: 0 })).status).toBe(400)
+    expect((await post({ to: b.uuid, kind: 'badge', item: 'bootfiller', paper: 0 })).status).toBe(400)
     expect((await post({ to: b.uuid, kind: 'sticker', item: 'xmas_snowball', paper: 7 })).status).toBe(400)
     expect((await post({ to: b.uuid, kind: 'sticker', item: 'xmas_snowball', paper: 0, x: 1 })).status).toBe(400)
     const ok = await post({ to: b.uuid, kind: 'sticker', item: 'xmas_snowball', paper: 2 })
@@ -365,11 +365,11 @@ describe('bundled christmas assets', () => {
     }
   })
 
-  it('badge route accepts camel-case ids and serves loaded art', async () => {
+  it('badge route accepts lowercase ids and serves loaded art', async () => {
     const e = env()
-    const png = readFileSync(join(ART, 'badges', 'giftHunter.png'))
-    e.ctx.halloweenArt.set('badges/giftHunter.png', { png, sha256: 'abc' })
-    const ok = await callRoute(e, badgeFile, { url: '/v1/badges/giftHunter.png', params: { file: 'giftHunter.png' } })
+    const png = readFileSync(join(ART, 'badges', 'gifthunter.png'))
+    e.ctx.halloweenArt.set('badges/gifthunter.png', { png, sha256: 'abc' })
+    const ok = await callRoute(e, badgeFile, { url: '/v1/badges/gifthunter.png', params: { file: 'gifthunter.png' } })
     expect(ok.status).toBe(200)
     const missing = await callRoute(e, badgeFile, { url: '/v1/badges/nope.png', params: { file: 'nope.png' } })
     expect(missing.status).toBe(404)

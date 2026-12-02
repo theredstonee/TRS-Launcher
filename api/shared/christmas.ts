@@ -47,7 +47,7 @@ export const DOORS: readonly DoorDef[] = [
   d(3, 'emote', 'bell_jingle', 'Glöckchen', 'Jingle Bell', 'Cascabel'),
   d(4, 'sticker', 'xmas_cinnamon_star', 'Zimtstern', 'Cinnamon Star', 'Estrella de canela'),
   d(5, 'cape', 'xmas_berry_red', 'Beerenrot', 'Berry Red', 'Rojo baya'),
-  d(6, 'badge', 'bootFiller', 'Stiefelfüller', 'Boot Filler', 'Bota rellena'),
+  d(6, 'badge', 'bootfiller', 'Stiefelfüller', 'Boot Filler', 'Bota rellena'),
   d(7, 'sticker', 'xmas_icicle', 'Eiszapfen', 'Icicle', 'Carámbano'),
   d(8, 'emote', 'cookie_bake', 'Plätzchen backen', 'Baking Cookies', 'Hornear galletas'),
   d(9, 'cape', 'xmas_gingerbread', 'Lebkuchen', 'Gingerbread', 'Pan de jengibre'),
@@ -58,7 +58,7 @@ export const DOORS: readonly DoorDef[] = [
   d(14, 'emote', 'sled_ride', 'Schlittenfahrt', 'Sleigh Ride', 'Paseo en trineo'),
   d(15, 'cape', 'xmas_moon_silver', 'Mondsilber', 'Moon Silver', 'Plata lunar'),
   d(16, 'sticker', 'xmas_reindeer', 'Rentier', 'Reindeer', 'Reno'),
-  d(17, 'badge', 'adventFan', 'Adventsfan', 'Advent Fan', 'Fan del Adviento'),
+  d(17, 'badge', 'adventfan', 'Adventsfan', 'Advent Fan', 'Fan del Adviento'),
   d(18, 'emote', 'snow_angel', 'Schneeengel', 'Snow Angel', 'Ángel de nieve'),
   d(19, 'cape', 'xmas_gold_shine', 'Goldglanz', 'Golden Shine', 'Brillo dorado'),
   d(20, 'sticker', 'xmas_penguin_hat', 'Pinguin mit Mütze', 'Penguin with Hat', 'Pingüino con gorro'),
@@ -80,9 +80,9 @@ export const STAR_CAPE = { id: 'xmas_star_bearer', name: { de: 'Sternenträger',
 export const CHRISTMAS_BADGES = {
   christmas2026: { icon: 'xbadge', name: { de: 'Weihnachten 2026', en: 'Christmas 2026', es: 'Navidad 2026' } },
   newyear2026: { icon: 'xnewyear', name: { de: 'Dabei 2026', en: 'There in 2026', es: 'Presente en 2026' } },
-  giftHunter: { icon: 'xgift', name: { de: 'Geschenkejäger', en: 'Gift Hunter', es: 'Cazador de regalos' } },
-  adventFan: { icon: 'xcandle', name: { de: 'Adventsfan', en: 'Advent Fan', es: 'Fan del Adviento' } },
-  bootFiller: { icon: 'xboot', name: { de: 'Stiefelfüller', en: 'Boot Filler', es: 'Bota rellena' } },
+  gifthunter: { icon: 'xgift', name: { de: 'Geschenkejäger', en: 'Gift Hunter', es: 'Cazador de regalos' } },
+  adventfan: { icon: 'xcandle', name: { de: 'Adventsfan', en: 'Advent Fan', es: 'Fan del Adviento' } },
+  bootfiller: { icon: 'xboot', name: { de: 'Stiefelfüller', en: 'Boot Filler', es: 'Bota rellena' } },
 } as const satisfies Record<string, { icon: string, name: Lang3 }>
 export type ChristmasBadgeId = keyof typeof CHRISTMAS_BADGES
 export const CHRISTMAS_BADGE_IDS = Object.keys(CHRISTMAS_BADGES) as ChristmasBadgeId[]

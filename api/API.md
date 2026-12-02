@@ -6154,7 +6154,7 @@ the website session (cookie + `X-CSRF-Token` for changes, §24.1). Migration 54,
 
 | what | ids |
 |---|---|
-| Profile badges | `christmas2026` (login in the period), `newyear2026` ("Dabei 2026" / "There in 2026", online or sending a `/v1/me` or presence heartbeat on 1 Jan 2027 00:00–00:30 Berlin), `giftHunter` (all 12 gifts), `adventFan` (door 17), `bootFiller` (door 6) |
+| Profile badges | `christmas2026` (login in the period), `newyear2026` ("Dabei 2026" / "There in 2026", online or sending a `/v1/me` or presence heartbeat on 1 Jan 2027 00:00–00:30 Berlin), `gifthunter` (all 12 gifts), `adventfan` (door 17), `bootfiller` (door 6) |
 | Gifts (12) | `gift-web-1..4`, `gift-launcher-1..4`, `gift-client-1..4` (hints in the view) |
 | Stickers | `xmas_snowball` (1), `xmas_cinnamon_star` (4), `xmas_icicle` (7), `xmas_candlelight` (10), `xmas_punch` (13), `xmas_reindeer` (16), `xmas_penguin_hat` (20), `xmas_almost_there` (23) |
 | Emotes (§12) | `bell_jingle` (3), `cookie_bake` (8), `sled_ride` (14), `snow_angel` (18), `shooting_star` (21) |
@@ -6175,7 +6175,7 @@ Christmas badges. They are only in `ChristmasView.badges`, `GET /v1/badges` (nam
 |---|---|
 | `GET /v1/me/christmas` | `ChristmasView` (below). Also grants `christmas2026` (and `newyear2026` in its window) like `GET /v1/me`. |
 | `POST /v1/me/christmas/doors/{n}` | `{ door, openedAt, reward: Reward }` – `404 door_unknown` (n outside 1–24), `403 event_inactive` (also after the catch-up period), `409 door_early` with `opensAt` in the error body, `409 door_opened`. Today's door is by Berlin calendar day; any earlier door can be caught up. |
-| `POST /v1/me/christmas/gifts/{id}` | `{ found: string[], count, complete, reward?: { badge: "giftHunter", cape: "xmas_star_bearer" } }` – `404 gift_unknown`, `403 event_inactive`, `429` (one per 2 s). Idempotent; `reward` only in the answer to the 12th find. |
+| `POST /v1/me/christmas/gifts/{id}` | `{ found: string[], count, complete, reward?: { badge: "gifthunter", cape: "xmas_star_bearer" } }` – `404 gift_unknown`, `403 event_inactive`, `429` (one per 2 s). Idempotent; `reward` only in the answer to the 12th find. |
 | `GET /v1/me/christmas/presents` | `{ received: Present[], sent: Present[], unwrapFrom, canUnwrap, giftable: { kind, id, name }[], friends: { uuid, name }[] }` (newest 100 each; unopened received first; `giftable` = transferable parts you own now, `friends` = possible recipients). |
 | `POST /v1/me/christmas/presents` | body `{ to: uuid, kind: "sticker"\|"emote"\|"cape", item: string, paper: 0\|1\|2 }` → `201 Present` (the sender's view). The part **moves**: it is removed from the sender (an equipped cape/emote is taken off) and sits wrapped at the friend. Errors: `403 event_inactive`, `403 not_friends` (not a friend, blocked either way), `404 player_not_found`, `400 invalid_recipient` (yourself), `400 not_transferable` (only Christmas stickers, emotes and cape colours), `409 not_owned`, `409 recipient_owns`, `409 inbox_full` (30 unopened per friend). |
 | `POST /v1/me/christmas/presents/{id}/unwrap` | `{ present: Present, reward: Reward }` – only the recipient, from 24 Dec 00:00 Berlin: `404 present_not_found`, `409 too_early` (+ `opensAt`), `409 already_opened`, `409 item_unavailable`. Works after the event ended. |
@@ -6207,8 +6207,8 @@ Rate limits: doors 30/min, gifts 1 per 2 s, presents (send + unwrap) 20/min per 
 
 - `GET /v1/events/me`: `christmas_updated` + the whole `ChristmasView` (flat) after a door, a gift, a badge or a present
   (sender, recipient and on unwrapping again the sender).
-- Public: `GET /v1/stickers` and `GET /v1/badges` also list the Christmas stickers/badges (PNG ×8, `…/{id}.png`, badge ids are
-  camel-case, e.g. `/v1/badges/giftHunter.png`).
+- Public: `GET /v1/stickers` and `GET /v1/badges` also list the Christmas stickers/badges (PNG ×8, `…/{id}.png`, badge ids are lowercase
+  e.g. `/v1/badges/gifthunter.png`).
 - Tables (migration 54): `advent_doors(uuid, door, opened_at, pending)`, `christmas_gifts(uuid, gift, found_at)`,
   `christmas_presents(id, from_uuid, to_uuid, kind, item_id, paper, created_at, opened_at)`; 8 stickers, event `christmas`
   (off). Art: `assets/christmas/{stickers,badges}` from `scripts/generate-christmas.mjs`.

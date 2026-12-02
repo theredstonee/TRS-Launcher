@@ -282,11 +282,11 @@ export interface GiftFindResult {
   found: string[]
   count: number
   complete: boolean
-  reward?: { badge: 'giftHunter', cape: string }
+  reward?: { badge: 'gifthunter', cape: string }
 }
 
 function grantHunter(ctx: AppContext, uuid: string): boolean {
-  const badge = grantBadgeId(ctx, uuid, 'giftHunter')
+  const badge = grantBadgeId(ctx, uuid, 'gifthunter')
   let cape = false
   if (itemExists(ctx, 'cape', STAR_CAPE.id)) cape = grantCape(ctx, uuid, STAR_CAPE.id, 'reward')
   else console.warn(`[trs-api] christmas: cape ${STAR_CAPE.id} missing – granted once it exists (next start)`)
@@ -313,7 +313,7 @@ export function findGift(ctx: AppContext, uuid: string, id: string): GiftFindRes
     found,
     count: found.length,
     complete,
-    ...(added && complete ? { reward: { badge: 'giftHunter' as const, cape: STAR_CAPE.id } } : {}),
+    ...(added && complete ? { reward: { badge: 'gifthunter' as const, cape: STAR_CAPE.id } } : {}),
   }
 }
 
