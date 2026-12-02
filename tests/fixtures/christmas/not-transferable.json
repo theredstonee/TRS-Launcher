@@ -1,0 +1,9 @@
+{
+  "status": 400,
+  "body": {
+    "error": {
+      "code": "not_transferable",
+      "message": "This item cannot be given away"
+    }
+  }
+}

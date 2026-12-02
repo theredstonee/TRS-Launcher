@@ -1,0 +1,27 @@
+{
+  "status": 201,
+  "body": {
+    "id": "08e2f51a43da8f5e511d3827",
+    "from": {
+      "uuid": "a11ce0a11ce0a11ce0a11ce0a11ce0a1",
+      "name": "TestAlice"
+    },
+    "to": {
+      "uuid": "b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0",
+      "name": "TestBob"
+    },
+    "kind": "sticker",
+    "item": {
+      "id": "xmas_snowball",
+      "name": {
+        "de": "Schneeball",
+        "en": "Snowball",
+        "es": "Bola de nieve"
+      }
+    },
+    "paper": 1,
+    "createdAt": "2026-12-02T15:14:23.246Z",
+    "openedAt": null,
+    "canUnwrap": false
+  }
+}

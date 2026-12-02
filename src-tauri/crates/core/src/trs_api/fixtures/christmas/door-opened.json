@@ -1,0 +1,18 @@
+{
+  "status": 200,
+  "body": {
+    "door": 2,
+    "openedAt": "2026-12-02T15:13:57.304Z",
+    "reward": {
+      "kind": "cape",
+      "id": "xmas_fir_green",
+      "name": {
+        "de": "Tannengrün",
+        "en": "Fir Green",
+        "es": "Verde abeto"
+      },
+      "transferable": true,
+      "available": true
+    }
+  }
+}

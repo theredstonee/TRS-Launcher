@@ -290,7 +290,7 @@ fn present_id(id: &str) -> bool {
 }
 
 impl Present {
-    fn from_value(v: &Value) -> Option<Self> {
+    pub(super) fn from_value(v: &Value) -> Option<Self> {
         let id = v.get("id")?.as_str().filter(|s| present_id(s))?.to_owned();
         let kind = v.get("kind").and_then(Value::as_str).filter(|k| PRESENT_KINDS.contains(k))?.to_owned();
         let item = v
@@ -348,7 +348,7 @@ impl Presents {
         v.and_then(Value::as_array).into_iter().flatten().take(MAX_PRESENTS).filter_map(Present::from_value).collect()
     }
 
-    fn from_value(v: &Value) -> Self {
+    pub(super) fn from_value(v: &Value) -> Self {
         Self {
             received: Self::list(v.get("received")),
             sent: Self::list(v.get("sent")),

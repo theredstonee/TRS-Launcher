@@ -1,0 +1,9 @@
+{
+  "status": 400,
+  "body": {
+    "error": {
+      "code": "invalid_recipient",
+      "message": "You cannot send a present to yourself"
+    }
+  }
+}
