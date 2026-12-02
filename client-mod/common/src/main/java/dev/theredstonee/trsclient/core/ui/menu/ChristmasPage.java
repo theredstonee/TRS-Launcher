@@ -129,7 +129,7 @@ public final class ChristmasPage {
 		boolean all = found >= service.total();
 		String hint = service.nextHint();
 		String text = all ? I18n.tr("christmas.page.huntDone")
-				: (hint != null ? I18n.tr("christmas.page.riddle", hint) : I18n.tr("christmas.page.huntLoading"));
+				: (hint != null ? I18n.tr("christmas.page.riddle", hint) : (service.state() == null ? I18n.tr("christmas.page.huntLoading") : ""));
 		List<String> riddle = Paint.wrap(c, text, w - 16);
 		int slots = Gifts.TOTAL;
 		int slotW = Math.max(14, Math.min(20, (w - 16) / slots));

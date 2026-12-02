@@ -80,7 +80,7 @@ public final class ChristmasService {
 		if (s == null || s.gifts == null || s.gifts.hints == null) return null;
 		List<String> done = found();
 		for (ChristmasApi.Hint h : s.gifts.hints) {
-			if (h != null && h.id != null && !done.contains(h.id)) return ChristmasApi.name(h.hint, I18n.code(), null);
+			if (h != null && h.id != null && Gifts.CLIENT_IDS.contains(h.id) && (h.place == null || "client".equals(h.place)) && !done.contains(h.id)) return ChristmasApi.name(h.hint, I18n.code(), null);
 		}
 		return null;
 	}

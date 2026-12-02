@@ -186,6 +186,18 @@ class ChristmasTest {
 	}
 
 	@Test
+	void onlyClientHintsAreShown() {
+		ChristmasService service = ChristmasService.get();
+		service.setStateForTest(ChristmasApi.parseState("{\"active\":true,\"gifts\":{\"total\":12,\"found\":[\"gift-client-1\"],\"hints\":["
+				+ "{\"id\":\"gift-web-1\",\"place\":\"website\",\"hint\":{\"en\":\"Web\"}},"
+				+ "{\"id\":\"gift-client-2\",\"place\":\"client\",\"hint\":{\"en\":\"Client\"}}]}}"));
+		assertEquals("Client", service.nextHint());
+		assertEquals(12, service.total());
+		service.applyFind("gift-client-2", null);
+		assertNull(service.nextHint());
+	}
+
+	@Test
 	void applyDoorAndFindUpdateTheState() {
 		ChristmasService service = ChristmasService.get();
 		service.demoState(5);

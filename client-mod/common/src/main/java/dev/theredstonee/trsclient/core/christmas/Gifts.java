@@ -15,6 +15,8 @@ public final class Gifts {
 			"gift-web-1", "gift-web-2", "gift-web-3", "gift-web-4",
 			"gift-launcher-1", "gift-launcher-2", "gift-launcher-3", "gift-launcher-4",
 			"gift-client-1", "gift-client-2", "gift-client-3", "gift-client-4"));
+	public static final List<String> CLIENT_IDS = Collections.unmodifiableList(Arrays.asList(
+			"gift-client-1", "gift-client-2", "gift-client-3", "gift-client-4"));
 	public static final String CLIENT_TITLE = "gift-client-1";
 	public static final String CLIENT_OPTIONS = "gift-client-2";
 	public static final String CLIENT_SERVERS = "gift-client-3";
