@@ -1,7 +1,7 @@
 //! Weihnachten 2026: Adventskalender, Geschenke-Suche, Wichteln.
 
 use tauri::State;
-use trs_core::trs_api::christmas::{ChristmasReward, ChristmasState, DoorOpened, GiftFound, Presents};
+use trs_core::trs_api::christmas::{ChristmasState, DoorOpened, GiftFound, Presents, Unwrapped};
 
 use crate::LauncherState;
 use crate::error::CommandResult;
@@ -27,11 +27,11 @@ pub async fn christmas_presents(launcher: State<'_, LauncherState>) -> CommandRe
 }
 
 #[tauri::command]
-pub async fn christmas_send_present(launcher: State<'_, LauncherState>, to: String, kind: String, item: String, paper: String) -> CommandResult<()> {
-    Ok(launcher.christmas_send_present(&to, &kind, &item, &paper).await?)
+pub async fn christmas_send_present(launcher: State<'_, LauncherState>, to: String, kind: String, item: String, paper: u8) -> CommandResult<()> {
+    Ok(launcher.christmas_send_present(&to, &kind, &item, paper).await?)
 }
 
 #[tauri::command]
-pub async fn christmas_unwrap_present(launcher: State<'_, LauncherState>, id: String) -> CommandResult<Option<ChristmasReward>> {
+pub async fn christmas_unwrap_present(launcher: State<'_, LauncherState>, id: String) -> CommandResult<Unwrapped> {
     Ok(launcher.christmas_unwrap_present(&id).await?)
 }

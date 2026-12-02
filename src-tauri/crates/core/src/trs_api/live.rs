@@ -238,6 +238,8 @@ pub enum LiveEvent {
     EventsChanged { events: Vec<String>, look: Vec<String> },
     /// Halloween 2026 (§36): Kürbis gefunden, angeklopft oder Abzeichen bekommen – voller Stand.
     HalloweenUpdated(Box<super::halloween::HalloweenState>),
+    /// Weihnachten 2026 (§45): Türchen, Geschenk, Abzeichen oder Paket – voller Stand.
+    ChristmasUpdated(Box<super::christmas::ChristmasState>),
     /// Creator-Programm (§35.7): eigenes Symbol/Umhang geprüft, Stufe geändert, entzogen, Antrag beantwortet …
     /// `action`: nur bei `team_changed` – was das Team im Team-Modus geändert hat (z. B. `code.create`).
     CreatorUpdated { kind: String, reason: Option<String>, tier: Option<String>, milestone: Option<String>, helper: Option<UserRef>, action: Option<String> },
@@ -507,6 +509,9 @@ pub fn decode(event: &str, data: &str) -> Option<LiveEvent> {
     // Halloween (§36): Nutzlast = Stand von `GET /v1/me/halloween`.
     if event.starts_with("halloween_") {
         return super::halloween::decode_live(event, data);
+    }
+    if event.starts_with("christmas_") {
+        return super::christmas::decode_live(event, data);
     }
     let d: D = serde_json::from_str(data).ok()?;
     let message = |d: D| -> Option<(String, Box<ChatMessage>)> {

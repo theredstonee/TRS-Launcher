@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { BIG_DOORS, DOOR_COUNT, DOOR_REWARDS, doorState, GIFT_TOTAL, SPRITE_FOR_KIND } from '~/utils/christmas'
+import { SPRITE_FOR_KIND, type Door } from '~/utils/christmas'
 import { woodTexture } from '~/utils/christmas/wood'
 import { localText } from '~/utils/halloween'
 
@@ -11,7 +11,6 @@ const toasts = useToasts()
 const status = ref('')
 const wobble = ref<number | null>(null)
 const board = useTemplateRef<HTMLElement>('board')
-const doors = Array.from({ length: DOOR_COUNT }, (_, i) => i + 1)
 
 onMounted(() => {
   void christmas.load()
@@ -23,51 +22,48 @@ onMounted(() => {
 
 const ready = computed(() => !!christmas.state)
 const unavailable = computed(() => !events.christmas || (!trs.enabled && !christmas.demo))
-const hint = computed(() => localText(christmas.state?.gifts.nextHint, currentLocale.value))
+const hint = computed(() => {
+  const state = christmas.state
+  if (!state) return ''
+  const next = state.gifts.hints.find((h) => !state.gifts.found.includes(h.id))
+  return next ? localText(next.hint, currentLocale.value) : ''
+})
 const bulbs = computed(() => Array.from({ length: christmas.total }, (_, i) => i < christmas.found))
 const badges = computed(() => christmas.state?.badges ?? [])
 
-function stateOf(n: number) {
-  return doorState(n, christmas.today, christmas.opened)
+function rewardName(d: Door): string {
+  return d.reward ? localText(d.reward.name, currentLocale.value) || d.reward.id : ''
 }
 
-function rewardName(n: number): string {
-  return tKey(`christmas.rewards.${n}`)
+function kindLabel(d: Door): string {
+  return d.reward ? tKey(`christmas.kinds.${d.reward.kind}`) : ''
 }
 
-function kindLabel(n: number): string {
-  return tKey(`christmas.kinds.${DOOR_REWARDS[n - 1]}`)
+function sprite(d: Door) {
+  return SPRITE_FOR_KIND[d.reward?.kind ?? 'other']
 }
 
-function sprite(n: number) {
-  return SPRITE_FOR_KIND[DOOR_REWARDS[n - 1] ?? 'other']
-}
-
-async function pick(n: number) {
-  const s = stateOf(n)
-  if (s === 'locked') {
+async function pick(d: Door) {
+  if (d.state === 'locked') {
     wobble.value = null
     await nextTick()
-    wobble.value = n
-    status.value = t('christmas.advent.locked', { n })
+    wobble.value = d.door
+    status.value = t('christmas.advent.locked', { n: d.door })
     return
   }
-  if (s === 'open') {
-    status.value = t('christmas.advent.reward', { n, kind: kindLabel(n), name: rewardName(n) })
+  if (d.state === 'open') {
+    status.value = d.reward ? t('christmas.advent.reward', { n: d.door, kind: kindLabel(d), name: rewardName(d) }) : ''
     return
   }
-  if (!christmas.on) {
+  if (!christmas.state?.doorsActive) {
     status.value = t('christmas.advent.ended')
     return
   }
-  const r = await christmas.openDoor(n)
+  const r = await christmas.openDoor(d.door)
   if (!r) return
-  status.value = t('christmas.advent.opened', { n, kind: kindLabel(n), name: r.reward ? rewardLabel(r.reward) : rewardName(n) })
-  toasts.ok(t('christmas.advent.toast', { n }))
-}
-
-function rewardLabel(r: { name: { de: string; en: string; es: string } }): string {
-  return localText(r.name, currentLocale.value)
+  const opened = christmas.doors.find((x) => x.door === d.door)
+  if (opened) status.value = t('christmas.advent.opened', { n: d.door, kind: kindLabel(opened), name: rewardName(opened) })
+  toasts.ok(t('christmas.advent.toast', { n: d.door }))
 }
 </script>
 
@@ -82,26 +78,28 @@ function rewardLabel(r: { name: { de: string; en: string; es: string } }): strin
       <div>
         <div ref="board" class="board" data-testid="advent-board">
           <button
-            v-for="n in doors"
-            :key="n"
+            v-for="d in christmas.doors"
+            :key="d.door"
             type="button"
             class="door"
             :class="[
-              `is-${stateOf(n)}`,
-              { big: BIG_DOORS.includes(n as 12 | 24), d12: n === 12, d24: n === 24, wobble: wobble === n },
+              `is-${d.state}`,
+              { big: d.big, d12: d.door === 12, d24: d.door === 24, wobble: wobble === d.door },
             ]"
-            :aria-label="t('christmas.advent.doorLabel', { n })"
-            :data-testid="`door-${n}`"
-            @click="pick(n)"
+            :aria-label="t('christmas.advent.doorLabel', { n: d.door })"
+            :data-testid="`door-${d.door}`"
+            @click="pick(d)"
             @animationend="wobble = null"
           >
             <span class="niche">
-              <ChristmasSprite :name="sprite(n)" class="niche-sprite" :class="{ large: BIG_DOORS.includes(n as 12 | 24) }" />
-              <b>{{ rewardName(n) }}</b>
-              <i>{{ kindLabel(n) }}</i>
+              <template v-if="d.reward">
+                <ChristmasSprite :name="sprite(d)" class="niche-sprite" :class="{ large: d.big }" />
+                <b>{{ rewardName(d) }}</b>
+                <i>{{ kindLabel(d) }}</i>
+              </template>
             </span>
             <span class="front">
-              <ChristmasDigits :value="n" class="num" />
+              <ChristmasDigits :value="d.door" class="num" />
               <em>{{ t('christmas.advent.catchUp') }}</em>
             </span>
           </button>
@@ -116,8 +114,8 @@ function rewardLabel(r: { name: { de: string; en: string; es: string } }): strin
           <div class="mt-3 flex flex-wrap gap-1.5" :aria-label="t('christmas.hunt.count', { n: christmas.found, total: christmas.total })">
             <i v-for="(on, i) in bulbs" :key="i" class="bulb" :class="{ on }" />
           </div>
-          <p class="mt-2 text-xs text-base-200">{{ t('christmas.hunt.count', { n: christmas.found, total: GIFT_TOTAL }) }}</p>
-          <p v-if="hint && christmas.found < christmas.total" class="mt-2 text-xs text-lamp-300">{{ t('christmas.hunt.hint', { text: hint }) }}</p>
+          <p class="mt-2 text-xs text-base-200">{{ t('christmas.hunt.count', { n: christmas.found, total: christmas.total }) }}</p>
+          <p v-if="hint" class="mt-2 text-xs text-lamp-300">{{ t('christmas.hunt.hint', { text: hint }) }}</p>
           <p class="mt-2 text-xs text-base-400">{{ t('christmas.hunt.reward') }}</p>
         </section>
 

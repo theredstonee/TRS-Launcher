@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { giftLabel, PAPERS, type Giftable, type Paper } from '~/utils/christmas'
+import { giftLabel, PAPERS, type Giftable } from '~/utils/christmas'
 import { PAPER_COLORS } from '~/utils/christmas/pixel'
 import type { TrsUserRef } from '~/utils/trs'
 
@@ -10,15 +10,15 @@ const christmas = useChristmasStore()
 const toasts = useToasts()
 const items = ref<Giftable[] | null>(null)
 const picked = ref<Giftable | null>(null)
-const paper = ref<Paper>('berry')
+const paper = ref(0)
 const sending = ref(false)
 
 onMounted(async () => {
   items.value = (await christmas.loadPresents())?.giftable ?? []
 })
 
-const colors = computed(() => PAPER_COLORS[paper.value])
-const kindOrder = ['sticker', 'emote', 'capecolor'] as const
+const colors = computed(() => PAPER_COLORS[PAPERS[paper.value] ?? 'berry'])
+const kindOrder = ['sticker', 'emote', 'cape'] as const
 const groups = computed(() =>
   kindOrder
     .map((kind) => ({ kind, list: (items.value ?? []).filter((i) => i.kind === kind) }))
@@ -66,7 +66,7 @@ async function send() {
 
         <h3 class="label mt-3">{{ t('christmas.present.stepPaper') }}</h3>
         <div class="flex flex-wrap gap-1.5">
-          <button v-for="p in PAPERS" :key="p" type="button" class="chip" :aria-pressed="paper === p" @click="paper = p">
+          <button v-for="(p, i) in PAPERS" :key="p" type="button" class="chip" :aria-pressed="paper === i" @click="paper = i">
             {{ tKey(`christmas.present.papers.${p}`) }}
           </button>
         </div>

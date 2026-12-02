@@ -293,14 +293,13 @@ import type {
 import { presetCheckSchema, presetPickListSchema, sharedFolderStatusSchema } from './schemas'
 import { pingStatusSchema } from './ping'
 import {
-  christmasRewardSchema,
   christmasStateSchema,
   doorOpenedSchema,
   giftFoundSchema,
   presentsSchema,
+  unwrappedSchema,
   type LauncherGift,
   type PresentKind,
-  type Paper,
 } from './christmas'
 import { badgeImageSchema, halloweenStateSchema, pumpkinFoundSchema, stickerSchema, trickOutcomeSchema, type LauncherPumpkin } from './halloween'
 
@@ -1317,8 +1316,8 @@ export const backend = {
     openDoor: (door: number) => checked(doorOpenedSchema, 'christmas_open_door', { door }),
     findGift: (id: LauncherGift) => checked(giftFoundSchema, 'christmas_find_gift', { id }),
     presents: () => checked(presentsSchema, 'christmas_presents'),
-    sendPresent: (to: string, kind: PresentKind, item: string, paper: Paper) => call<void>('christmas_send_present', { to, kind, item, paper }),
-    unwrapPresent: (id: string) => checked(christmasRewardSchema, 'christmas_unwrap_present', { id }),
+    sendPresent: (to: string, kind: PresentKind, item: string, paper: number) => call<void>('christmas_send_present', { to, kind, item, paper }),
+    unwrapPresent: (id: string) => checked(unwrappedSchema, 'christmas_unwrap_present', { id }),
   },
 
   /**

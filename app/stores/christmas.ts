@@ -3,36 +3,62 @@ import { computed, ref, watch } from 'vue'
 import { backend, errorMessage } from '../utils/backend'
 import {
   christmasFeaturesOn,
-  CHRISTMAS_END,
   DOOR_COUNT,
   GIFT_TOTAL,
   showGift,
-  todayDoor,
   waitingDoors,
   type ChristmasReward,
   type ChristmasState,
+  type ChristmasUpdatedEvent,
+  type Door,
   type LauncherGift,
-  type Paper,
   type Presents,
   type PresentKind,
+  type Unwrapped,
 } from '../utils/christmas'
 import { t } from '../utils/i18n'
+
+const DEMO_TODAY = 6
+const DEMO_OPEN = [1, 2, 4]
+
+function demoReward(door: number): ChristmasReward {
+  const name = { de: `Demo ${door}`, en: `Demo ${door}`, es: `Demo ${door}` }
+  return { kind: door % 3 === 0 ? 'emote' : 'sticker', id: `demo_${door}`, name, transferable: true, available: true }
+}
+
+function demoDoors(opened: readonly number[]): Door[] {
+  return Array.from({ length: DOOR_COUNT }, (_, i) => {
+    const door = i + 1
+    const open = opened.includes(door)
+    return {
+      door,
+      big: door === 12 || door === 24,
+      state: open ? 'open' : door === DEMO_TODAY ? 'today' : door < DEMO_TODAY ? 'missed' : 'locked',
+      opensAt: null,
+      openedAt: open ? new Date().toISOString() : null,
+      reward: open ? demoReward(door) : null,
+    }
+  })
+}
 
 function demoState(): ChristmasState {
   return {
     active: true,
-    endsAt: CHRISTMAS_END,
-    catchUpUntil: null,
-    today: 6,
-    opened: [1, 2, 4],
+    doorsActive: true,
+    startsAt: null,
+    endsAt: null,
+    catchUpEndsAt: null,
+    newYearAt: null,
+    today: DEMO_TODAY,
+    nextDoorAt: null,
+    doors: demoDoors(DEMO_OPEN),
     gifts: {
       total: GIFT_TOTAL,
       found: ['gift-web-1', 'gift-client-2'],
-      nextHint: { de: 'Das Dorf hat ein Fenster, das nie ausgeht.', en: 'The village has a window that never goes dark.', es: 'El pueblo tiene una ventana que nunca se apaga.' },
+      hints: [{ id: 'gift-launcher-1', place: 'launcher', hint: { de: 'Das Dorf hat ein Fenster, das nie ausgeht.', en: 'The village has a window that never goes dark.', es: 'El pueblo tiene una ventana que nunca se apaga.' } }],
     },
     badges: ['christmas2026'],
-    unwrapFrom: null,
-    waiting: 0,
+    presents: { unopened: 1, unwrapFrom: null, canUnwrap: false },
   }
 }
 
@@ -40,15 +66,16 @@ const DEMO_FRIEND = { uuid: '7f5eb4a770b24574ad99382d42163623', name: 'Mira' }
 
 function demoPresents(): Presents {
   return {
-    incoming: [
-      { id: '1', from: DEMO_FRIEND, to: null, kind: 'sticker', itemId: 'xmas_cookie', name: { de: 'Zimtstern', en: 'Cinnamon star', es: 'Estrella de canela' }, paper: 'fir', createdAt: null, openedAt: null },
-    ],
-    outgoing: [],
+    received: [{ id: 'a1', from: DEMO_FRIEND, to: null, kind: 'sticker', item: null, paper: 1, createdAt: null, openedAt: null, canUnwrap: false }],
+    sent: [],
+    unwrapFrom: null,
+    canUnwrap: false,
     giftable: [
-      { kind: 'sticker', id: 'xmas_cookie', name: { de: 'Zimtstern', en: 'Cinnamon star', es: 'Estrella de canela' } },
-      { kind: 'emote', id: 'xmas_bell', name: { de: 'Glöckchen', en: 'Jingle bell', es: 'Cascabel' } },
-      { kind: 'capecolor', id: 'xmas_berry', name: { de: 'Beerenrot', en: 'Berry red', es: 'Rojo baya' } },
+      { kind: 'sticker', id: 'xmas_cinnamon_star', name: { de: 'Zimtstern', en: 'Cinnamon star', es: 'Estrella de canela' } },
+      { kind: 'emote', id: 'bell_jingle', name: { de: 'Glöckchen', en: 'Jingle bell', es: 'Cascabel' } },
+      { kind: 'cape', id: 'xmas_berry_red', name: { de: 'Beerenrot', en: 'Berry red', es: 'Rojo baya' } },
     ],
+    friends: [DEMO_FRIEND],
   }
 }
 
@@ -58,16 +85,13 @@ export const useChristmasStore = defineStore('christmas', () => {
   const error = ref<string | null>(null)
   const presents = ref<Presents | null>(null)
   const demo = import.meta.dev && typeof location !== 'undefined' && new URLSearchParams(location.search).has('xmasdemo')
-  const now = ref(Date.now())
-  if (typeof setInterval === 'function') setInterval(() => (now.value = Date.now()), 60_000)
 
-  const on = computed(() => christmasFeaturesOn(state.value, now.value))
-  const today = computed(() => todayDoor(state.value, now.value))
-  const opened = computed(() => state.value?.opened ?? [])
-  const waiting = computed(() => (on.value ? waitingDoors(state.value, now.value) : 0))
+  const on = computed(() => christmasFeaturesOn(state.value))
+  const doors = computed(() => state.value?.doors ?? [])
+  const waiting = computed(() => waitingDoors(state.value))
   const found = computed(() => state.value?.gifts.found.length ?? 0)
   const total = computed(() => state.value?.gifts.total ?? GIFT_TOTAL)
-  const visible = (id: LauncherGift) => showGift(state.value, id, now.value)
+  const visible = (id: LauncherGift) => showGift(state.value, id)
 
   async function load() {
     const events = useEventsStore()
@@ -101,19 +125,15 @@ export const useChristmasStore = defineStore('christmas', () => {
   async function openDoor(door: number): Promise<{ reward: ChristmasReward | null } | null> {
     if (opening.has(door) || door < 1 || door > DOOR_COUNT) return null
     opening.add(door)
-    const toasts = useToasts()
     try {
-      const r = demo
-        ? { door, opened: [...opened.value, door], reward: null }
-        : await backend.christmas.openDoor(door)
+      const r = demo ? { door, openedAt: new Date().toISOString(), reward: demoReward(door) } : await backend.christmas.openDoor(door)
       if (state.value) {
-        const list = [...new Set([...state.value.opened, ...r.opened, door])].sort((a, b) => a - b)
-        state.value = { ...state.value, opened: list }
+        state.value = { ...state.value, doors: state.value.doors.map((d) => (d.door === door ? { ...d, state: 'open', openedAt: r.openedAt, reward: r.reward } : d)) }
       }
       if (!demo) useTrsStore().capesRevision++
       return { reward: r.reward }
     } catch (e) {
-      toasts.error(e)
+      useToasts().error(e)
       return null
     } finally {
       opening.delete(door)
@@ -160,24 +180,31 @@ export const useChristmasStore = defineStore('christmas', () => {
     return presents.value
   }
 
-  async function sendPresent(to: string, kind: PresentKind, item: string, paper: Paper) {
+  async function sendPresent(to: string, kind: PresentKind, item: string, paper: number) {
     if (demo) {
       if (presents.value) presents.value = { ...presents.value, giftable: presents.value.giftable.filter((g) => !(g.kind === kind && g.id === item)) }
       return
     }
     await backend.christmas.sendPresent(to, kind, item, paper)
     await loadPresents()
+    useTrsStore().capesRevision++
   }
 
-  async function unwrap(id: string): Promise<ChristmasReward | null> {
+  async function unwrap(id: string): Promise<Unwrapped | null> {
     if (demo) {
-      if (presents.value) presents.value = { ...presents.value, incoming: presents.value.incoming.map((p) => (p.id === id ? { ...p, openedAt: new Date().toISOString() } : p)) }
+      if (presents.value) presents.value = { ...presents.value, received: presents.value.received.map((p) => (p.id === id ? { ...p, openedAt: new Date().toISOString() } : p)) }
       return null
     }
-    const reward = await backend.christmas.unwrapPresent(id)
-    await loadPresents()
+    const r = await backend.christmas.unwrapPresent(id)
+    await Promise.all([loadPresents(), load()])
     useTrsStore().capesRevision++
-    return reward
+    return r
+  }
+
+  function onLiveEvent(e: ChristmasUpdatedEvent) {
+    const { type: _type, ...rest } = e
+    state.value = rest
+    if (presents.value) void loadPresents()
   }
 
   if (typeof window !== 'undefined') {
@@ -190,5 +217,5 @@ export const useChristmasStore = defineStore('christmas', () => {
     )
   }
 
-  return { state, loading, error, presents, demo, on, today, opened, waiting, found, total, visible, load, openDoor, findGift, loadPresents, sendPresent, unwrap }
+  return { state, loading, error, presents, demo, on, doors, waiting, found, total, visible, load, openDoor, findGift, loadPresents, sendPresent, unwrap, onLiveEvent }
 })

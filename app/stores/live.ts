@@ -82,6 +82,7 @@ export const useLiveStore = defineStore('live', () => {
       useCreatorStore().me ? useCreatorStore().load() : Promise.resolve(),
       usePartnerStore().loaded ? usePartnerStore().load() : Promise.resolve(),
       useHalloweenStore().state ? useHalloweenStore().load() : Promise.resolve(),
+      useChristmasStore().state ? useChristmasStore().load() : Promise.resolve(),
     ])
   }
 
@@ -211,6 +212,9 @@ export const useLiveStore = defineStore('live', () => {
         return
       case 'achievement_unlocked':
         return useAchievementsStore().onLiveEvent(e)
+      case 'christmas_updated':
+        useChristmasStore().onLiveEvent(e)
+        return
       case 'halloween_updated':
         useHalloweenStore().onLiveEvent(e)
         return
