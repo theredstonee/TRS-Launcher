@@ -167,8 +167,10 @@ class ChristmasTest {
 
 	@Test
 	void stateParsesAndDoorsFollowToday() {
-		ChristmasApi.State s = ChristmasApi.parseState("{\"active\":true,\"advent\":{\"today\":3,\"total\":24,\"opened\":[1]},"
-				+ "\"gifts\":{\"total\":12,\"found\":[\"gift-client-1\",\"x\"],\"nextHint\":{\"de\":\"Hinweis\",\"en\":\"Hint\"}}}");
+		ChristmasApi.State s = ChristmasApi.parseState("{\"active\":true,\"doorsActive\":true,\"today\":3,"
+				+ "\"doors\":[{\"door\":1,\"state\":\"open\"},{\"door\":2,\"state\":\"missed\"},{\"door\":3,\"state\":\"today\"},{\"door\":4,\"state\":\"locked\"}],"
+				+ "\"gifts\":{\"total\":12,\"found\":[\"gift-client-1\",\"x\"],\"hints\":[{\"id\":\"gift-client-1\",\"place\":\"client\",\"hint\":{\"de\":\"Eins\"}},"
+				+ "{\"id\":\"gift-client-2\",\"place\":\"client\",\"hint\":{\"de\":\"Zwei\",\"en\":\"Two\"}}]},\"type\":\"christmas_updated\"}");
 		assertNotNull(s);
 		ChristmasService service = ChristmasService.get();
 		service.setStateForTest(s);
@@ -176,6 +178,7 @@ class ChristmasTest {
 		assertEquals(3, service.nextDoor());
 		assertEquals(1, service.openedCount());
 		assertEquals(1, service.foundCount());
+		assertEquals("Two", service.nextHint());
 		assertFalse(service.giftVisible("gift-client-1"));
 		assertTrue(service.giftVisible("gift-client-2"));
 		assertNull(ChristmasApi.parseState("{kaputt"));

@@ -27,32 +27,57 @@ public final class ChristmasApi {
 
 	public static final class State {
 		public Boolean active;
+		public Boolean doorsActive;
+		public String startsAt;
 		public String endsAt;
-		public Advent advent;
+		public String catchUpEndsAt;
+		public String newYearAt;
+		public Integer today;
+		public String nextDoorAt;
+		public List<Door> doors;
 		public GiftHunt gifts;
 		public List<String> badges;
+		public Presents presents;
 	}
 
-	public static final class Advent {
-		public Integer today;
-		public Integer total;
-		public List<Integer> opened;
+	public static final class Door {
+		public Integer door;
+		public Boolean big;
+		public String state;
+		public String opensAt;
+		public String openedAt;
+		public Reward reward;
+	}
+
+	public static final class Presents {
+		public Integer unopened;
+		public String unwrapFrom;
+		public Boolean canUnwrap;
 	}
 
 	public static final class GiftHunt {
 		public Integer total;
 		public List<String> found;
-		public Map<String, String> nextHint;
+		public List<Hint> hints;
+	}
+
+	public static final class Hint {
+		public String id;
+		public String place;
+		public Map<String, String> hint;
 	}
 
 	public static final class Reward {
 		public String kind;
 		public String id;
 		public Map<String, String> name;
+		public Boolean transferable;
+		public Boolean available;
 	}
 
 	public static final class DoorResult {
-		public List<Integer> opened;
+		public Integer door;
+		public String openedAt;
 		public Reward reward;
 	}
 
@@ -60,6 +85,12 @@ public final class ChristmasApi {
 		public List<String> found;
 		public Integer count;
 		public Boolean complete;
+		public FindReward reward;
+	}
+
+	public static final class FindReward {
+		public String badge;
+		public String cape;
 	}
 
 	public static final class DoorRefused extends Exception {

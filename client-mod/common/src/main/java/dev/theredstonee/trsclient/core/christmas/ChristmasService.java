@@ -77,8 +77,12 @@ public final class ChristmasService {
 
 	public String nextHint() {
 		ChristmasApi.State s = state;
-		if (s == null || s.gifts == null) return null;
-		return ChristmasApi.name(s.gifts.nextHint, I18n.code(), null);
+		if (s == null || s.gifts == null || s.gifts.hints == null) return null;
+		List<String> done = found();
+		for (ChristmasApi.Hint h : s.gifts.hints) {
+			if (h != null && h.id != null && !done.contains(h.id)) return ChristmasApi.name(h.hint, I18n.code(), null);
+		}
+		return null;
 	}
 
 	public boolean featuresActive() {
@@ -95,8 +99,12 @@ public final class ChristmasService {
 
 	public List<Integer> opened() {
 		ChristmasApi.State s = state;
-		if (s == null || s.advent == null || s.advent.opened == null) return Collections.emptyList();
-		return Collections.unmodifiableList(s.advent.opened);
+		if (s == null || s.doors == null) return Collections.emptyList();
+		List<Integer> out = new ArrayList<Integer>();
+		for (ChristmasApi.Door d : s.doors) {
+			if (d != null && d.door != null && "open".equals(d.state)) out.add(d.door);
+		}
+		return out;
 	}
 
 	public int openedCount() {
@@ -107,19 +115,25 @@ public final class ChristmasService {
 
 	public int today() {
 		ChristmasApi.State s = state;
-		Integer t = s == null || s.advent == null ? null : s.advent.today;
-		if (t != null && t >= 0 && t <= 24) return t;
+		if (s != null && s.today != null) return Math.max(0, Math.min(24, s.today));
 		return Christmas.adventDay(Christmas.now());
 	}
 
 	public int nextDoor() {
-		if (state == null || !featuresActive()) return 0;
-		int today = today();
-		List<Integer> done = opened();
-		for (int d = today; d >= 1; d--) {
-			if (!done.contains(Integer.valueOf(d)) && !pendingDoor.contains(Integer.valueOf(d))) return d;
+		ChristmasApi.State s = state;
+		if (s == null || s.doors == null || !doorsActive()) return 0;
+		int best = 0;
+		for (ChristmasApi.Door d : s.doors) {
+			if (d == null || d.door == null || pendingDoor.contains(d.door)) continue;
+			if ("today".equals(d.state)) return d.door;
+			if ("missed".equals(d.state) && d.door > best) best = d.door;
 		}
-		return 0;
+		return best;
+	}
+
+	public boolean doorsActive() {
+		ChristmasApi.State s = state;
+		return s != null && (s.doorsActive == null || s.doorsActive);
 	}
 
 	public boolean doorBusy() {
@@ -256,7 +270,7 @@ public final class ChristmasService {
 					applyDoor(door, api.openDoor(token, door));
 				} catch (ChristmasApi.DoorRefused e) {
 					pendingDoor.remove(Integer.valueOf(door));
-					doorError = "door_open".equals(e.code) || "already_opened".equals(e.code) ? "christmas.error.doorOpen" : "christmas.error.doorEarly";
+					doorError = "door_opened".equals(e.code) ? "christmas.error.doorOpen" : "christmas.error.doorEarly";
 					stateAt = 0;
 					retryAt = 0;
 				} catch (ApiException e) {
@@ -280,11 +294,17 @@ public final class ChristmasService {
 
 	public void applyDoor(int door, ChristmasApi.DoorResult r) {
 		ChristmasApi.State next = copy(state);
-		if (next.advent == null) next.advent = new ChristmasApi.Advent();
-		List<Integer> opened = r != null && r.opened != null ? new ArrayList<Integer>(r.opened)
-				: new ArrayList<Integer>(next.advent.opened == null ? Collections.<Integer>emptyList() : next.advent.opened);
-		if (!opened.contains(Integer.valueOf(door))) opened.add(Integer.valueOf(door));
-		next.advent.opened = opened;
+		if (next.doors != null) {
+			for (ChristmasApi.Door d : next.doors) {
+				if (d != null && d.door != null && d.door == door) {
+					d.state = "open";
+					if (r != null) {
+						d.openedAt = r.openedAt;
+						d.reward = r.reward;
+					}
+				}
+			}
+		}
 		setState(next);
 		pendingDoor.remove(Integer.valueOf(door));
 		String reward = null;
@@ -307,24 +327,9 @@ public final class ChristmasService {
 	}
 
 	private static ChristmasApi.State copy(ChristmasApi.State s) {
-		ChristmasApi.State n = new ChristmasApi.State();
-		if (s == null) return n;
-		n.active = s.active;
-		n.endsAt = s.endsAt;
-		n.badges = s.badges;
-		if (s.advent != null) {
-			n.advent = new ChristmasApi.Advent();
-			n.advent.today = s.advent.today;
-			n.advent.total = s.advent.total;
-			n.advent.opened = s.advent.opened;
-		}
-		if (s.gifts != null) {
-			n.gifts = new ChristmasApi.GiftHunt();
-			n.gifts.total = s.gifts.total;
-			n.gifts.found = s.gifts.found;
-			n.gifts.nextHint = s.gifts.nextHint;
-		}
-		return n;
+		if (s == null) return new ChristmasApi.State();
+		ChristmasApi.State n = ChristmasApi.GSON.fromJson(ChristmasApi.GSON.toJson(s), ChristmasApi.State.class);
+		return n == null ? new ChristmasApi.State() : n;
 	}
 
 	private String token() {
@@ -384,19 +389,30 @@ public final class ChristmasService {
 	public void demoState(int today) {
 		ChristmasApi.State s = new ChristmasApi.State();
 		s.active = Boolean.TRUE;
-		s.advent = new ChristmasApi.Advent();
-		s.advent.today = today;
-		s.advent.total = 24;
-		s.advent.opened = new ArrayList<Integer>();
-		for (int d = 1; d < today - 1; d++) s.advent.opened.add(Integer.valueOf(d));
+		s.doorsActive = Boolean.TRUE;
+		s.today = today;
+		s.doors = new ArrayList<ChristmasApi.Door>();
+		for (int d = 1; d <= 24; d++) {
+			ChristmasApi.Door door = new ChristmasApi.Door();
+			door.door = d;
+			door.big = d == 12 || d == 24;
+			door.state = d < today - 1 ? "open" : d < today ? "missed" : d == today ? "today" : "locked";
+			s.doors.add(door);
+		}
 		s.gifts = new ChristmasApi.GiftHunt();
 		s.gifts.total = Gifts.TOTAL;
 		s.gifts.found = new ArrayList<String>(Gifts.ALL.subList(0, 5));
-		Map<String, String> hint = new LinkedHashMap<String, String>();
-		hint.put("en", "A sleigh crosses the title now and then.");
-		hint.put("de", "Ein Schlitten faehrt alle paar Minuten durchs Titelbild.");
-		hint.put("es", "Un trineo cruza la pantalla de vez en cuando.");
-		s.gifts.nextHint = hint;
+		s.gifts.hints = new ArrayList<ChristmasApi.Hint>();
+		for (String id : Gifts.ALL) {
+			ChristmasApi.Hint h = new ChristmasApi.Hint();
+			h.id = id;
+			h.place = id.split("-")[1];
+			h.hint = new LinkedHashMap<String, String>();
+			h.hint.put("en", "A sleigh crosses the title now and then.");
+			h.hint.put("de", "Ein Schlitten faehrt alle paar Minuten durchs Titelbild.");
+			h.hint.put("es", "Un trineo cruza la pantalla de vez en cuando.");
+			s.gifts.hints.add(h);
+		}
 		s.badges = new ArrayList<String>(Collections.singletonList("christmas2026"));
 		setState(s);
 	}

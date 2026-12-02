@@ -34,21 +34,41 @@ const HINT = {
 	es: 'La lista de servidores tiene un invitado con gorro rojo.',
 };
 const found = new Set(GIFTS.slice(0, 5));
-const opened = new Set(Array.from({ length: Math.max(0, TODAY - 2) }, (_, i) => i + 1));
+const opened = new Map();
+for (let i = 1; i <= TODAY - 2; i++) opened.set(i, new Date().toISOString());
 const tokens = new Map();
 const joined = new Map();
 const streams = new Set();
 
+const doorState = (n) => (opened.has(n) ? 'open' : n > TODAY ? 'locked' : n === TODAY ? 'today' : 'missed');
+const rewardOf = (n) => {
+	const r = REWARDS[n] || { kind: 'sticker', id: `door_${n}`, name: { en: `Door ${n}`, de: `Türchen ${n}`, es: `Puerta ${n}` } };
+	return { ...r, kind: r.kind === 'cape-color' ? 'cape' : r.kind, transferable: r.kind !== 'badge', available: true };
+};
 const state = () => ({
 	active: true,
-	endsAt: '2027-01-06T23:00:00Z',
-	advent: { today: TODAY, total: 24, opened: [...opened] },
+	doorsActive: true,
+	startsAt: '2026-12-01T00:00:00+01:00',
+	endsAt: '2027-01-06T23:59:59+01:00',
+	catchUpEndsAt: '2027-01-13T23:59:59+01:00',
+	newYearAt: '2027-01-01T00:00:00+01:00',
+	today: TODAY,
+	nextDoorAt: TODAY >= 24 ? null : new Date(Date.now() + 3600000).toISOString(),
+	doors: Array.from({ length: 24 }, (_, i) => ({
+		door: i + 1,
+		big: i + 1 === 12 || i + 1 === 24,
+		state: doorState(i + 1),
+		opensAt: new Date(0).toISOString(),
+		openedAt: opened.get(i + 1) || null,
+		reward: opened.has(i + 1) ? rewardOf(i + 1) : null,
+	})),
 	gifts: {
 		total: 12,
 		found: [...found],
-		...(found.size < 12 ? { nextHint: HINT } : {}),
+		hints: GIFTS.map((id) => ({ id, place: id.split('-')[1], hint: HINT })),
 	},
 	badges: ['christmas2026'],
+	presents: { unopened: 0, unwrapFrom: '2026-12-24T00:00:00+01:00', canUnwrap: false },
 });
 function broadcast(event, data) {
 	for (const r of streams) r.write(`event: ${event}\ndata: ${JSON.stringify(data)}\n\n`);
@@ -116,12 +136,12 @@ const server = http.createServer(async (req, res) => {
 			await readBody(req);
 			const n = Number(door[1]);
 			if (n < 1 || n > 24) return fail(res, 404, 'door_unknown');
-			if (opened.has(n)) return fail(res, 409, 'door_open');
+			if (opened.has(n)) return fail(res, 409, 'door_opened');
 			if (n > TODAY) return fail(res, 409, 'door_early');
-			opened.add(n);
+			opened.set(n, new Date().toISOString());
 			say(`door ${n} -> ${opened.size}/24`);
-			setTimeout(() => broadcast('christmas_updated', state()), 300);
-			return send(res, 200, { opened: [...opened], reward: REWARDS[n] || { kind: 'sticker', id: `door_${n}`, name: { en: `Door ${n}`, de: `Türchen ${n}`, es: `Puerta ${n}` } } });
+			setTimeout(() => broadcast('christmas_updated', { type: 'christmas_updated', ...state() }), 300);
+			return send(res, 200, { door: n, openedAt: opened.get(n), reward: rewardOf(n) });
 		}
 		const gift = /^\/v1\/me\/christmas\/gifts\/([a-z0-9-]+)$/.exec(p);
 		if (m === 'POST' && gift) {
@@ -129,8 +149,8 @@ const server = http.createServer(async (req, res) => {
 			if (!GIFTS.includes(gift[1])) return fail(res, 404, 'gift_unknown');
 			found.add(gift[1]);
 			say(`gift ${gift[1]} -> ${found.size}/12`);
-			setTimeout(() => broadcast('christmas_updated', state()), 300);
-			return send(res, 200, { found: [...found], count: found.size, complete: found.size >= 12 });
+			setTimeout(() => broadcast('christmas_updated', { type: 'christmas_updated', ...state() }), 300);
+			return send(res, 200, { found: [...found], count: found.size, complete: found.size >= 12, ...(found.size >= 12 ? { reward: { badge: 'gifthunter', cape: 'star_bearer' } } : {}) });
 		}
 		if (p === '/v1/presence') {
 			await readBody(req);
