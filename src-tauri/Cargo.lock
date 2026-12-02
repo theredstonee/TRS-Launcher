@@ -5879,7 +5879,7 @@ dependencies = [
 
 [[package]]
 name = "trs-launcher"
-version = "0.37.1"
+version = "0.38.0"
 dependencies = [
  "arboard",
  "chrono",

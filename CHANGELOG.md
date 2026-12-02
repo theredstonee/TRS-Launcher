@@ -28,7 +28,13 @@ How to write an entry:
   "node --experimental-strip-types scripts/changelog.mjs set-contributors <version> <name1,name2>".
 -->
 
-## Unreleased
+## 0.38.0 – 2026-12-02 – Snowed In | Eingeschneit
+<!-- banner: accent=#ffb650 motif=/news/0.38.0/banner.png -->
+<!-- shots:
+/news/0.38.0/village.png | The village in the snow, right on the home page | Das Dorf im Schnee, direkt auf der Startseite
+/news/0.38.0/advent.png | The advent calendar with 24 wooden doors | Der Adventskalender mit 24 Holztürchen
+/news/0.38.0/client-title.png | TRS Client: the village on the title screen | TRS Client: das Dorf im Titelbild
+-->
 
 ### English
 - **Christmas event: a village in the snow.** Until January 6 the launcher, the website and the TRS Client show a snowy village with a cabin, a string of lights and a decorated tree, and snow falls in several layers across the screen. It builds on the Winter Night design. You can switch it off with "Show event design" in the launcher settings or the "Christmas look" switch in the TRS menu, and the app icon gets a Christmas hat for the event.
