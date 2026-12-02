@@ -11,6 +11,7 @@ import {
   STAR_CAPE,
   isTransferable,
 } from '../shared/christmas'
+import { loadBuiltins } from '../server/lib/builtin'
 import { catalog, seedBuiltins, type BuiltinCape } from '../server/lib/capes'
 import { assertStickerUsable } from '../server/lib/halloween'
 import {
@@ -373,5 +374,36 @@ describe('bundled christmas assets', () => {
     expect(ok.status).toBe(200)
     const missing = await callRoute(e, badgeFile, { url: '/v1/badges/nope.png', params: { file: 'nope.png' } })
     expect(missing.status).toBe(404)
+  })
+})
+
+describe('bundled christmas capes', () => {
+  const CAPES = join(__dirname, '..', 'assets', 'capes')
+  const bundled = () => loadBuiltins(
+    async () => JSON.parse(readFileSync(join(CAPES, 'catalog.json'), 'utf8')),
+    async (n) => readFileSync(join(CAPES, n)),
+  )
+
+  it('catalog has the 8 reward capes (3 animated, 5 still) and they seed', async () => {
+    const list = (await bundled()).filter((c) => c.reward === 'christmas2026')
+    expect(list.map((c) => c.id).sort()).toEqual(['xmas_berry_red', 'xmas_eve', 'xmas_fir_green', 'xmas_gingerbread', 'xmas_gold_shine', 'xmas_lights', 'xmas_moon_silver', 'xmas_star_bearer'])
+    for (const c of list) expect(c).toMatchObject({ unlock: 'admin', scale: 8 })
+    expect(list.filter((c) => c.frames === 4).map((c) => c.id).sort()).toEqual(['xmas_eve', 'xmas_lights', 'xmas_star_bearer'])
+    const e = makeEnv()
+    seedBuiltins(e.ctx, list)
+    expect(one(e.ctx.db, "SELECT reward, unlock FROM capes WHERE id = 'xmas_lights'")).toEqual({ reward: 'christmas2026', unlock: 'admin' })
+  })
+
+  it('doors 2, 5, 9, 12, 15, 19, 24 and the gift hunt hand out the real capes', async () => {
+    const e = makeEnv()
+    e.clock.t = Date.UTC(2026, 11, 24, 12, 0, 0)
+    seedBuiltins(e.ctx, await bundled())
+    setEventEnabled(e.ctx, ADMIN, 'christmas', true)
+    const p = (await players(e, 'Capes'))[0]!
+    for (const n of [2, 5, 9, 12, 15, 19, 24]) expect(openDoor(e.ctx, p.uuid, n).reward.available).toBe(true)
+    for (const id of GIFT_IDS) findGift(e.ctx, p.uuid, id)
+    expect(all<{ cape_id: string }>(e.ctx.db, 'SELECT cape_id FROM user_capes WHERE uuid = ? ORDER BY cape_id', p.uuid).map((r) => r.cape_id))
+      .toEqual(['xmas_berry_red', 'xmas_eve', 'xmas_fir_green', 'xmas_gingerbread', 'xmas_gold_shine', 'xmas_lights', 'xmas_moon_silver', 'xmas_star_bearer'])
+    expect(one(e.ctx.db, 'SELECT COUNT(*) AS n FROM advent_doors WHERE uuid = ? AND pending = 1', p.uuid)).toEqual({ n: 0 })
   })
 })

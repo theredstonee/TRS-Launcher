@@ -187,5 +187,104 @@
     "animated": true,
     "frames": 24,
     "frameTimeMs": 250
+  },
+  {
+    "id": "xmas_lights",
+    "name": "Lichterkette",
+    "file": "xmas_lights.png",
+    "unlock": {
+      "type": "reward",
+      "reward": "christmas2026"
+    },
+    "scale": 8,
+    "animated": true,
+    "frames": 4,
+    "frameTimeMs": 150
+  },
+  {
+    "id": "xmas_eve",
+    "name": "Heiligabend",
+    "file": "xmas_eve.png",
+    "unlock": {
+      "type": "reward",
+      "reward": "christmas2026"
+    },
+    "scale": 8,
+    "animated": true,
+    "frames": 4,
+    "frameTimeMs": 150
+  },
+  {
+    "id": "xmas_star_bearer",
+    "name": "Sternenträger",
+    "file": "xmas_star_bearer.png",
+    "unlock": {
+      "type": "reward",
+      "reward": "christmas2026"
+    },
+    "scale": 8,
+    "animated": true,
+    "frames": 4,
+    "frameTimeMs": 150
+  },
+  {
+    "id": "xmas_fir_green",
+    "name": "Tannengrün",
+    "file": "xmas_fir_green.png",
+    "unlock": {
+      "type": "reward",
+      "reward": "christmas2026"
+    },
+    "scale": 8,
+    "animated": false,
+    "frames": 1
+  },
+  {
+    "id": "xmas_berry_red",
+    "name": "Beerenrot",
+    "file": "xmas_berry_red.png",
+    "unlock": {
+      "type": "reward",
+      "reward": "christmas2026"
+    },
+    "scale": 8,
+    "animated": false,
+    "frames": 1
+  },
+  {
+    "id": "xmas_gingerbread",
+    "name": "Lebkuchen",
+    "file": "xmas_gingerbread.png",
+    "unlock": {
+      "type": "reward",
+      "reward": "christmas2026"
+    },
+    "scale": 8,
+    "animated": false,
+    "frames": 1
+  },
+  {
+    "id": "xmas_moon_silver",
+    "name": "Mondsilber",
+    "file": "xmas_moon_silver.png",
+    "unlock": {
+      "type": "reward",
+      "reward": "christmas2026"
+    },
+    "scale": 8,
+    "animated": false,
+    "frames": 1
+  },
+  {
+    "id": "xmas_gold_shine",
+    "name": "Goldglanz",
+    "file": "xmas_gold_shine.png",
+    "unlock": {
+      "type": "reward",
+      "reward": "christmas2026"
+    },
+    "scale": 8,
+    "animated": false,
+    "frames": 1
   }
 ]
