@@ -31,7 +31,13 @@ import net.minecraft.client.gui.Gui;
 *///?} else
 @Mixin(Gui.class)
 public abstract class GuiMixin {
-	//? if >=26.1 {
+	//? if >=26.4 {
+	/*@Inject(method = "extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V", at = @At("RETURN"), require = 1)
+	private void trsclient$renderHud(GuiGraphicsExtractor g, CallbackInfo ci) {
+		TrsClient client = TrsClient.get();
+		if (client != null) client.hud().render(Gfx.of(g));
+	}
+	*///?} elif >=26.1 {
 	/*@Inject(method = "extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/DeltaTracker;)V",
 			at = @At("RETURN"), require = 1)
 	private void trsclient$renderHud(GuiGraphicsExtractor g, DeltaTracker delta, CallbackInfo ci) {
