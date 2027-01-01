@@ -1,5 +1,3 @@
-//! Dauerhafte Spielzeit-Daten je Jahr, unabhängig vom 500er-Verlauf.
-//! `<daten>/year-review/<jahr>.json`, nach UTC-Jahr des Sitzungsendes.
 
 use std::collections::{BTreeMap, HashSet};
 use std::path::Path;
@@ -7,6 +5,9 @@ use std::path::Path;
 use chrono::{DateTime, Datelike, Local, NaiveDate, TimeZone, Timelike, Utc};
 use serde::{Deserialize, Serialize};
 use tokio::sync::Mutex;
+
+pub mod logs;
+pub mod report;
 
 use crate::history::{self, HistoryEntry, HistoryKind};
 use crate::paths::Paths;
@@ -72,11 +73,8 @@ pub struct YearSummary {
     pub session_count: u32,
     pub crash_count: u32,
     pub longest: Option<Longest>,
-    /// Sekunden je lokalem Tag, Schlüssel `JJJJ-MM-TT`.
     pub days: BTreeMap<String, u64>,
-    /// Sekunden je lokaler Stunde (0–23).
     pub hours: [u64; 24],
-    /// Sekunden je Wochentag (Montag = 0) und Stunde.
     pub weekday_hours: [[u64; 24]; 7],
     pub instances: Vec<InstanceTotal>,
     pub mods_installed: u32,
@@ -155,7 +153,6 @@ async fn instance_name(paths: &Paths, instance_id: &str) -> Option<String> {
     value.get("name")?.as_str().map(str::to_owned)
 }
 
-/// Liest zum Schreiben; `None`, wenn die Datei von einer neueren Version stammt.
 async fn load_for_write(path: &Path) -> Result<Option<YearFile>> {
     match tokio::fs::read(path).await {
         Ok(bytes) => match serde_json::from_slice::<YearFile>(&bytes) {
@@ -216,14 +213,12 @@ async fn try_ingest(paths: &Paths, instance_id: &str, entries: &[HistoryEntry]) 
     Ok(())
 }
 
-/// Übernimmt Sitzungen und Mod-Ereignisse aus dem Verlauf; idempotent.
 pub async fn ingest(paths: &Paths, instance_id: &str, entries: &[HistoryEntry]) {
     if let Err(e) = try_ingest(paths, instance_id, entries).await {
         tracing::warn!("Jahresrückblick für '{instance_id}' konnte nicht gespeichert werden: {e}");
     }
 }
 
-/// Übernimmt alle noch vorhandenen Verläufe, z. B. beim Start.
 pub async fn backfill(paths: &Paths, instance_ids: &[String]) {
     for id in instance_ids {
         let entries = history::list(paths, id).await.unwrap_or_default();
@@ -250,7 +245,6 @@ async fn read_year(paths: &Paths, year: i32) -> Option<YearFile> {
     }
 }
 
-/// Teilt eine Sitzung in Stundenstücke nach lokaler Zeit (auch bei Sommerzeit).
 fn split_hours<Tz: TimeZone>(start: i64, end: i64, tz: &Tz, mut put: impl FnMut(NaiveDate, usize, u64)) {
     let mut t = start;
     while t < end {
@@ -269,8 +263,11 @@ struct InstanceAcc {
     sessions: u32,
 }
 
-/// Rechnet die Jahresdaten aus Dateien der Jahre Y-1 bis Y+1 in lokaler Zeit `tz`.
 pub fn summarize<Tz: TimeZone>(files: &[YearFile], year: i32, tz: &Tz) -> YearSummary {
+    summarize_with_spans(files, &[], year, tz)
+}
+
+pub fn summarize_with_spans<Tz: TimeZone>(files: &[YearFile], spans: &[(i64, i64)], year: i32, tz: &Tz) -> YearSummary {
     let mut out = YearSummary { year, ..Default::default() };
     let mut names: BTreeMap<&str, &str> = BTreeMap::new();
     let mut per_instance: BTreeMap<&str, InstanceAcc> = BTreeMap::new();
@@ -316,6 +313,17 @@ pub fn summarize<Tz: TimeZone>(files: &[YearFile], year: i32, tz: &Tz) -> YearSu
             }
         }
     }
+        for &(start, end) in spans {
+            split_hours(start, end, tz, |date, hour, secs| {
+                if date.year() != year {
+                    return;
+                }
+                *out.days.entry(date.format("%Y-%m-%d").to_string()).or_default() += secs;
+                out.hours[hour] += secs;
+                out.weekday_hours[date.weekday().num_days_from_monday() as usize][hour] += secs;
+                out.total_seconds += secs;
+            });
+        }
     let mut instances: Vec<InstanceTotal> = per_instance
         .into_iter()
         .map(|(id, acc)| InstanceTotal {
@@ -330,7 +338,6 @@ pub fn summarize<Tz: TimeZone>(files: &[YearFile], year: i32, tz: &Tz) -> YearSu
     out
 }
 
-/// Jahresrückblick für das Jahr in der lokalen Zeitzone des Rechners.
 pub async fn summary(paths: &Paths, year: i32) -> YearSummary {
     let mut files = Vec::new();
     for y in [year - 1, year, year + 1] {
