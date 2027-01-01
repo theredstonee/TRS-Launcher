@@ -54,6 +54,9 @@ Third-party parts
 - Fonts for the Halloween look (SIL Open Font License 1.1, bundled in app/assets/fonts with their
   license texts): IM Fell English SC by Igino Marini; Cormorant Garamond by The Cormorant Project
   Authors (Christian Thalmann).
+- Bricolage Grotesque (SIL Open Font License 1.1, license text in app/assets/fonts/OFL-Bricolage-Grotesque.txt):
+  The Bricolage Grotesque Project Authors (https://github.com/ateliertriay/bricolage). Used for the
+  year review titles (app/assets/fonts/bricolage-grotesque-latin*.woff2).
 - Mobile game engine (src-tauri/plugins/tauri-plugin-trs-game, Android; details and pinned
   commits/hashes in android/vendor/*/UPSTREAM.md and android/prebuilt.lock):
   - Amethyst-Android by AngelAuraMC, a fork of PojavLauncher by PojavLauncherTeam
