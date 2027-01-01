@@ -1682,5 +1682,105 @@
    "source": "https://github.com/ItsThosea/BadOptimizations",
    "modVersion": "2.4.1"
   }
+ ],
+ "26.4": [
+  {
+   "id": "lithium",
+   "name": "Lithium",
+   "version": "mc26.4-0.27.1-fabric",
+   "file": "lithium-fabric-0.27.1+mc26.4.jar",
+   "url": "https://cdn.modrinth.com/data/gvQqBUqZ/versions/8yeb3Imo/lithium-fabric-0.27.1%2Bmc26.4.jar",
+   "sha512": "fa48f8b2626f7186eb8764dd29e946f489e0b158696e69e1626a204b0036d1d95964f50f774ab18097ed4b71ffeafd6b9d1b1fb8ca10eaa1eec10d1ca2b2599a",
+   "size": 926695,
+   "license": "LGPL-3.0-only",
+   "source": "https://github.com/CaffeineMC/lithium",
+   "modVersion": "0.27.1+mc26.4"
+  },
+  {
+   "id": "ferritecore",
+   "name": "FerriteCore",
+   "version": "9.0.0-fabric",
+   "file": "ferritecore-9.0.0-fabric.jar",
+   "url": "https://cdn.modrinth.com/data/uXXizFIs/versions/d5ddUdiB/ferritecore-9.0.0-fabric.jar",
+   "sha512": "d81fa97e11784c19d42f89c2f433831d007603dd7193cee45fa177e4a6a9c52b384b198586e04a0f7f63cd996fed713322578bde9a8db57e1188854ae5cbe584",
+   "size": 72677,
+   "license": "MIT",
+   "source": "https://github.com/malte0811/FerriteCore",
+   "modVersion": "9.0.0"
+  },
+  {
+   "id": "immediatelyfast",
+   "name": "ImmediatelyFast",
+   "version": "1.18.1+26.4.1-fabric",
+   "file": "ImmediatelyFast-Fabric-1.18.1+26.4.1.jar",
+   "url": "https://cdn.modrinth.com/data/5ZwdcRci/versions/kzVmBemv/ImmediatelyFast-Fabric-1.18.1%2B26.4.1.jar",
+   "sha512": "8de058548547338b3a6f5ca79c2c7bb342df4397d370ec54208c9a43847200ba41bef22cba91cc1fbfc0f26b66ca201c3822442da1c6535a8bb13b5f8c978b6c",
+   "size": 105395,
+   "license": "LGPL-3.0-or-later",
+   "source": "https://github.com/RaphiMC/ImmediatelyFast",
+   "modVersion": "1.18.1+26.4.1"
+  },
+  {
+   "id": "badoptimizations",
+   "name": "BadOptimizations",
+   "version": "3.0.3",
+   "file": "BadOptimizations-3.0.3-26.1-4.jar",
+   "url": "https://cdn.modrinth.com/data/g96Z4WVZ/versions/1Lk71gxV/BadOptimizations-3.0.3-26.1-4.jar",
+   "sha512": "a004b8f21a6f34086e094062a947b64ad4a3fdb1442c5594d4840a1373beeb4a57d23c6252aaacdcf6c6ef6835ca7ba95fb3dd74bc5da811f5cfb546e0c2a613",
+   "size": 76534,
+   "license": "MIT",
+   "source": "https://github.com/ItsThosea/BadOptimizations",
+   "modVersion": "3.0.3"
+  }
+ ],
+ "26.4.1": [
+  {
+   "id": "lithium",
+   "name": "Lithium",
+   "version": "mc26.4-0.27.1-fabric",
+   "file": "lithium-fabric-0.27.1+mc26.4.jar",
+   "url": "https://cdn.modrinth.com/data/gvQqBUqZ/versions/8yeb3Imo/lithium-fabric-0.27.1%2Bmc26.4.jar",
+   "sha512": "fa48f8b2626f7186eb8764dd29e946f489e0b158696e69e1626a204b0036d1d95964f50f774ab18097ed4b71ffeafd6b9d1b1fb8ca10eaa1eec10d1ca2b2599a",
+   "size": 926695,
+   "license": "LGPL-3.0-only",
+   "source": "https://github.com/CaffeineMC/lithium",
+   "modVersion": "0.27.1+mc26.4"
+  },
+  {
+   "id": "ferritecore",
+   "name": "FerriteCore",
+   "version": "9.0.0-fabric",
+   "file": "ferritecore-9.0.0-fabric.jar",
+   "url": "https://cdn.modrinth.com/data/uXXizFIs/versions/d5ddUdiB/ferritecore-9.0.0-fabric.jar",
+   "sha512": "d81fa97e11784c19d42f89c2f433831d007603dd7193cee45fa177e4a6a9c52b384b198586e04a0f7f63cd996fed713322578bde9a8db57e1188854ae5cbe584",
+   "size": 72677,
+   "license": "MIT",
+   "source": "https://github.com/malte0811/FerriteCore",
+   "modVersion": "9.0.0"
+  },
+  {
+   "id": "immediatelyfast",
+   "name": "ImmediatelyFast",
+   "version": "1.18.1+26.4.1-fabric",
+   "file": "ImmediatelyFast-Fabric-1.18.1+26.4.1.jar",
+   "url": "https://cdn.modrinth.com/data/5ZwdcRci/versions/kzVmBemv/ImmediatelyFast-Fabric-1.18.1%2B26.4.1.jar",
+   "sha512": "8de058548547338b3a6f5ca79c2c7bb342df4397d370ec54208c9a43847200ba41bef22cba91cc1fbfc0f26b66ca201c3822442da1c6535a8bb13b5f8c978b6c",
+   "size": 105395,
+   "license": "LGPL-3.0-or-later",
+   "source": "https://github.com/RaphiMC/ImmediatelyFast",
+   "modVersion": "1.18.1+26.4.1"
+  },
+  {
+   "id": "badoptimizations",
+   "name": "BadOptimizations",
+   "version": "3.0.2",
+   "file": "BadOptimizations-3.0.2-26.1-4.jar",
+   "url": "https://cdn.modrinth.com/data/g96Z4WVZ/versions/Yvs8Kmgr/BadOptimizations-3.0.2-26.1-4.jar",
+   "sha512": "717e0f5c2ff2cad37a796c08e3907e47ffb0ee936570bab5999a8b24e12c44323d00281c6070c0f363ebcdebd71627549fe80cf148e803669c78626409a30dc0",
+   "size": 75769,
+   "license": "MIT",
+   "source": "https://github.com/ItsThosea/BadOptimizations",
+   "modVersion": "3.0.2"
+  }
  ]
 }
