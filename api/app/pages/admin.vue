@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import '~/assets/css/admin.css'
+import { reviewTexte } from '~/utils/teamReview/texte'
 
 // Team-Bereich: Anmeldung mit Microsoft oder dem TRS Launcher (dieselbe Website-Sitzung wie überall), danach Seitenleiste + Suche und
 // die Unterseiten unter /admin/*. Alles über /v1/admin; Rechte prüft der Server, die Oberfläche zeigt nur, was die
@@ -7,7 +8,7 @@ import '~/assets/css/admin.css'
 definePageMeta({ layout: false })
 useHead({ title: 'Team · TRS Launcher', meta: [{ name: 'robots', content: 'noindex, nofollow' }] })
 
-const { m, fill } = useLang()
+const { m, fill, lang } = useLang()
 const { a } = useAdminText()
 const { t } = useTeamText()
 const { c: ct } = useCircuitText()
@@ -15,6 +16,7 @@ const { it: iss } = useIssueText()
 const { b: bt } = useBlogText()
 const { n: nt } = useNewsletterText()
 const { p: pt } = usePartnerText()
+const reviewText = computed(() => reviewTexte[lang.value])
 const { session, account, counts, load, api, logout, can } = useAdmin()
 const { loginUrl } = useAccount()
 const route = useRoute()
@@ -68,7 +70,7 @@ async function signOut() {
 
 // --- Navigation --------------------------------------------------------------------------------
 const sideOpen = ref(false)
-interface NavItem { to: string, icon: string, label: string, perm: string[], exact?: boolean, count?: number, hot?: boolean }
+interface NavItem { to: string, icon: string, label: string, perm: string[], everyone?: boolean, exact?: boolean, count?: number, hot?: boolean }
 /** Alle Bereiche mit dem nötigen Recht (eines davon reicht) – wie die Server-Routen. */
 const allNav = computed<NavItem[]>(() => [
   { to: '/admin', icon: 'home', label: a.value.nav.overview, exact: true, perm: ['dashboard.view'] },
@@ -96,8 +98,9 @@ const allNav = computed<NavItem[]>(() => [
   { to: '/admin/roles', icon: 'key', label: t.value.adm.nav.roles, perm: ['roles.manage'] },
   { to: '/admin/team-page', icon: 'users', label: t.value.adm.nav.teamPage, perm: ['team.page'] },
   { to: '/admin/audit', icon: 'list', label: a.value.nav.audit, perm: ['audit.view'] },
+  { to: '/admin/year-review', icon: 'play', label: reviewText.value.nav, perm: [], everyone: true },
 ])
-const allowed = (n: NavItem) => n.perm.some((p) => can(p))
+const allowed = (n: NavItem) => n.everyone === true || n.perm.some((p) => can(p))
 const nav = computed(() => allNav.value.filter(allowed))
 /** Bereich der aktuellen Seite (längster passender Pfad). */
 const current = computed(() => {

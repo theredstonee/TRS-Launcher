@@ -6218,3 +6218,15 @@ Rate limits: doors 30/min, gifts 1 per 2 s, presents (send + unwrap) 20/min per 
 - Tables (migration 55): `advent_doors(uuid, door, opened_at, pending)`, `christmas_gifts(uuid, gift, found_at)`,
   `christmas_presents(id, from_uuid, to_uuid, kind, item_id, paper, created_at, opened_at)`; 8 stickers, event `christmas`
   (off). Art: `assets/christmas/{stickers,badges}` from `scripts/generate-christmas.mjs`.
+
+## 46. Team year review 2026
+
+`GET /v1/admin/year-review` – any team role, no extra permission (`requireStaff`). Totals of all players for 2026
+(Europe/Berlin), shown as a film on `/admin/year-review`. Types: `shared/team-year-review.ts`.
+
+- Only sums. The only names are the members of the public team page (§26), without UUIDs and without per-person numbers.
+- `releases` comes from the GitHub releases of 2026 (`v*` tags, no signatures or `latest.json`); updates count as
+  downloads. It is `null` while GitHub cannot be reached.
+- `messages` counts text messages that were not deleted; contents are never read.
+- `team` counts decisions by team members; automatic actions are left out.
+- Deleted accounts and deleted content cannot be counted afterwards.

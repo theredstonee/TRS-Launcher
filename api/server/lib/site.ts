@@ -23,6 +23,11 @@ interface Cached<T> {
 const cache = new Map<string, Cached<unknown>>()
 const inflight = new Map<string, Promise<unknown>>()
 
+export function clearSiteCache(): void {
+  cache.clear()
+  inflight.clear()
+}
+
 /** Zwischenspeicher mit Ablaufzeit; bei Fehlern den alten Wert behalten (sonst Fehler weitergeben). */
 export async function cached<T>(key: string, load: () => Promise<T>, now = Date.now()): Promise<T> {
   const hit = cache.get(key) as Cached<T> | undefined
@@ -82,7 +87,7 @@ interface GhRelease {
   draft: boolean
   /** Release-Text (Markdown); darin ggf. der Danke-Abschnitt mit `<!-- contributors: … -->`. */
   body?: string | null
-  assets: { name: string, browser_download_url: string, size: number }[]
+  assets: { name: string, browser_download_url: string, size: number, download_count?: number }[]
 }
 
 /** Welche Datei ist welche Plattform? Signaturen (.sig) und latest.json zählen nicht. */
@@ -115,6 +120,36 @@ function ghReleases(): Promise<GhRelease[]> {
     const list: unknown = JSON.parse(text)
     if (!Array.isArray(list)) throw new Error('GitHub releases: keine Liste')
     return list as GhRelease[]
+  })
+}
+
+export interface ReleaseDownloads {
+  version: string
+  at: number
+  downloads: number
+}
+
+export function downloadsByVersion(releases: GhRelease[]): ReleaseDownloads[] {
+  return releases.flatMap((r) => {
+    const at = Date.parse(r.published_at ?? '')
+    if (r.draft || !/^v\d+\.\d+\.\d+/.test(r.tag_name) || Number.isNaN(at)) return []
+    const downloads = r.assets.reduce((n, a) => n + (/\.(sig|json)$/.test(a.name) ? 0 : (a.download_count ?? 0)), 0)
+    return [{ version: r.tag_name.slice(1), at, downloads }]
+  })
+}
+
+const RELEASE_PAGES = 5
+
+export function releaseDownloads(): Promise<ReleaseDownloads[]> {
+  return cached('release-downloads', async () => {
+    const out: GhRelease[] = []
+    for (let page = 1; page <= RELEASE_PAGES; page++) {
+      const list: unknown = JSON.parse(await fetchText(`https://api.github.com/repos/${REPO}/releases?per_page=100&page=${page}`, 'application/vnd.github+json'))
+      if (!Array.isArray(list)) throw new Error('GitHub releases: keine Liste')
+      out.push(...(list as GhRelease[]))
+      if (list.length < 100) break
+    }
+    return downloadsByVersion(out)
   })
 }
 
