@@ -8264,6 +8264,7 @@
     "saved": "Kaydedildi",
     "shareNote": "Bağlantıya sahip olan herkes yalnızca bu görseli 30 gün boyunca görür. Bağlantıyı olan herkes paylaşabilir.",
     "shareNoAccount": "Paylaşmak için bir TRS hesabı ve bağlantılara onay gerekir. Yine de görseli kaydedebilirsin.",
+    "saveError": "Resim kaydedilemedi. Başka bir klasör seç.",
     "shareError": "Görsel paylaşılamadı. Bağlantını kontrol edip tekrar dene.",
     "shareLimit": "Zaten çok fazla paylaşılmış görselin var. Yenisini paylaşmak için birini sil.",
     "shareBlocked": "Bu bilgisayarda paylaşım kapalı.",

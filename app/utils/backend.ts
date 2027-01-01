@@ -1507,6 +1507,7 @@ export const backend = {
     available: () => checked(yearReviewAvailableSchema.nullable(), 'year_review_available'),
     review: (year: number) => checked(yearReviewSchema, 'year_review', { year }),
     share: (png: Uint8Array) => checked(yearReviewSharedSchema, 'year_review_share', { png: Array.from(png) }),
+    save: (year: number, png: Uint8Array) => checked(z.boolean(), 'year_review_save', { year, png: Array.from(png) }),
   },
 }
 

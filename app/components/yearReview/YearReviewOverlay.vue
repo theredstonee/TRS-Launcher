@@ -16,7 +16,7 @@ import {
   yrFortschritt,
   yrLaedt,
   yrSchliessen, yrSofort,
-  yrTeilen,
+  yrSpeichern, yrTeilen,
   yrTonAus,
   yrTonSpeichern,
 } from '~/composables/useYearReview'
@@ -53,6 +53,7 @@ const gespeichert = ref(false)
 const vorschau = ref<HTMLCanvasElement | null>(null)
 const vorschauQuelle = ref<HTMLCanvasElement | null>(null)
 const vorschauUrl = ref<string | null>(null)
+const speicherBusy = ref(false)
 
 const sp = computed(() => sprache(currentLocale.value))
 const tr = (key: string, params?: Record<string, string | number>, anzahl?: number) =>
@@ -87,12 +88,7 @@ async function aktualisiereVorschau() {
   if (!werte.value) return
   const c = teilenBild(vorschauQuelle.value, werte.value, { instanz: optInstanz.value, server: optServer.value, uhr: optUhr.value }, tr, sp.value)
   vorschau.value = c
-  if (vorschauUrl.value) URL.revokeObjectURL(vorschauUrl.value)
-  vorschauUrl.value = null
-  c.toBlob((b) => {
-    if (!b) return
-    vorschauUrl.value = URL.createObjectURL(b)
-  }, 'image/png')
+  vorschauUrl.value = c.toDataURL('image/png')
 }
 
 const markierungen = computed(() => (plan.value ? plan.value.szenen.map((s) => s.start / ende.value) : []))
@@ -314,16 +310,19 @@ function sichtbarkeit() {
   if (document.hidden && phase.value === 'laeuft') pausieren()
 }
 
+async function pngBytes(c: HTMLCanvasElement): Promise<Uint8Array> {
+  const blob = await new Promise<Blob | null>((res) => c.toBlob(res, 'image/png'))
+  if (!blob) throw new Error('png')
+  return new Uint8Array(await blob.arrayBuffer())
+}
+
 async function teilen() {
   const c = vorschau.value
   if (!c || !werte.value || teilBusy.value) return
   teilBusy.value = true
   teilFehler.value = null
   try {
-    const blob = await new Promise<Blob | null>((res) => c.toBlob(res, 'image/png'))
-    if (!blob) throw new Error('png')
-    const bytes = new Uint8Array(await blob.arrayBuffer())
-    const antwort = await yrTeilen(bytes)
+    const antwort = await yrTeilen(await pngBytes(c))
     linkUrl.value = antwort.url
     linkFrist.value = antwort.expiresAt ?? ''
     await nextTick()
@@ -349,16 +348,21 @@ async function kopieren() {
   setTimeout(() => (kopiert.value = false), 1800)
 }
 
-function speichern() {
-  if (!vorschauUrl.value) return
-  const a = document.createElement('a')
-  a.href = vorschauUrl.value
-  a.download = `trs-${yrDaten.value?.year ?? 'jahr'}.png`
-  document.body.append(a)
-  a.click()
-  a.remove()
-  gespeichert.value = true
-  setTimeout(() => (gespeichert.value = false), 1800)
+async function speichern() {
+  const c = vorschau.value
+  const jahr = yrDaten.value?.year
+  if (!c || !jahr || speicherBusy.value) return
+  speicherBusy.value = true
+  teilFehler.value = null
+  try {
+    if (!(await yrSpeichern(jahr, await pngBytes(c)))) return
+    gespeichert.value = true
+    setTimeout(() => (gespeichert.value = false), 1800)
+  } catch {
+    teilFehler.value = tKey('yearReview.saveError')
+  } finally {
+    speicherBusy.value = false
+  }
 }
 
 const kannTeilen = computed(() => !!yrDaten.value?.canShare)
@@ -405,7 +409,6 @@ onBeforeUnmount(() => {
   film.value = null
   musik.value?.dispose()
   musik.value = null
-  if (vorschauUrl.value) URL.revokeObjectURL(vorschauUrl.value)
   if (import.meta.dev) {
     const w = window as unknown as Record<string, unknown>
     for (const k of ['__yrSpringen', '__yrEinpassen', '__yrEnde', 'pruefe', '__yrSpeicher', '__yrAudio']) delete w[k]
@@ -463,7 +466,7 @@ useOverlay(schliessen)
             <button type="button" class="yr-knopf haupt" data-yr="teilen" :disabled="!kannTeilen || teilBusy || !!linkUrl" @click="teilen">
               {{ teilBusy ? t('yearReview.shareBusy') : t('yearReview.share') }}
             </button>
-            <button type="button" class="yr-knopf neben" :disabled="!vorschauUrl" @click="speichern">{{ gespeichert ? t('yearReview.saved') : t('yearReview.save') }}</button>
+            <button type="button" class="yr-knopf neben" :disabled="!vorschauUrl || speicherBusy" @click="speichern">{{ gespeichert ? t('yearReview.saved') : t('yearReview.save') }}</button>
             <button type="button" class="yr-knopf neben" @click="nochmal">{{ t('yearReview.replay') }}</button>
           </div>
           <p v-if="!kannTeilen" class="yr-hinweis">{{ t('yearReview.shareNoAccount') }}</p>

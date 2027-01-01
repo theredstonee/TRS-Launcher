@@ -70,6 +70,7 @@ pub enum DialogText {
     PickWorldFolder,
     /// Backup des Partner-Servers speichern.
     SaveBackup,
+    SaveYearReview,
 }
 
 impl DialogText {
@@ -81,7 +82,7 @@ impl DialogText {
 
 /// Je Text eine Zeile in der Reihenfolge von [`Language::ALL`]:
 /// en, de, es, fr, pl, pt-BR, tr, nl.
-const TEXTS: [[&str; 8]; 37] = [
+const TEXTS: [[&str; 8]; 38] = [
     [
         "Save modpack",
         "Modpack speichern",
@@ -407,6 +408,16 @@ const TEXTS: [[&str; 8]; 37] = [
         "Yedeği kaydet",
         "Back-up opslaan",
     ],
+    [
+        "Save picture of your year",
+        "Bild von deinem Jahr speichern",
+        "Guardar la imagen de tu año",
+        "Enregistrer l'image de ton année",
+        "Zapisz obraz swojego roku",
+        "Salvar a imagem do seu ano",
+        "Yılının resmini kaydet",
+        "Afbeelding van je jaar opslaan",
+    ],
 ];
 
 impl DialogText {
@@ -427,7 +438,7 @@ pub async fn language(launcher: &LauncherState) -> Language {
 mod tests {
     use super::*;
 
-    const ALL: [DialogText; 37] = [
+    const ALL: [DialogText; 38] = [
         DialogText::SaveModpack,
         DialogText::PickModpack,
         DialogText::ModrinthModpack,
@@ -465,6 +476,7 @@ mod tests {
         DialogText::PickWorldZip,
         DialogText::PickWorldFolder,
         DialogText::SaveBackup,
+        DialogText::SaveYearReview,
     ];
 
     #[test]

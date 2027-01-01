@@ -89,6 +89,10 @@ export function yrSchliessen() {
   yrFehler.value = null
 }
 
+export async function yrSpeichern(jahr: number, png: Uint8Array): Promise<boolean> {
+  return backend.yearReview.save(jahr, png)
+}
+
 export async function yrTeilen(png: Uint8Array): Promise<YearReviewShared> {
   return backend.yearReview.share(png)
 }

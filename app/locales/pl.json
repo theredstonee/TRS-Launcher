@@ -8264,6 +8264,7 @@
     "saved": "Zapisano",
     "shareNote": "Każdy z linkiem zobaczy tylko ten obraz, przez 30 dni. Kto ma link, może go przekazać dalej.",
     "shareNoAccount": "Aby udostępnić, potrzebujesz konta TRS i zgody na linki. Obraz możesz mimo to zapisać.",
+    "saveError": "Nie udało się zapisać obrazu. Wybierz inny folder.",
     "shareError": "Nie udało się udostępnić obrazu. Sprawdź połączenie i spróbuj ponownie.",
     "shareLimit": "Masz już za dużo udostępnionych obrazów. Usuń jeden, aby udostępnić nowy.",
     "shareBlocked": "Udostępnianie jest na tym komputerze zablokowane.",

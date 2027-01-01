@@ -262,6 +262,16 @@ fn share_arg(id: &str) -> Result<&str> {
     }
 }
 
+pub fn check_png(bytes: &[u8]) -> Result<()> {
+    if !bytes.starts_with(PNG_SIGNATURE) {
+        return Err(invalid(crate::msg!("chatImage.broken", "Das Bild ist beschädigt.")));
+    }
+    if bytes.len() as u64 > MAX_PNG_BYTES {
+        return Err(invalid(crate::msg!("chatImage.fileTooLarge", "Die Datei ist zu groß.")));
+    }
+    Ok(())
+}
+
 impl Launcher {
     fn share_bases(&self) -> (Vec<&str>, &str) {
         (self.trs.trusted_bases(), self.trs.base())
@@ -279,12 +289,7 @@ impl Launcher {
     }
 
     pub async fn share_png(&self, bytes: Vec<u8>) -> Result<SharedImage> {
-        if !bytes.starts_with(PNG_SIGNATURE) {
-            return Err(invalid(crate::msg!("chatImage.broken", "Das Bild ist beschädigt.")));
-        }
-        if bytes.len() as u64 > MAX_PNG_BYTES {
-            return Err(invalid(crate::msg!("chatImage.fileTooLarge", "Die Datei ist zu groß.")));
-        }
+        check_png(&bytes)?;
         self.upload_share(bytes).await
     }
 

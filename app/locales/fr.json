@@ -8264,6 +8264,7 @@
     "saved": "Enregistré",
     "shareNote": "Toute personne avec le lien ne voit que cette image, pendant 30 jours. Qui a le lien peut le transmettre.",
     "shareNoAccount": "Pour partager, il faut un compte TRS et accepter les liens. Tu peux quand même enregistrer l'image.",
+    "saveError": "L'image n'a pas pu être enregistrée. Choisis un autre dossier.",
     "shareError": "L'image n'a pas pu être partagée. Vérifie ta connexion et réessaie.",
     "shareLimit": "Tu as déjà trop d'images partagées. Supprimes-en une pour en partager une nouvelle.",
     "shareBlocked": "Le partage est bloqué sur ce PC.",

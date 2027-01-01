@@ -9069,6 +9069,7 @@
     "saved": "Gespeichert",
     "shareNote": "Jeder mit dem Link sieht nur dieses Bild, 30 Tage lang. Wer den Link hat, kann ihn weitergeben.",
     "shareNoAccount": "Zum Teilen brauchst du ein TRS-Konto und die Zustimmung zu Links. Du kannst das Bild trotzdem speichern.",
+    "saveError": "Das Bild konnte nicht gespeichert werden. Wähle einen anderen Ordner.",
     "shareError": "Das Bild konnte nicht geteilt werden. Prüf deine Verbindung und versuch es noch einmal.",
     "shareLimit": "Du hast schon zu viele geteilte Bilder. Lösche eins, um ein neues zu teilen.",
     "shareBlocked": "Teilen ist am Messe-PC gesperrt.",

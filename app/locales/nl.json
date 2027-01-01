@@ -8264,6 +8264,7 @@
     "saved": "Opgeslagen",
     "shareNote": "Iedereen met de link ziet alleen deze afbeelding, 30 dagen lang. Wie de link heeft, kan hem doorsturen.",
     "shareNoAccount": "Om te delen heb je een TRS-account nodig en moet je links toestaan. Je kunt de afbeelding wel opslaan.",
+    "saveError": "De afbeelding kon niet worden opgeslagen. Kies een andere map.",
     "shareError": "De afbeelding kon niet worden gedeeld. Controleer je verbinding en probeer het opnieuw.",
     "shareLimit": "Je hebt al te veel gedeelde afbeeldingen. Verwijder er een om een nieuwe te delen.",
     "shareBlocked": "Delen is op deze pc geblokkeerd.",

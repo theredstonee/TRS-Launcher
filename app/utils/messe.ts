@@ -49,6 +49,7 @@ const BLOCKED_COMMANDS = new Set([
   'year_review_available',
   'year_review',
   'year_review_share',
+  'year_review_save',
   // Daten nach draußen
   'share_log',
   'share_log_source',

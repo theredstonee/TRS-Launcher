@@ -819,6 +819,7 @@ pub fn run() {
             commands::year_review::year_review_available,
             commands::year_review::year_review,
             commands::year_review::year_review_share,
+            commands::year_review::year_review_save,
             commands::social::share_delete,
             commands::social::set_screenshot_favorite,
             commands::social::chat_report,

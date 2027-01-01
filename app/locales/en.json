@@ -9069,6 +9069,7 @@
     "saved": "Saved",
     "shareNote": "Anyone with the link sees only this picture, for 30 days. Whoever has the link can pass it on.",
     "shareNoAccount": "To share, you need a TRS account and to agree to links. You can still save the picture.",
+    "saveError": "The picture could not be saved. Choose another folder.",
     "shareError": "The picture could not be shared. Check your connection and try again.",
     "shareLimit": "You already have too many shared pictures. Delete one to share a new one.",
     "shareBlocked": "Sharing is blocked on this PC.",

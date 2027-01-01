@@ -9069,6 +9069,7 @@
     "saved": "Guardado",
     "shareNote": "Quien tenga el enlace ve solo esta imagen, durante 30 días. Quien tenga el enlace puede reenviarlo.",
     "shareNoAccount": "Para compartir necesitas una cuenta de TRS y aceptar los enlaces. Aun así puedes guardar la imagen.",
+    "saveError": "No se pudo guardar la imagen. Elige otra carpeta.",
     "shareError": "No se pudo compartir la imagen. Revisa tu conexión e inténtalo de nuevo.",
     "shareLimit": "Ya tienes demasiadas imágenes compartidas. Borra una para compartir otra nueva.",
     "shareBlocked": "Compartir está bloqueado en este PC.",
