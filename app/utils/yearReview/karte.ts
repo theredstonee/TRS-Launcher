@@ -19,7 +19,6 @@ export interface TeilenOptionen {
 export const TEILEN_B = 1600
 export const TEILEN_H = 900
 
-/** Teilen-Bild 1600×900: Film-Standbild (falls vorhanden) mit Zahlen und Häkchen-Angaben. */
 export function teilenBild(
   quelle: HTMLCanvasElement | null,
   werte: TeilenWerte,
@@ -58,13 +57,13 @@ export function teilenBild(
   if (opt.server && werte.server) zeilen.push([tr('yearReview.cardServer'), werte.server])
   if (opt.uhr && werte.uhrzeit) zeilen.push([tr('yearReview.cardTime'), werte.uhrzeit])
   zeilen.forEach(([a, z], i) => {
-    const sx = [640, 1000, 1300][Math.floor(i / 2)] ?? 640
-    const sy = TEILEN_H - 170 + (i % 2) * 84
+    const sx = [880, 1140, 1400][Math.floor(i / 2)] ?? 880
+    const sy = TEILEN_H - 190 + (i % 2) * 96
     g.fillStyle = '#b9b2b0'
-    g.font = `500 23px ${font}`
+    g.font = `500 22px ${font}`
     g.fillText(a, sx, sy)
     g.fillStyle = '#ffffff'
-    g.font = `700 34px ${font}`
+    g.font = `700 30px ${font}`
     g.fillText(z, sx, sy + 38)
   })
   g.textAlign = 'left'

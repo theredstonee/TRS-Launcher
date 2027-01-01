@@ -17,7 +17,6 @@ export interface TextEintrag {
 
 export interface SchildEintrag {
   art: SzenenArt
-  /** Gruppe in der Szene: Monat, Instanz, Wochentag, Stunde, Server oder Freund. */
   gruppe: number
   fett?: string
   text: string
@@ -64,7 +63,6 @@ export interface Ausgabe {
   schilder: SchildEintrag[]
 }
 
-/** Texte und Beschriftungen zum Plan. Nur Zahlen aus den Daten, keine Häme. */
 export function textePlan(plan: Plan, daten: YearReview, tr: Uebersetzer, sp: Sprache): Ausgabe {
   const texte: TextEintrag[] = []
   const schilder: SchildEintrag[] = []
@@ -84,7 +82,7 @@ export function textePlan(plan: Plan, daten: YearReview, tr: Uebersetzer, sp: Sp
         break
       }
       case 'stunden':
-        eintrag({ titel: titel('stunden', { n: Math.round(stunden) }, Math.round(stunden)), gross: sp.zahl(stunden), einheit: '' })
+        eintrag({ titel: titel('stunden', { n: Math.round(stunden) }, Math.round(stunden)), mitte: true })
         break
       case 'wand':
         eintrag({ titel: titel('wand'), gross: sp.zahl(kenn.tage), einheit: tr('yearReview.scene.wandEinheit', undefined, kenn.tage), zeile: titel('wandZeile'), links: true })

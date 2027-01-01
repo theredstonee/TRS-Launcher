@@ -7,7 +7,6 @@ import type { YearReview, YearReviewAvailable, YearReviewProgress, YearReviewSha
 const OFFEN_KEY = (year: number) => `trs.yearReview.hidden.${year}`
 const TON_KEY = 'trs.yearReview.muted'
 
-/** Karte auf der Startseite. `null` = nichts anzeigen (kein Jahr, Messe-Sperre, kein Backend). */
 export const yrAvailable = ref<YearReviewAvailable | null>(null)
 export const yrOffen = ref(false)
 export const yrDaten = ref<YearReview | null>(null)
@@ -26,7 +25,6 @@ export function yrTonSpeichern(aus: boolean) {
   if (typeof localStorage !== 'undefined') localStorage.setItem(TON_KEY, aus ? '1' : '0')
 }
 
-/** Karte für dieses Jahr weggeklickt? */
 export function yrAusgeblendet(year: number): boolean {
   if (typeof localStorage === 'undefined') return false
   return localStorage.getItem(OFFEN_KEY(year)) === '1'
@@ -42,7 +40,6 @@ export const yrKarteSichtbar = computed(() => {
   return !!a && !yrAusgeblendet(a.year)
 })
 
-/** Prüft, ob es etwas zu zeigen gibt. Fehler (auch Messe-Sperre) verbergen die Karte leise. */
 export async function yrPruefen(): Promise<void> {
   if (!isTauri()) return
   try {
@@ -67,7 +64,6 @@ function fortschrittStoppen() {
   unlisten = null
 }
 
-/** Lädt die volle Auswertung für `year` und öffnet die Ansicht. */
 export async function yrOeffnen(year: number): Promise<void> {
   yrOffen.value = true
   yrFehler.value = null
@@ -91,7 +87,6 @@ export function yrSchliessen() {
   yrFehler.value = null
 }
 
-/** Teilen: lädt das PNG erst hoch, wenn der Nutzer es ausdrücklich verlangt. */
 export async function yrTeilen(png: Uint8Array): Promise<YearReviewShared> {
   return backend.yearReview.share(png)
 }

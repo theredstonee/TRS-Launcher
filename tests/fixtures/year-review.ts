@@ -1,8 +1,10 @@
 import type { YearReview } from '../../app/utils/yearReview/schema'
 
-// Erfundene Testdaten. Keine echten Namen, Zahlen oder Skins.
-
 export type Stufe = 'wenig' | 'mittel' | 'viel' | 'ganzes'
+
+function folgetag(iso: string): string {
+  return new Date(Date.parse(`${iso}T00:00:00Z`) + 86_400_000).toISOString().slice(0, 10)
+}
 
 function lcg(seed: number) {
   let s = seed
@@ -59,7 +61,7 @@ export function beispiel(stufe: Stufe): YearReview {
       hours: Array.from({ length: 24 }, (_, i) => (i >= 14 && i <= 20 ? 9000 : i < 2 ? 1200 : 0)),
       sessions: 60,
       crashes: 2,
-      longest: { start: `${days[3].day}T20:00:00`, end: `${days[3].day}T05:30:00`, seconds: 9 * 3600 },
+      longest: { start: `${days[3].day}T20:00:00`, end: `${folgetag(days[3].day)}T05:30:00`, seconds: 9 * 3600 },
       instances: [
         { name: 'Testwelt A', seconds: 200000, version: '1.21.11', loader: 'fabric' },
         { name: 'Testwelt B', seconds: 40000, version: '1.8.9', loader: null },

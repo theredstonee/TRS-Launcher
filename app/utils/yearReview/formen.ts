@@ -43,7 +43,6 @@ const zufTab = (() => {
   return r
 })()
 
-/** Fester Zufall je Lampe und Kanal, damit Szenen gleich aussehen. */
 export function zuf(i: number, k: number): number {
   return zufTab[(i * 6 + k) % zufTab.length]!
 }
@@ -56,14 +55,12 @@ function ausgeblendet(i: number): Lampe {
   return { x: (zuf(i, 0) - 0.5) * 40, y: -4, z: (zuf(i, 1) - 0.5) * 40, s: 0, l: 0 }
 }
 
-/** Auf N Lampen auffüllen; übrige Plätze stehen im Dunkeln. */
 function fuell(liste: Lampe[], r = 34): Lampe[] {
   const out: Lampe[] = []
   for (let i = 0; i < N; i++) out.push(i < liste.length ? liste[i]! : streu(i, r))
   return out
 }
 
-/** Zahl als 5×7-Pixel-Schrift. */
 export function ziffern(text: string): Lampe[] {
   const c: [number, number][] = []
   const breite = text.length * 6 - 2
@@ -77,7 +74,6 @@ export function ziffern(text: string): Lampe[] {
   return Array.from({ length: N }, (_, i) => (i < c.length ? { x: c[i]![0], y: c[i]![1], z: 0, s: 1, l: 1 } : streu(i)))
 }
 
-/** Kalender: Spalten sind Wochen, ab 27 Wochen zweite Reihe. Lampe i = Zelle i. */
 export function kalenderForm(kal: Kalender): Lampe[] {
   const spalten = Math.min(kal.wochen, 27)
   const liste = kal.zellen.map((z, i) => {
@@ -97,12 +93,10 @@ export function kalenderForm(kal: Kalender): Lampe[] {
   return fuell(liste)
 }
 
-/** Kalender als Boden, Lampe i = Zelle i. */
 export function bodenForm(kal: Kalender): Lampe[] {
   return fuell(kal.zellen.map((z, i) => ({ x: (z.woche - kal.wochen / 2) * 1.5, y: 0.5, z: (z.wt - 3) * 1.5, s: 1, l: 0, j: i })))
 }
 
-/** Monatssäulen, Höhe nach Spielzeit. */
 export function monatForm(monate: { monat: number; seconds: number }[]): Lampe[] {
   const hoechst = Math.max(1, ...monate.map((m) => m.seconds))
   const liste: Lampe[] = []
@@ -116,7 +110,6 @@ export function monatForm(monate: { monat: number; seconds: number }[]): Lampe[]
   return fuell(liste)
 }
 
-/** Instanz-Türme nebeneinander, höchstens acht. */
 export function turmForm(instanzen: { seconds: number }[]): Lampe[] {
   const hoechst = Math.max(1, ...instanzen.map((i) => i.seconds))
   const liste: Lampe[] = []
@@ -131,7 +124,6 @@ export function turmForm(instanzen: { seconds: number }[]): Lampe[] {
   return fuell(liste)
 }
 
-/** Wochentage als Säulen, Montag links. */
 export function wocheForm(tage: number[]): Lampe[] {
   const hoechst = Math.max(1, ...tage)
   const liste: Lampe[] = []
@@ -142,7 +134,6 @@ export function wocheForm(tage: number[]): Lampe[] {
   return Array.from({ length: N }, (_, i) => liste[i] ?? ausgeblendet(i))
 }
 
-/** Stundenring: 24 Säulen, Höhe nach Spielzeit. */
 export function uhrForm(stunden: number[]): Lampe[] {
   const m = Math.max(1, ...stunden)
   const liste: Lampe[] = []
@@ -156,7 +147,6 @@ export function uhrForm(stunden: number[]): Lampe[] {
   return fuell(liste)
 }
 
-/** Server als Ring, Bögen nach Spielzeit. */
 export function serverForm(server: { seconds: number }[]): Lampe[] {
   const gesamt = server.reduce((a, s) => a + s.seconds, 0) || 1
   const liste: Lampe[] = []
@@ -176,7 +166,6 @@ export function serverForm(server: { seconds: number }[]): Lampe[] {
   return fuell(liste)
 }
 
-/** Freunde: 8×8-Köpfe in Dreier-Reihen. */
 export function freundeForm(farben: [number, number, number][][]): Lampe[] {
   const liste: Lampe[] = []
   farben.forEach((kopf, k) => {
@@ -189,12 +178,10 @@ export function freundeForm(farben: [number, number, number][][]): Lampe[] {
   return fuell(liste, 34)
 }
 
-/** Nacht: eine Lampe als Sonne in der Mitte (Lampe 0). */
 export function nachtForm(): Lampe[] {
   return Array.from({ length: N }, (_, i) => (i === 0 ? { x: 0, y: 0.5, z: 0, s: 1, l: 1 } : ausgeblendet(i)))
 }
 
-/** Sitzungen als gleichmäßiges Feld. */
 export function sitzungForm(sitzungen: number): Lampe[] {
   const n = Math.min(N, Math.max(1, Math.round(Math.sqrt(sitzungen) * 4)))
   return Array.from({ length: N }, (_, i) => (i < n ? { x: ((i % 10) - 4.5) * A, y: 0.5 + Math.floor(i / 10) * A, z: 0, s: 1, l: 1 } : ausgeblendet(i)))

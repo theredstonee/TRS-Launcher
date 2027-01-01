@@ -1,6 +1,7 @@
 import { kennzahlen, ueberNacht, type Kennzahlen } from './daten'
 import type { YearReview } from './schema'
 
+// Takt-Raster: nicht ohne neues Lied ändern
 export const T0 = 4.11
 export const TAKT = 1.9717
 export const SCHLAG = TAKT / 4
@@ -9,7 +10,6 @@ export const MIN_SERIE = 3
 export const MIN_NACHT_SEKUNDEN = 8 * 3600
 export const MAX_STURZ = 26
 
-/** Einsatz-Raster der Musik (Original-Takte). Nach Einbau des Liedes nicht ändern. */
 export function takt(n: number): number {
   return T0 + n * TAKT + (n >= 36 ? 0.04 : n >= 20 ? 0.02 : 0)
 }
@@ -40,7 +40,6 @@ interface Block {
   bis: number
 }
 
-/** Musikstellen (Sekunden im Lied), Szenen stehen immer auf Takt-Grenzen. */
 const BLOECKE: Block[] = [
   { art: 'keim', von: 0, bis: takt(0) },
   { art: 'stunden', von: takt(0), bis: takt(2) },
@@ -65,19 +64,14 @@ const RUHE_ERSATZ: SzenenArt = 'sitzungen'
 
 export interface Szene {
   art: SzenenArt
-  /** Filmzeit in Sekunden. */
   start: number
   ende: number
-  /** Musikzeit der Szene (Beginn). */
   lied: number
 }
 
 export interface Schnitt {
-  /** Musikzeit, ab der gespielt wird. */
   von: number
-  /** Musikzeit, bis zu der gespielt wird. */
   bis: number
-  /** Filmzeit, zu der dieses Stück beginnt. */
   tau: number
 }
 
@@ -85,9 +79,7 @@ export interface Plan {
   szenen: Szene[]
   schnitte: Schnitt[]
   ende: number
-  /** Sekunden zwischen zwei Tagen der Serie (Raffung, wenn die Serie länger als die Szene ist). */
   serieSchritt: number
-  /** Filmzeiten der Abstürze (höchstens MAX_STURZ sichtbare Blöcke). */
   sturzZeiten: number[]
   kenn: Kennzahlen
 }
@@ -135,10 +127,6 @@ export function verfuegbar(art: SzenenArt, daten: YearReview, kenn: Kennzahlen):
   }
 }
 
-/**
- * Zeitplan aus den Daten: welche Szenen laufen, wie lange, und welche Musikstücke dazu gespielt werden.
- * Entfallende Szenen nehmen ihre Takte mit; Nacht, Absturz und Finale bleiben auf ihren Musikstellen.
- */
 export function planen(daten: YearReview): Plan {
   const kenn = kennzahlen(daten)
   const szenen: Szene[] = []
@@ -170,7 +158,6 @@ export function planen(daten: YearReview): Plan {
   return { szenen, schnitte, ende: tau, serieSchritt, sturzZeiten, kenn }
 }
 
-/** Musikzeit zu einer Filmzeit (für Pulse und Takt). */
 export function liedZeit(plan: Plan, t: number): number {
   let s = plan.schnitte[0]
   for (const x of plan.schnitte) if (x.tau <= t) s = x
@@ -178,7 +165,6 @@ export function liedZeit(plan: Plan, t: number): number {
   return Math.min(s.bis, s.von + Math.max(0, t - s.tau))
 }
 
-/** Szene zu einer Filmzeit. */
 export function szeneZu(plan: Plan, t: number): Szene | undefined {
   let s = plan.szenen[0]
   for (const x of plan.szenen) if (x.start <= t) s = x

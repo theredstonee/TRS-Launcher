@@ -43,8 +43,11 @@ const KAM_INDEX: Record<SzenenArt, number> = {
   finale: 16,
 }
 
-/** Szenen mit fester Kamera und Bildausschnitt. */
-const FREI: ReadonlySet<SzenenArt> = new Set(['keim', 'nacht', 'serie', 'sitzungen'])
+const FREI: ReadonlySet<SzenenArt> = new Set(['keim', 'nacht', 'sitzungen'])
+
+function stichproben(art: SzenenArt): number[] {
+  return art === 'finale' ? [0.35, 0.5, 0.7, 1] : [0.12, 0.18, 0.26, 0.36, 0.5, 0.65, 0.82, 1]
+}
 
 const klemm = (v: number, a = 0, z = 1) => Math.min(z, Math.max(a, v))
 const mix = (a: number, z: number, k: number) => a + (z - a) * k
@@ -59,7 +62,6 @@ const feder = (k: number) => {
 }
 const smooth5 = (u: number) => u * u * u * (u * (6 * u - 15) + 10)
 
-/** Lichtstärke einer Lampe zur Filmzeit `t`. */
 export function lichtStaerke(
   art: SzenenArt,
   i: number,
@@ -158,7 +160,6 @@ function zielFuer(art: SzenenArt, feld: FilmDaten): Lampe[] {
   }
 }
 
-/** Licht-Stärke und Richtung der drei Punktlichter je Szene. */
 function lichtFuer(art: SzenenArt): { st: number; pos: Vec[]; farbe: string } {
   const st = art === 'keim' ? 8 : art === 'nacht' ? 26 : art === 'serie' ? 34 : art === 'freunde' ? 120 : art === 'finale' ? 86 : art === 'sturz' ? 46 : 60
   const pos: Vec[] = [
@@ -169,10 +170,6 @@ function lichtFuer(art: SzenenArt): { st: number; pos: Vec[]; farbe: string } {
   return { st, pos, farbe: art === 'freunde' ? '#fff0dc' : '#ffa23e' }
 }
 
-/**
- * Film-Bühne: Lampen, Kamera, Licht und DOM-Texte. `oeffnen()` lädt three erst hier,
- * `dispose()` gibt alle GPU-Ressourcen frei.
- */
 export class YearFilm {
   private readonly R: any
   private readonly S: any
@@ -205,7 +202,7 @@ export class YearFilm {
   private readonly hub: number[] = []
   private readonly neben: number[] = []
   private readonly wortEls: { e: HTMLElement; w: TextEintrag; buchstaben: HTMLElement[]; gross?: HTMLElement; absatz?: HTMLElement; uhrEl?: HTMLElement; abEl?: HTMLElement }[] = []
-  private readonly schildEls: { e: HTMLElement; s: SchildEintrag }[] = []
+  private readonly schildEls: { e: HTMLElement; s: SchildEintrag; breite?: number; hoehe?: number }[] = []
   private readonly rahmenEl: HTMLElement
   private readonly blitzEl: HTMLElement
   private readonly seiteEl: HTMLElement
@@ -214,6 +211,7 @@ export class YearFilm {
   private readonly sturzBis: number
   private readonly gezeichnet: { dispose(): void }[] = []
   private disposed = false
+  private beendet = false
   private readonly ruhig: boolean
   private readonly T: Three
 
@@ -325,9 +323,10 @@ export class YearFilm {
     this.textAufbauen()
     this.schilderAufbauen()
     this.gezeichnet.push(this.geo, this.mat, this.M, this.draht, this.comp)
+    this.groesse()
+    this.R.compile(this.S, this.K)
   }
 
-  /** Öffnet die Bühne; wirft, wenn WebGL fehlt. */
   static async oeffnen(canvas: HTMLCanvasElement, feld: FilmDaten, host: HTMLElement, opt: FilmOptionen): Promise<YearFilm> {
     const [T, EC, RP, UB, OP] = await Promise.all([
       import('three'),
@@ -437,18 +436,19 @@ export class YearFilm {
     }
   }
 
-  /** Ankerpunkt einer Beschriftung: Mitte der Gruppe, oberste Lampe. */
   private ankerFuer(art: SzenenArt, gruppe: number, ziel: Lampe[]): Vec | null {
+    if (art === 'uhr') {
+      const w = -Math.PI / 2 + (gruppe / 24) * Math.PI * 2
+      return [Math.cos(w) * 9.9, 0, Math.sin(w) * 9.9]
+    }
     const treffer = ziel.filter((f) => {
-      if (f.s < 0.9 || f.l <= 0) return false
+      if (f.s < 0.9 || (f.l <= 0 && f.c === undefined)) return false
       switch (art) {
         case 'monate':
         case 'turm':
         case 'woche':
         case 'server':
           return f.k === gruppe
-        case 'uhr':
-          return f.st === gruppe
         case 'freunde':
           return f.kopf === gruppe
         default:
@@ -462,7 +462,6 @@ export class YearFilm {
     return [x, y, z]
   }
 
-  /** Kamera zur Szene k bei Filmzeit t (mit Fahrt und Abstand). */
   private fahrt(k: number, zt: number): { pos: Vec; blick: Vec } {
     const plan = this.feld.plan
     const szene = plan.szenen[k]!
@@ -476,12 +475,15 @@ export class YearFilm {
     return { pos, blick }
   }
 
-  /** Bildschirm-Ausschnitt und Schwenk je Szene einrichten (nach dem Messen der Texte). */
   einpassen(): void {
     const plan = this.feld.plan
     const B = innerWidth
     const H = innerHeight
-    this.schildEls.forEach((x) => (x.e.style.display = ''))
+    this.schildEls.forEach((x) => {
+      x.e.style.display = ''
+      x.breite = x.e.offsetWidth || 90
+      x.hoehe = x.e.offsetHeight || 48
+    })
     plan.szenen.forEach((szene, k) => {
       if (FREI.has(szene.art)) {
         this.hub[k] = k ? 0.13 : 0.1
@@ -490,7 +492,7 @@ export class YearFilm {
         return
       }
       const punkte = this.punkteVon(k)
-      const us = szene.art === 'finale' ? [0.35, 0.5, 0.7, 1] : [0.12, 0.18, 0.26, 0.36, 0.5, 0.65, 0.82, 1]
+      const us = stichproben(szene.art)
       const moeglich = B / H > 1.25 && this.textVon(k).every((w) => !w.mitte)
       const erg: [number, number, number, boolean][] = []
       for (const neben of moeglich ? [false, true] : [false]) {
@@ -503,7 +505,7 @@ export class YearFilm {
           this.weit[k] = wert
           let m = -1e6
           for (const u of us) m = Math.max(m, this.ueberstandBei(k, u, r, punkte))
-          return m
+          return m + 4
         }, 0.72, 6)
         erg.push([w, hub, nb, neben])
       }
@@ -511,6 +513,10 @@ export class YearFilm {
       this.weit[k] = best[0]
       this.hub[k] = best[1]
       this.neben[k] = best[2]
+      for (const x of this.textVon(k)) {
+        const el = this.wortEls.find((y) => y.w === x)
+        el?.e.classList.toggle('links', best[3])
+      }
     })
     this.schildEls.forEach((x) => (x.e.style.display = 'none'))
   }
@@ -521,16 +527,17 @@ export class YearFilm {
     return this.feld.texte.filter((w) => w.von >= s.start - 0.01 && w.von < ende)
   }
 
-  /** Textbereich messen: Höhe der sichtbaren Texte in der Szene. */
   private rahmen(k: number, neben: boolean): Rahmen {
     let h = 0
     const els = this.wortEls.filter((x) => this.textVon(k).includes(x.w))
     for (const x of els) {
       const v = x.e.hidden
+      const links = x.e.classList.contains('links')
       x.e.classList.toggle('links', neben)
       x.e.hidden = false
       h = Math.max(h, x.e.offsetHeight)
       x.e.hidden = v
+      x.e.classList.toggle('links', links)
     }
     return rahmenFuer(innerWidth, innerHeight, h, neben)
   }
@@ -538,10 +545,15 @@ export class YearFilm {
   private punkteVon(k: number): { anker: Vec; halbB: number; hoehe: number }[] {
     const szene = this.feld.plan.szenen[k]!
     const out: { anker: Vec; halbB: number; hoehe: number }[] = []
+    const kalender = this.feld.plan.szenen[k]!.art === 'serie' || this.feld.plan.szenen[k]!.art === 'wand' || this.feld.plan.szenen[k]!.art === 'finale' || this.feld.plan.szenen[k]!.art === 'sturz'
+    for (const f of this.ziele[k]!) {
+      if (f.s < 0.9 || (!kalender && f.l <= 0 && !f.c)) continue
+      for (const dx of [-0.55, 0.55]) for (const dy of [-0.55, 0.55]) for (const dz of [-0.55, 0.55]) out.push({ anker: [f.x + dx, f.y + dy, f.z + dz], halbB: 0, hoehe: 0 })
+    }
     for (const x of this.schildEls) {
       if (x.s.von < szene.start || x.s.von >= szene.ende) continue
       const anker = this.ankerFuer(szene.art, x.s.gruppe, this.ziele[k]!)
-      if (anker) out.push({ anker, halbB: (x.e.offsetWidth || 90) / 2, hoehe: x.e.offsetHeight || 48 })
+      if (anker) out.push({ anker, halbB: (x.breite ?? 90) / 2, hoehe: x.hoehe ?? 48 })
     }
     return out
   }
@@ -570,20 +582,26 @@ export class YearFilm {
     return ueberstand(r, mit)
   }
 
-  /** Prüfwerte je Szene: [Szene, Abstand, Überstand]; Überstand ≤ 0 heißt passt. */
   pruefe(): [string, number, number][] {
     const out: [string, number, number][] = []
     this.feld.plan.szenen.forEach((s, k) => {
       if (FREI.has(s.art)) return
       const r = this.rahmen(k, !!this.neben[k])
       const punkte = this.punkteVon(k)
-      const us = s.art === 'finale' ? [0.35, 0.7, 1] : [0.13, 0.22, 0.31, 0.43, 0.58, 0.74, 0.91, 1]
+      const us = stichproben(s.art)
       out.push([s.art + (this.neben[k] ? '>' : ''), +(this.weit[k] || 0).toFixed(2), Math.round(Math.max(...us.map((u) => this.ueberstandBei(k, u, r, punkte))))])
     })
     return out
   }
 
-  /** Bild für Filmzeit t. */
+  private szeneZu(t: number): number {
+    let k = 0
+    this.feld.plan.szenen.forEach((s, i) => {
+      if (t >= s.start) k = i
+    })
+    return k
+  }
+
   zeige(t: number): void {
     if (this.disposed) return
     const plan = this.feld.plan
@@ -793,12 +811,25 @@ export class YearFilm {
         abEl.textContent = String(this.sturzZeiten.filter((q) => t > q).length)
       }
     }
+    for (const x of this.schildEls) {
+      const da = t > x.s.von && t < x.s.bis
+      x.e.style.display = da ? "" : "none"
+      if (!da) continue
+      const k = this.szeneZu(t)
+      const anker = this.ankerFuer(x.s.art, x.s.gruppe, this.ziele[k]!)
+      if (!anker) {
+        x.e.style.display = "none"
+        continue
+      }
+      const p = this.projiziere(anker)
+      x.e.style.opacity = String(aus((t - x.s.von) / 0.4) * aus((x.s.bis - t) / 0.2))
+      x.e.style.transform = `translate(${p.sx}px, ${p.sy}px) translate(-50%, -100%)`
+    }
     this.blitzEl.style.opacity = String(
-      ruhig ? 0 : t >= T0 && t < T0 + 0.5 ? 0.5 * Math.exp(-(t - T0) * 9) : t >= ENDE ? 0.85 * Math.exp(-(t - ENDE) * 3.2) : 0,
+      ruhig || this.beendet ? 0 : t >= T0 && t < T0 + 0.5 ? 0.5 * Math.exp(-(t - T0) * 9) : t >= ENDE ? 0.85 * Math.exp(-(t - ENDE) * 3.2) : 0,
     )
   }
 
-  /** Standbild 1600 × 900 als 2D-Kopie; danach wieder Bildschirmgröße. */
   bildFuerKarte(): HTMLCanvasElement {
     const B = 1600
     const H = 900
@@ -823,7 +854,15 @@ export class YearFilm {
     return kopie
   }
 
-  /** Bildschirmgröße nach Fensteränderung übernehmen. */
+  speicher(): unknown {
+    return this.R.info.memory
+  }
+
+  blitzAus(): void {
+    this.beendet = true
+    this.blitzEl.style.opacity = '0'
+  }
+
   groesse(): void {
     const w = innerWidth
     const h = innerHeight
@@ -835,7 +874,6 @@ export class YearFilm {
     this.K.updateProjectionMatrix()
   }
 
-  /** Alle GPU-Ressourcen freigeben. */
   dispose(): void {
     if (this.disposed) return
     this.disposed = true

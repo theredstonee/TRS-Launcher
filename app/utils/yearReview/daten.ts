@@ -15,7 +15,6 @@ export function tagIso(n: number): string {
   return `${d.getUTCFullYear()}-${p(d.getUTCMonth() + 1)}-${p(d.getUTCDate())}`
 }
 
-/** Montag = 0 … Sonntag = 6. */
 export function wochentag(n: number): number {
   return (n + 3) % 7
 }
@@ -59,7 +58,6 @@ export interface Kalender {
   zellen: KalenderZelle[]
 }
 
-/** Wochen von Montag bis Silvester, höchstens 53 (die letzten). Leere Tage stehen als 0 drin. */
 export function kalender(review: YearReview): Kalender {
   const je = new Map(review.days.filter((d) => d.seconds > 0).map((d) => [d.day, d.seconds]))
   const ende = Math.max(tagNummer(`${review.year}-12-31`), ...review.days.map((d) => tagNummer(d.day)))
@@ -76,21 +74,18 @@ export function kalender(review: YearReview): Kalender {
   return { wochen, zellen }
 }
 
-/** Sekunden je Monat (1–12), nur Monate mit Spielzeit. */
 export function monate(review: YearReview): { monat: number; seconds: number }[] {
   const summe = new Array<number>(12).fill(0)
   for (const d of review.days) summe[monatVon(d.day) - 1]! += d.seconds
   return summe.map((seconds, i) => ({ monat: i + 1, seconds })).filter((m) => m.seconds > 0)
 }
 
-/** Sekunden je Wochentag, Montag zuerst. */
 export function wochentage(review: YearReview): number[] {
   const summe = new Array<number>(7).fill(0)
   for (const d of review.days) summe[wochentag(tagNummer(d.day))]! += d.seconds
   return summe
 }
 
-/** Geht die Sitzung über 4:00 Uhr morgens hinaus? Prüft jeden 4-Uhr-Zeitpunkt im Zeitraum. */
 export function ueberNacht(start: string, ende: string): boolean {
   const s = Date.parse(`${start}Z`)
   const e = Date.parse(`${ende}Z`)

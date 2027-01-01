@@ -1,6 +1,5 @@
 export type Farbe = [number, number, number]
 
-/** Gesicht (8–16 px) mit Hut-Schicht (40–48 px) aus einem 64er- oder 128er-Skin, 8×8 linear. */
 export function kopfFarben(pixel: Uint8ClampedArray, breite: number): Farbe[] {
   const skala = breite / 64
   const out: Farbe[] = []
@@ -15,7 +14,6 @@ export function kopfFarben(pixel: Uint8ClampedArray, breite: number): Farbe[] {
   return out
 }
 
-/** Ersatzkopf, wenn der Skin fehlt: neutrale Grautöne. */
 export function ersatzKopf(): Farbe[] {
   return Array.from({ length: 64 }, (_, i) => {
     const v = ((i % 8) + Math.floor(i / 8)) % 2 ? 0.42 : 0.3

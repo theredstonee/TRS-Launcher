@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue'
 import { t, tKey, currentLocale } from '~/utils/i18n'
 import { BackendError } from '~/utils/backend'
 import { playerSkinUrl } from '~/utils/playerSkins'
@@ -38,8 +38,8 @@ const zeit = ref(0)
 const bereit = ref(false)
 const fehlerText = ref<string | null>(null)
 const plan = ref<Plan | null>(null)
-const film = ref<YearFilm | null>(null)
-const musik = ref<YearMusik | null>(null)
+const film = shallowRef<YearFilm | null>(null)
+const musik = shallowRef<YearMusik | null>(null)
 
 const optInstanz = ref(true)
 const optServer = ref(true)
@@ -180,13 +180,13 @@ function schleife() {
   const tick = () => {
     const p = plan.value
     if (!p || !musik.value) return
-    const t = Math.min(musik.value.zeit(), p.ende)
-    zeit.value = t
-    film.value?.zeige(t)
+    const t = musik.value.zeit()
     if (t >= p.ende) {
       enden()
       return
     }
+    zeit.value = t
+    film.value?.zeige(t)
     frame = requestAnimationFrame(tick)
   }
   frame = requestAnimationFrame(tick)
@@ -220,9 +220,10 @@ function enden() {
   cancelAnimationFrame(frame)
   musik.value?.pause()
   zeit.value = ende.value
-  film.value?.zeige(ende.value)
+  film.value?.zeige(ende.value + 3)
   phase.value = 'ende'
   vorschauQuelle.value = film.value ? film.value.bildFuerKarte() : null
+  film.value?.blitzAus()
   void aktualisiereVorschau()
   nextTick(() => {
     const b = root.value?.querySelector<HTMLButtonElement>('[data-yr="teilen"]')
@@ -256,6 +257,10 @@ function sprung(richtung: 1 | -1) {
 async function start() {
   if (!bereit.value) return
   zeit.value = 0
+  if (!film.value) {
+    enden()
+    return
+  }
   laufen()
 }
 
@@ -368,10 +373,15 @@ onMounted(() => {
   fokusRoot()
   void vorbereiten()
   addEventListener('resize', beimGroesse)
-  document.addEventListener('visibilitychange', sichtbarkeit)
-  if (typeof window !== 'undefined') {
-    ;(window as unknown as { pruefe?: () => unknown }).pruefe = () => film.value?.pruefe() ?? []
+  if (import.meta.dev) {
+    const w = window as unknown as { __yrSpringen?: (t: number) => void; __yrEinpassen?: () => void; __yrEnde?: () => void; pruefe?: () => unknown; __yrSpeicher?: () => unknown }
+    w.__yrSpringen = springen
+    w.__yrEinpassen = () => film.value?.einpassen()
+    w.__yrEnde = enden
+    w.pruefe = () => film.value?.pruefe() ?? []
+    w.__yrSpeicher = () => film.value?.speicher() ?? null
   }
+  document.addEventListener('visibilitychange', sichtbarkeit)
 })
 
 onBeforeUnmount(() => {
@@ -385,7 +395,10 @@ onBeforeUnmount(() => {
   musik.value?.dispose()
   musik.value = null
   if (vorschauUrl.value) URL.revokeObjectURL(vorschauUrl.value)
-  if (typeof window !== 'undefined') delete (window as unknown as { pruefe?: unknown }).pruefe
+  if (import.meta.dev) {
+    const w = window as unknown as Record<string, unknown>
+    for (const k of ['__yrSpringen', '__yrEinpassen', '__yrEnde', 'pruefe', '__yrSpeicher']) delete w[k]
+  }
 })
 
 watch(yrDaten, (d) => {
@@ -398,8 +411,8 @@ useOverlay(schliessen)
 <template>
   <Teleport to="body">
     <div ref="root" class="yr" role="dialog" aria-modal="true" :aria-label="t('yearReview.title')" tabindex="-1" @keydown="tasten">
-      <canvas ref="bild" class="yr-bild" aria-hidden="true" />
-      <div ref="host" class="yr-host" :class="{ 'yr-aus': phase === 'start' || phase === 'ende' }">
+      <canvas ref="bild" class="yr-bild" :class="{ 'yr-bild-aus': phase === 'ende' }" aria-hidden="true" />
+      <div ref="host" class="yr-host">
         <div data-film="schleier" class="yr-schleier" />
         <div data-film="seite" class="yr-seite" />
         <div data-film="worte" class="yr-worte" aria-live="polite" />
@@ -456,7 +469,24 @@ useOverlay(schliessen)
   </Teleport>
 </template>
 
-<style scoped>
+<style>
+
+.yr .yr-worte { position: absolute; left: clamp(20px, 6vw, 110px); right: clamp(20px, 6vw, 110px); bottom: calc(7vh + 30px); z-index: 3; pointer-events: none; }
+.yr .yr-schilder, .yr .yr-host > div { z-index: 3; }
+.yr .wort { position: absolute; left: 0; bottom: 0; width: 100%; text-shadow: 0 2px 26px #000c; }
+.yr .wort.links { width: 37vw; }
+.yr .wort.links h2 { text-wrap: balance; }
+.yr .wort.mitte { left: 50%; transform: translateX(-50%); text-align: center; width: 100%; }
+.yr .wort h2 { font: 800 clamp(28px, 3.7vw, 60px)/1.06 "Bricolage Grotesque", "Segoe UI", sans-serif; letter-spacing: -0.022em; margin: 0; overflow: hidden; padding-bottom: 0.14em; }
+.yr .wort h2 .wortteil { display: inline-block; white-space: nowrap; }
+.yr .wort h2 span > span { display: inline-block; white-space: pre; will-change: transform; }
+.yr .wort p { margin: 4px 0 0; font-size: clamp(17px, 1.6vw, 24px); color: #e7ddd2; }
+.yr .wort .gross { display: block; color: #ffb84d; font: 800 clamp(46px, 7.4vw, 118px)/0.95 "Bricolage Grotesque", "Segoe UI", sans-serif; font-variant-numeric: tabular-nums; letter-spacing: -0.045em; margin-bottom: 10px; }
+.yr .wort .gross small { font-size: 0.36em; letter-spacing: -0.01em; color: #fff; margin-left: 0.3em; }
+.yr .wort .uhrwert { color: #ffb84d; font: 800 clamp(46px, 7.4vw, 118px)/0.95 "Bricolage Grotesque", "Segoe UI", sans-serif; }
+.yr .wort b { font-weight: 700; color: #ffb84d; }
+.yr .schild { position: absolute; left: 0; top: 0; text-align: center; font-size: clamp(14px, 1.2vw, 19px); line-height: 1.25; white-space: nowrap; text-shadow: 0 1px 10px #000; pointer-events: none; }
+.yr .schild b { display: block; font-weight: 700; }
 @font-face {
   font-family: "Bricolage Grotesque";
   src: url("../../assets/fonts/bricolage-grotesque-latin.woff2") format("woff2");
@@ -473,15 +503,15 @@ useOverlay(schliessen)
 }
 .yr { position: fixed; inset: 0; z-index: 60; background: #07060a; color: #f6f1ea; font-family: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif; outline: none; }
 .yr-bild { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.yr-bild-aus { display: none; }
 .yr-host { position: absolute; inset: 0; pointer-events: none; }
 .yr-host > div { position: absolute; }
 .yr-schleier, .yr-seite { inset: 0; }
-.yr-schleier { left: 0; right: 0; bottom: 0; height: 46vh; background: linear-gradient(#07060a00, #07060ab8 52%, #07060ae6); }
+.yr-schleier { left: 0; right: 0; top: auto; bottom: 0; height: 46vh; background: linear-gradient(#07060a00, #07060ab8 52%, #07060ae6); }
 .yr-seite { background: linear-gradient(90deg, #07060ac8, #07060a80 30%, #07060a00 48%); opacity: 0; }
 .yr-blitz { inset: 0; background: #ffe9c4; opacity: 0; }
 .yr-worte { position: absolute; inset: 0; }
 .yr-schilder { position: absolute; inset: 0; }
-.yr-aus { display: none; }
 .yr-knopf { font: inherit; padding: 10px 18px; border: 0; background: none; color: inherit; cursor: pointer; }
 .yr-knopf:disabled { opacity: 0.45; cursor: default; }
 .yr-knopf.haupt { font-weight: 800; background: #e0281e; box-shadow: inset 0 -5px 0 #8f150e; }
@@ -497,7 +527,7 @@ useOverlay(schliessen)
 .yr-zeit::before { right: 0; background: #4a1511; }
 .yr-zeit i { width: 100%; background: #ff3a2c; transform-origin: 0 50%; transform: scaleX(0); }
 .yr-zeit s { position: absolute; top: 8px; width: 14px; height: 14px; margin-left: -7px; background: #3b2415; box-shadow: inset 0 0 0 3px #1d120a; }
-.yr-ende { position: absolute; inset: 0; display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(250px, 1fr); gap: clamp(20px, 4vw, 64px); align-items: center; padding: clamp(20px, 5vw, 80px); background: #07060ad0; pointer-events: auto; overflow: auto; }
+.yr-ende { position: absolute; inset: 0; display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(250px, 1fr); gap: clamp(20px, 4vw, 64px); align-items: center; padding: clamp(20px, 5vw, 80px); background: #07060ad0; pointer-events: auto; overflow: auto; background-color: #07060a; }
 .yr-vorschau { width: 100%; height: auto; display: block; box-shadow: 0 30px 90px #000; }
 .yr-ende h2 { font-weight: 800; font-size: clamp(28px, 3.2vw, 46px); line-height: 1.05; margin: 0 0 12px; }
 .yr-ende p { margin: 0 0 18px; color: #b9b2b0; }

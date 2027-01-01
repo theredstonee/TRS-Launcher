@@ -12,7 +12,6 @@ function audioCtor(): typeof AudioContext | null {
   return g.AudioContext ?? g.webkitAudioContext ?? null
 }
 
-/** Ton des Films mit Uhr: die Filmzeit läuft mit dem Audio, Sprünge liegen auf Taktgrenzen. */
 export class YearMusik {
   private ctx: AudioContext | null = null
   private master: GainNode | null = null
@@ -27,7 +26,6 @@ export class YearMusik {
 
   private constructor(private readonly plan: Plan) {}
 
-  /** Lädt die Musik; ohne Audio läuft die Filmzeit mit der Systemuhr weiter. */
   static async laden(plan: Plan, quelle: MusikQuelle): Promise<YearMusik> {
     const m = new YearMusik(plan)
     const Ctor = audioCtor()
@@ -53,7 +51,6 @@ export class YearMusik {
     return !!this.puffer && !!this.ctx
   }
 
-  /** Spielt ab Filmzeit `film`. Laufende Stücke werden ersetzt. */
   starten(film: number) {
     this.stoppen()
     this.laeuft = true
@@ -89,7 +86,6 @@ export class YearMusik {
     }
   }
 
-  /** Aktuelle Filmzeit. */
   zeit(): number {
     if (this.ctx && this.puffer && this.laeuft) return this.startFilm + (this.ctx.currentTime - this.startCtx)
     if (this.laeuft && !this.pausiert) return this.fallbackFilm + (performance.now() - this.fallbackStart) / 1000
@@ -116,7 +112,6 @@ export class YearMusik {
     this.laeuft = false
   }
 
-  /** Ton aus/an über den Hauptregler, ohne die Uhr anzuhalten. */
   tonAus(aus: boolean) {
     if (this.master && this.ctx) this.master.gain.setTargetAtTime(aus ? 0 : 1, this.ctx.currentTime, 0.02)
   }
