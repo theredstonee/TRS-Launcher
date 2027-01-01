@@ -40,7 +40,17 @@ public abstract class StreamerServerEntryMixin {
 		trsclient$name = null;
 	}
 
-	//? if >=26.1 {
+	//? if >=26.4 {
+	/*@Inject(method = "extractContent(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Z)V", at = @At("HEAD"), require = 0)
+	private void trsclient$before(net.minecraft.client.gui.GuiGraphicsExtractor g, boolean hovered, CallbackInfo ci) {
+		trsclient$hide();
+	}
+
+	@Inject(method = "extractContent(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Z)V", at = @At("RETURN"), require = 0)
+	private void trsclient$after(net.minecraft.client.gui.GuiGraphicsExtractor g, boolean hovered, CallbackInfo ci) {
+		trsclient$show();
+	}
+	*///?} elif >=26.1 {
 	/*@Inject(method = "extractContent(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIZF)V", at = @At("HEAD"), require = 0)
 	private void trsclient$before(net.minecraft.client.gui.GuiGraphicsExtractor g, int mouseX, int mouseY, boolean hovered,
 			float partialTick, CallbackInfo ci) {

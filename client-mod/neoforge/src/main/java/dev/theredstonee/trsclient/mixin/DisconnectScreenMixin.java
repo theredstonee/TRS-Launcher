@@ -38,7 +38,7 @@ public abstract class DisconnectScreenMixin extends Screen implements QolReconne
 		/*Button b = new Button(x, y, w, 20, QolHooks.label(""), button -> QolHooks.cancelReconnect());
 		*///?} else
 		/*Button b = new Button(x, y, w, 20, "", button -> QolHooks.cancelReconnect());*/
-		b.visible = false;
+		dev.theredstonee.trsclient.compat.Widgets.setVisible(b, false);
 		//? if >=1.17 {
 		trsclient$reconnect = this.addRenderableWidget(b);
 		//?} else
@@ -49,7 +49,7 @@ public abstract class DisconnectScreenMixin extends Screen implements QolReconne
 	public void trsclient$update(String label, boolean active) {
 		Button b = trsclient$reconnect;
 		if (b == null) return;
-		b.visible = label != null;
+		dev.theredstonee.trsclient.compat.Widgets.setVisible(b, label != null);
 		b.active = active;
 		if (label == null) return;
 		//? if >=1.16 {

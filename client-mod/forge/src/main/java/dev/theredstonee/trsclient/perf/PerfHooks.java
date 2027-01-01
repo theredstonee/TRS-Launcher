@@ -219,8 +219,8 @@ public final class PerfHooks {
 				anyKeyAt = now;
 				anyKeyCached = anyKeyDown(mc);
 			}
-			int limit = p.frameLimit(System.currentTimeMillis(), focused, minimized, afk ? mc.mouseHandler.xpos() : 0,
-					afk ? mc.mouseHandler.ypos() : 0, afk && anyKeyCached);
+			int limit = p.frameLimit(System.currentTimeMillis(), focused, minimized, afk ? dev.theredstonee.trsclient.compat.Mouse.rawX(mc) : 0,
+					afk ? dev.theredstonee.trsclient.compat.Mouse.rawY(mc) : 0, afk && anyKeyCached);
 			applyVolume(mc, p.volume());
 			p.pacer().pace(limit, WAKE);
 		} catch (RuntimeException | LinkageError e) {

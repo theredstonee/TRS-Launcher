@@ -15,7 +15,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  */
 @Mixin(LevelRenderer.class)
 public abstract class SkyMixin {
-	//? if >=26.3 {
+	//? if >=26.4 {
+	/*@Inject(method = "addSkyPass(Lcom/mojang/blaze3d/framegraph/FrameGraphBuilder;Lcom/mojang/renderpearl/api/buffers/GpuBufferSlice;)V",
+			at = @At("HEAD"), cancellable = true, require = 0)
+	*///?} elif >=26.3 {
 	/*@Inject(method = "addSkyPass(Lcom/mojang/blaze3d/framegraph/FrameGraphBuilder;Lnet/minecraft/client/renderer/state/level/CameraRenderState;Lcom/mojang/renderpearl/api/buffers/GpuBufferSlice;)V",
 			at = @At("HEAD"), cancellable = true, require = 0)
 	*///?} elif >=26.1 {

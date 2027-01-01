@@ -45,7 +45,11 @@ public final class TrsClientMod {
 		ConfigScreenHandler.ConfigScreenFactory configScreen =
 				new ConfigScreenHandler.ConfigScreenFactory((mc, parent) -> new TrsMenuScreen(parent));
 		// ModLoadingContext.get() gibt es in allen Versionen (1.21 hat keine Instanzmethode am Kontext).
+		//? if >=26.4 {
+		/*context.registerExtensionPoint(ConfigScreenHandler.ConfigScreenFactory.class, () -> configScreen);
+		*///?} else {
 		ModLoadingContext.get().registerExtensionPoint(ConfigScreenHandler.ConfigScreenFactory.class, () -> configScreen);
+		//?}
 
 		// HUD bis 1.20.4: ForgeGui ersetzt Gui#render komplett → Forge-Event nach dem HUD.
 		// Ab 1.20.6 zeichnet GuiMixin am Ende von Gui#render.

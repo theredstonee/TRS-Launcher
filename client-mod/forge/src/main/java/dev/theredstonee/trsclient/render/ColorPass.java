@@ -261,7 +261,17 @@ public final class ColorPass {
 	private static int mainTexture() {
 		com.mojang.blaze3d.pipeline.RenderTarget target = mainTarget();
 		if (target == null) return 0;
-		//? if >=26.3 {
+		//? if >=26.4 {
+		/*Object tex = target.getColorTexture();
+		if (tex == null) return 0;
+		try {
+			java.lang.reflect.Method glId = tex.getClass().getMethod("glId");
+			glId.setAccessible(true);
+			return (Integer) glId.invoke(tex);
+		} catch (ReflectiveOperationException e) {
+			return 0;
+		}
+		*///?} elif >=26.3 {
 		/*Object tex = target.getColorTexture();
 		return tex instanceof com.mojang.renderpearl.backend.opengl.GlTexture
 				? ((com.mojang.renderpearl.backend.opengl.GlTexture) tex).glId() : 0;

@@ -628,7 +628,7 @@ public final class QolHooks {
 			/*SoundEvent ev = SoundEvent.createVariableRangeEvent(new net.minecraft.resources.ResourceLocation("minecraft", name));
 			*///?} else
 			/*SoundEvent ev = new SoundEvent(new net.minecraft.resources.ResourceLocation("minecraft", name));*/
-			Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(ev, pitch, volume));
+			Minecraft.getInstance().getSoundManager().play(dev.theredstonee.trsclient.compat.Sounds.ui(ev, pitch, volume));
 		} catch (RuntimeException | LinkageError ignored) {
 			// kein Ton
 		}

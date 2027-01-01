@@ -25,7 +25,27 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  */
 @Mixin(ChatComponent.class)
 public abstract class ChatHeadMixin {
-	//? if >=26.1 {
+	//? if >=26.4 {
+	/*@Inject(method = "extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/gui/Font;ILnet/minecraft/client/gui/components/ChatComponent$DisplayMode;Z)V",
+			at = @At("HEAD"), require = 1)
+	private void trsclient$frame(net.minecraft.client.gui.GuiGraphicsExtractor graphics, net.minecraft.client.gui.Font font,
+			int ticks, net.minecraft.client.gui.components.ChatComponent.DisplayMode mode, boolean focused, CallbackInfo ci) {
+		ChatHeadHooks.frame(graphics);
+	}
+
+	@Inject(method = "extractRenderState(Lnet/minecraft/client/gui/components/ChatComponent$ChatGraphicsAccess;IILnet/minecraft/client/gui/components/ChatComponent$DisplayMode;)V",
+			at = @At("HEAD"), require = 1)
+	private void trsclient$access(net.minecraft.client.gui.components.ChatComponent.ChatGraphicsAccess graphics,
+			int mouseX, int height, net.minecraft.client.gui.components.ChatComponent.DisplayMode mode, CallbackInfo ci) {
+		ChatHeadHooks.access(graphics);
+	}
+
+	@Inject(method = "extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/gui/Font;ILnet/minecraft/client/gui/components/ChatComponent$DisplayMode;Z)V",
+			at = @At("RETURN"), require = 1)
+	private void trsclient$frameEnd(CallbackInfo ci) {
+		ChatHeadHooks.clearFrame();
+	}
+	*///?} elif >=26.1 {
 	/*@Inject(method = "extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/gui/Font;IIILnet/minecraft/client/gui/components/ChatComponent$DisplayMode;Z)V",
 			at = @At("HEAD"), require = 1)
 	private void trsclient$frame(net.minecraft.client.gui.GuiGraphicsExtractor graphics, net.minecraft.client.gui.Font font,

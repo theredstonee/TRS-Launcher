@@ -11,12 +11,16 @@ import dev.theredstonee.trsclient.core.module.TrsModules;
 import dev.theredstonee.trsclient.core.pvp.ComboTracker;
 import dev.theredstonee.trsclient.core.pvp.ReachTracker;
 import dev.theredstonee.trsclient.core.pvp.SpeedTracker;
+//? if <26.4 {
 import dev.theredstonee.trsclient.mixin.OverlayTextureAccessor;
+//?}
 import com.mojang.blaze3d.platform.NativeImage;
 import net.minecraft.client.CameraType;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
+//? if <26.4 {
 import net.minecraft.client.renderer.texture.DynamicTexture;
+//?}
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -233,6 +237,25 @@ public final class PvpFeatures {
 				? (Math.round(modules.hitColorOpacity.getInt() * 2.55F) << 24) | modules.hitColorColor.rgb()
 				: VANILLA_HIT;
 		if (wanted == appliedHitColor || hitColorFailed || mc.gameRenderer == null) return;
+		//? if >=26.4 {
+		/*try {
+			NativeImage image = new NativeImage(16, 16, false);
+			try {
+				for (int y = 0; y < 16; y++) {
+					for (int x = 0; x < 16; x++) {
+						setPixel(image, x, y, y < 8 ? wanted : net.minecraft.util.ARGB.white((int) ((1.0F - x / 15.0F * 0.75F) * 255.0F)));
+					}
+				}
+				image.writeToGpuTexture(com.mojang.blaze3d.systems.RenderSystem.getDevice().createCommandEncoder(), mc.gameRenderer.overlayTexture().getTextureView().texture());
+			} finally {
+				image.close();
+			}
+			appliedHitColor = wanted;
+		} catch (RuntimeException e) {
+			hitColorFailed = true;
+			dev.theredstonee.trsclient.TrsClient.LOGGER.error("Treffer-Farbe konnte nicht gesetzt werden", e);
+		}
+		*///?} else {
 		try {
 			DynamicTexture texture = ((OverlayTextureAccessor) mc.gameRenderer.overlayTexture()).trsclient$getTexture();
 			NativeImage image = texture.getPixels();
@@ -247,6 +270,7 @@ public final class PvpFeatures {
 			hitColorFailed = true;
 			dev.theredstonee.trsclient.TrsClient.LOGGER.error("Treffer-Farbe konnte nicht gesetzt werden", e);
 		}
+		//?}
 	}
 
 	/** ARGB-Pixel setzen (bis 1.21.1 erwartet NativeImage ABGR). */

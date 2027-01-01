@@ -218,7 +218,17 @@ public abstract class LoadingOverlayMixin {
 	}
 	*///?}
 
-	//? if >=26.2 {
+	//? if >=26.4 {
+	/*@Inject(method = "extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V", at = @At("HEAD"), cancellable = true, require = 1)
+	private void trsclient$overlay(final GuiGraphicsExtractor g, CallbackInfo ci) {
+		final Minecraft mc = minecraft;
+		if (trsclient$frame(g, Gfx.of(g), g.mouseX(), g.mouseY(), Mc.mc().getDeltaTracker().getGameTimeDeltaPartialTick(false), (screen, x, y, pt) -> {
+			Screen s = Mc.screen();
+			if (screen && s != null) s.extractRenderStateWithTooltipAndSubtitles(g);
+			else mc.gui.hud.extractDeferredSubtitles();
+		})) ci.cancel();
+	}
+	*///?} elif >=26.2 {
 	/*@Inject(method = "extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIF)V", at = @At("HEAD"), cancellable = true, require = 1)
 	private void trsclient$overlay(final GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick, CallbackInfo ci) {
 		final Minecraft mc = minecraft;

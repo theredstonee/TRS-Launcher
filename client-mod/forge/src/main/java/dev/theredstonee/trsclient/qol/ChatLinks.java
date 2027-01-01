@@ -93,7 +93,7 @@ public final class ChatLinks {
 	private static MutableComponent withCoords(Component message) {
 		final MutableComponent out = QolText.literal("");
 		final String hoverText = I18n.tr("chat.coords.hover");
-		message.visit((FormattedText.StyledContentConsumer<Object>) (style, text) -> {
+		dev.theredstonee.trsclient.compat.Texts.visit(message, (FormattedText.StyledContentConsumer<Object>) (style, text) -> {
 			if (text.isEmpty()) return Optional.empty();
 			List<ChatCoords.Hit> hits = style.getClickEvent() == null && style.getInsertion() == null ? ChatCoords.find(text)
 					: Collections.<ChatCoords.Hit>emptyList();
@@ -146,7 +146,7 @@ public final class ChatLinks {
 	// Bildschirmfoto-Zeile: Stil mit „Datei öffnen“ auf eine Datei unter screenshots/ → relativer Name, sonst null.
 	private static String screenshotName(Component message) {
 		final String[] found = {null};
-		message.visit((FormattedText.StyledContentConsumer<Object>) (style, text) -> {
+		dev.theredstonee.trsclient.compat.Texts.visit(message, (FormattedText.StyledContentConsumer<Object>) (style, text) -> {
 			String p = openFile(style.getClickEvent());
 			if (p != null && found[0] == null) found[0] = p;
 			return Optional.empty();

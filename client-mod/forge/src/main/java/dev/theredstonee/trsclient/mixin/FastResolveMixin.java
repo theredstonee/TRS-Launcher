@@ -59,7 +59,7 @@ public abstract class FastResolveMixin {
 				Optional<ServerAddress> redirect;
 				if (literal || address.getPort() != 25565) redirect = Optional.empty();
 				else if (srv != null) redirect = srv.record == null ? Optional.<ServerAddress>empty()
-						: Optional.of(new ServerAddress(srv.record.target, srv.record.port));
+						: Optional.of(dev.theredstonee.trsclient.compat.Servers.address(srv.record.target, srv.record.port));
 				else redirect = trsclient$learned(address, redirectHandler.lookupRedirect(address));
 				if (redirect.isPresent()) resolved = trsclient$lookup(redirect.get()).filter(addressCheck::isAllowed);
 				cir.setReturnValue(resolved);

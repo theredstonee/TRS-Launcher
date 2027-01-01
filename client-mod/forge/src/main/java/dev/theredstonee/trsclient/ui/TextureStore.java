@@ -5,7 +5,9 @@ import dev.theredstonee.trsclient.core.ui.TextureRef;
 import dev.theredstonee.trsclient.core.ui.Textures;
 import dev.theredstonee.trsclient.online.OnlineHooks;
 import net.minecraft.client.Minecraft;
+//? if <26.4 {
 import net.minecraft.client.renderer.texture.DynamicTexture;
+//?}
 import net.minecraft.client.resources.DefaultPlayerSkin;
 
 import java.util.HashMap;
@@ -20,6 +22,7 @@ import java.util.UUID;
 public final class TextureStore implements Textures.Store {
 	public static final TextureStore INSTANCE = new TextureStore();
 
+	//? if <26.4 {
 	private static final class Entry {
 		final DynamicTexture texture;
 		final TextureRef ref;
@@ -29,6 +32,15 @@ public final class TextureStore implements Textures.Store {
 			this.ref = ref;
 		}
 	}
+	//?} else {
+	/*private static final class Entry {
+		final TextureRef ref;
+
+		Entry(TextureRef ref) {
+			this.ref = ref;
+		}
+	}
+	*///?}
 
 	private final Map<String, Entry> entries = new HashMap<>();
 	/** Ressourcen-Manager, dessen Identität wir schon gezählt haben. */
@@ -43,6 +55,35 @@ public final class TextureStore implements Textures.Store {
 	public TextureRef upload(String name, int width, int height, int[] argb) {
 		if (!Textures.validName(name) || width <= 0 || height <= 0 || width > 4096 || height > 4096 || argb == null
 				|| argb.length < width * height) return null;
+		//? if >=26.4 {
+		/*try {
+			Entry old = entries.get(name);
+			if (old != null && old.ref.width == width && old.ref.height == height) {
+				NativeImage img = new NativeImage(width, height, false);
+				try {
+					write(img, width, height, argb);
+					dev.theredstonee.trsclient.ui.TrsTextures.write((net.minecraft.resources.Identifier) old.ref.id, img);
+				} finally {
+					img.close();
+				}
+				return old.ref;
+			}
+			if (old != null) release(old.ref);
+			net.minecraft.resources.Identifier id = (net.minecraft.resources.Identifier) OnlineHooks.id("ui/" + name);
+			NativeImage img = new NativeImage(width, height, false);
+			try {
+				write(img, width, height, argb);
+				dev.theredstonee.trsclient.ui.TrsTextures.register(id, dev.theredstonee.trsclient.ui.TrsTextures.sharp("trsclient " + name, img));
+			} finally {
+				img.close();
+			}
+			TextureRef ref = new TextureRef(id, width, height);
+			entries.put(name, new Entry(ref));
+			return ref;
+		} catch (RuntimeException e) {
+			return null;
+		}
+		*///?} else {
 		try {
 			Entry old = entries.get(name);
 			if (old != null && old.ref.width == width && old.ref.height == height && old.texture.getPixels() != null) {
@@ -68,6 +109,7 @@ public final class TextureStore implements Textures.Store {
 		} catch (RuntimeException e) {
 			return null;
 		}
+		//?}
 	}
 
 	private static void write(NativeImage img, int width, int height, int[] argb) {
@@ -91,6 +133,9 @@ public final class TextureStore implements Textures.Store {
 		}
 		if (found == null) return;
 		entries.remove(found);
+		//? if >=26.4 {
+		/*dev.theredstonee.trsclient.ui.TrsTextures.release((net.minecraft.resources.Identifier) texture.id);
+		*///?}
 		try {
 			//? if >=1.21.11 {
 			/*Minecraft.getInstance().getTextureManager().release((net.minecraft.resources.Identifier) texture.id);

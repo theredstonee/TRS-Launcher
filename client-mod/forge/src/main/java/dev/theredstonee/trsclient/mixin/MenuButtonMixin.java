@@ -38,19 +38,19 @@ public abstract class MenuButtonMixin {
 	/*@Inject(method = "extractDefaultSprite(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V", at = @At("HEAD"), cancellable = true, require = 1)
 	private void trsclient$sprite(GuiGraphicsExtractor g, CallbackInfo ci) {
 		AbstractWidget w = (AbstractWidget) (Object) this;
-		if (VanillaMenus.drawButton(this, Gfx.of(g), w.getX(), w.getY(), w.getWidth(), w.getHeight(), w.isHoveredOrFocused(), w.active)) ci.cancel();
+		if (VanillaMenus.drawButton(this, Gfx.of(g), w.getX(), w.getY(), w.getWidth(), w.getHeight(), dev.theredstonee.trsclient.compat.Widgets.highlighted(w), w.active)) ci.cancel();
 	}
 	*///?} elif >=1.21.11 {
 	/*@Inject(method = "renderDefaultSprite(Lnet/minecraft/client/gui/GuiGraphics;)V", at = @At("HEAD"), cancellable = true, require = 1)
 	private void trsclient$sprite(GuiGraphics g, CallbackInfo ci) {
 		AbstractWidget w = (AbstractWidget) (Object) this;
-		if (VanillaMenus.drawButton(this, Gfx.of(g), w.getX(), w.getY(), w.getWidth(), w.getHeight(), w.isHoveredOrFocused(), w.active)) ci.cancel();
+		if (VanillaMenus.drawButton(this, Gfx.of(g), w.getX(), w.getY(), w.getWidth(), w.getHeight(), dev.theredstonee.trsclient.compat.Widgets.highlighted(w), w.active)) ci.cancel();
 	}
 	*///?} elif >=1.20 {
 	@Inject(method = "renderWidget(Lnet/minecraft/client/gui/GuiGraphics;IIF)V", at = @At("HEAD"), cancellable = true, require = 1)
 	private void trsclient$widget(GuiGraphics g, int mouseX, int mouseY, float partialTick, CallbackInfo ci) {
 		AbstractButton b = (AbstractButton) (Object) this;
-		if (VanillaMenus.drawButton(this, Gfx.of(g), b.getX(), b.getY(), b.getWidth(), b.getHeight(), b.isHoveredOrFocused(), b.active)) {
+		if (VanillaMenus.drawButton(this, Gfx.of(g), b.getX(), b.getY(), b.getWidth(), b.getHeight(), dev.theredstonee.trsclient.compat.Widgets.highlighted(b), b.active)) {
 			b.renderString(g, net.minecraft.client.Minecraft.getInstance().font, b.active ? 0xFFFFFFFF : 0xFFA0A0A0);
 			ci.cancel();
 		}
@@ -59,7 +59,7 @@ public abstract class MenuButtonMixin {
 	/*@Inject(method = "renderWidget(Lcom/mojang/blaze3d/vertex/PoseStack;IIF)V", at = @At("HEAD"), cancellable = true, require = 1)
 	private void trsclient$widget(PoseStack pose, int mouseX, int mouseY, float partialTick, CallbackInfo ci) {
 		AbstractButton b = (AbstractButton) (Object) this;
-		if (VanillaMenus.drawButton(this, Gfx.of(pose), b.getX(), b.getY(), b.getWidth(), b.getHeight(), b.isHoveredOrFocused(), b.active)) {
+		if (VanillaMenus.drawButton(this, Gfx.of(pose), b.getX(), b.getY(), b.getWidth(), b.getHeight(), dev.theredstonee.trsclient.compat.Widgets.highlighted(b), b.active)) {
 			b.renderString(pose, net.minecraft.client.Minecraft.getInstance().font, b.active ? 0xFFFFFFFF : 0xFFA0A0A0);
 			ci.cancel();
 		}
@@ -70,7 +70,7 @@ public abstract class MenuButtonMixin {
 		if (!((Object) this instanceof AbstractButton)) return;
 		AbstractWidget w = (AbstractWidget) (Object) this;
 		Gfx g = Gfx.of(pose);
-		if (VanillaMenus.drawButton(this, g, VanillaMenus.x(w), VanillaMenus.y(w), w.getWidth(), w.getHeight(), w.isHoveredOrFocused(), w.active)) {
+		if (VanillaMenus.drawButton(this, g, VanillaMenus.x(w), VanillaMenus.y(w), w.getWidth(), w.getHeight(), dev.theredstonee.trsclient.compat.Widgets.highlighted(w), w.active)) {
 			VanillaMenus.label(g, w.getMessage().getString(), VanillaMenus.x(w), VanillaMenus.y(w), w.getWidth(), w.getHeight(), w.active);
 			ci.cancel();
 		}

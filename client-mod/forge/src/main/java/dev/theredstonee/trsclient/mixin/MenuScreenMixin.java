@@ -53,7 +53,12 @@ public abstract class MenuScreenMixin implements WidgetHost {
 
 	// --- Hintergrund ---
 
-	//? if >=26.1 {
+	//? if >=26.4 {
+	/*@Inject(method = "extractBackground(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V", at = @At("HEAD"), cancellable = true, require = 1)
+	private void trsclient$background(GuiGraphicsExtractor g, CallbackInfo ci) {
+		if (VanillaMenus.drawBackground((Screen) (Object) this, Gfx.of(g))) ci.cancel();
+	}
+	*///?} elif >=26.1 {
 	/*@Inject(method = "extractBackground(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIF)V", at = @At("HEAD"), cancellable = true, require = 1)
 	private void trsclient$background(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick, CallbackInfo ci) {
 		if (VanillaMenus.drawBackground((Screen) (Object) this, Gfx.of(g))) ci.cancel();
@@ -103,7 +108,12 @@ public abstract class MenuScreenMixin implements WidgetHost {
 
 	// --- Nach dem ganzen Bild (Ladebildschirme); bis 1.19.3 in LoadingScreenMixin ---
 
-	//? if >=26.1 {
+	//? if >=26.4 {
+	/*@Inject(method = "extractRenderStateWithTooltipAndSubtitles(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V", at = @At("TAIL"), require = 1)
+	private void trsclient$afterRender(GuiGraphicsExtractor g, CallbackInfo ci) {
+		VanillaMenus.afterRender((Screen) (Object) this, Gfx.of(g), g.mouseX(), g.mouseY());
+	}
+	*///?} elif >=26.1 {
 	/*@Inject(method = "extractRenderStateWithTooltipAndSubtitles(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIF)V", at = @At("TAIL"), require = 1)
 	private void trsclient$afterRender(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick, CallbackInfo ci) {
 		VanillaMenus.afterRender((Screen) (Object) this, Gfx.of(g), mouseX, mouseY);

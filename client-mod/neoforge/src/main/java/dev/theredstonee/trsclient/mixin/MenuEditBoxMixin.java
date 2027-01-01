@@ -32,7 +32,19 @@ public abstract class MenuEditBoxMixin {
 	@Unique
 	private boolean trsclient$borderHidden;
 
-	//? if >=26.1 {
+	//? if >=26.4 {
+	/*@Inject(method = "extractWidgetRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V", require = 1,
+			at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/components/EditBox;isBordered()Z", ordinal = 0))
+	private void trsclient$field(GuiGraphicsExtractor g, CallbackInfo ci) {
+		trsclient$draw(Gfx.of(g), g.mouseX(), g.mouseY(), false);
+	}
+
+	@Inject(method = "extractWidgetRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V", require = 1,
+			at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/components/EditBox;isBordered()Z", ordinal = 0, shift = At.Shift.AFTER))
+	private void trsclient$fieldDone(GuiGraphicsExtractor g, CallbackInfo ci) {
+		trsclient$restore();
+	}
+	*///?} elif >=26.1 {
 	/*@Inject(method = "extractWidgetRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIF)V", require = 1,
 			at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/components/EditBox;isBordered()Z", ordinal = 0))
 	private void trsclient$field(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick, CallbackInfo ci) {

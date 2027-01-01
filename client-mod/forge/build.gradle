@@ -118,7 +118,7 @@ if (srg) {
 
 // Mixin-Liste je Version: die Ziele einiger Hooks gibt es nicht in jeder Version.
 def mixinClasses = ['CameraMixin', 'CrosshairMixin', 'FovMixin', 'GuiMixin', 'LightmapMixin', 'MinecraftMixin',
-		'MouseHandlerMixin', 'OverlayTextureAccessor', 'TitleScreenMixin',
+		'MouseHandlerMixin', stonecutter.eval(mc, '>=26.4') ? 'OverlayTextureKeepMixin' : 'OverlayTextureAccessor', 'TitleScreenMixin',
 		'AttackMixin', 'BlockOutlineMixin', 'ChatComponentAccessor', 'ChatMixin', 'ChatScreenMixin',
 		'HurtCamMixin', 'LowFireMixin', 'OldAnimationsMixin',
 		// TRS API: TRS-Umhang-Textur, Umhang-Physik, Abzeichen in Tabliste und über dem Namen

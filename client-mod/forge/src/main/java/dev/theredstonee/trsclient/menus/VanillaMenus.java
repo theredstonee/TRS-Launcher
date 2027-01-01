@@ -289,7 +289,7 @@ public final class VanillaMenus {
 	static int[] formBounds(Screen s, int header) {
 		List<int[]> rects = new ArrayList<>();
 		for (GuiEventListener child : s.children()) {
-			if (!(child instanceof AbstractWidget) || !((AbstractWidget) child).visible) continue;
+			if (!(child instanceof AbstractWidget) || !dev.theredstonee.trsclient.compat.Widgets.visible((AbstractWidget) child)) continue;
 			rects.add(rect((AbstractWidget) child));
 		}
 		return dev.theredstonee.trsclient.core.menus.FormPanel.bounds(rects, s.width, s.height, header);
@@ -456,7 +456,7 @@ public final class VanillaMenus {
 			int top = Integer.MAX_VALUE;
 			int bottom = -1;
 			for (GuiEventListener child : s.children()) {
-				if (child instanceof AbstractWidget && ((AbstractWidget) child).visible) {
+				if (child instanceof AbstractWidget && dev.theredstonee.trsclient.compat.Widgets.visible((AbstractWidget) child)) {
 					int[] r = rect((AbstractWidget) child);
 					top = Math.min(top, r[1]);
 					bottom = Math.max(bottom, r[1] + r[3]);
@@ -475,7 +475,7 @@ public final class VanillaMenus {
 			for (GuiEventListener child : s.children()) {
 				if (child instanceof AbstractWidget) {
 					AbstractWidget b = (AbstractWidget) child;
-					if (!b.visible) continue;
+					if (!dev.theredstonee.trsclient.compat.Widgets.visible(b)) continue;
 					int[] r = rect(b);
 					boolean hover = mouseX >= r[0] && mouseY >= r[1] && mouseX < r[0] + r[2] && mouseY < r[1] + r[3];
 					MenuSkin.button(c, r[0], r[1], r[2], r[3], hover, b.active);

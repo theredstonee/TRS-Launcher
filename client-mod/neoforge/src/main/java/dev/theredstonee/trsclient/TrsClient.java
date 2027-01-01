@@ -27,7 +27,11 @@ import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.loading.FMLPaths;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
+//? if >=26.4 {
+/*import net.neoforged.neoforge.client.event.RenderHudEvent;
+*///?} else {
 import net.neoforged.neoforge.client.event.RenderGuiEvent;
+//?}
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.GameShuttingDownEvent;
 import org.slf4j.Logger;
@@ -37,9 +41,13 @@ import java.io.IOException;
 import java.util.function.Consumer;
 //? if >=1.20.5 {
 import net.neoforged.neoforge.client.event.ClientTickEvent;
+//? if <26.4 {
 import net.neoforged.neoforge.client.event.RenderGuiLayerEvent;
+//?}
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
+//? if <26.4 {
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
+//?}
 //?} else {
 /*import net.neoforged.neoforge.client.ConfigScreenHandler;
 import net.neoforged.neoforge.client.event.RenderGuiOverlayEvent;
@@ -146,8 +154,19 @@ public final class TrsClient {
 				FMLPaths.CONFIGDIR.get().resolve("trsclient-waypoints.json"));
 		IEventBus bus = NeoForge.EVENT_BUS;
 		// HUD über allem anderen (nach der Vanilla-GUI), das eigene Fadenkreuz statt der Vanilla-Ebene.
+		//? if >=26.4 {
+		/*bus.addListener(RenderHudEvent.Post.class, e -> hud().render(Gfx.of(e.getGuiGraphics())));
+		bus.addListener(net.neoforged.neoforge.client.event.RenderHudLayerEvent.Pre.class, e -> {
+			if (e.getName().equals(net.neoforged.neoforge.client.gui.VanillaHudLayers.CROSSHAIR) && hud().crosshair().replacesVanilla()) {
+				e.setCanceled(true);
+				hud().crosshair().drawInGame(Gfx.of(e.getGuiGraphics()));
+			}
+		});
+		*///?} else {
 		bus.addListener(RenderGuiEvent.Post.class, e -> hud().render(Gfx.of(e.getGuiGraphics())));
-		//? if >=1.20.5 {
+		//?}
+		//? if >=26.4 {
+		//?} elif >=1.20.5 {
 		bus.addListener(RenderGuiLayerEvent.Pre.class, e -> {
 			if (e.getName().equals(VanillaGuiLayers.CROSSHAIR) && hud().crosshair().replacesVanilla()) {
 				e.setCanceled(true);

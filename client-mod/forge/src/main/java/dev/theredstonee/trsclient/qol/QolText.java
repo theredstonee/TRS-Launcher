@@ -29,7 +29,7 @@ public final class QolText {
 	public static Component rewrite(Component message, List<String> words, StreamerMode streamer, int argb, boolean bold) {
 		//? if >=1.16 {
 		final MutableComponent out = literal("");
-		message.visit((FormattedText.StyledContentConsumer<Object>) (style, text) -> {
+		dev.theredstonee.trsclient.compat.Texts.visit(message, (FormattedText.StyledContentConsumer<Object>) (style, text) -> {
 			String raw = streamer == null ? text : streamer.replace(text);
 			List<int[]> hits = words == null ? null : ChatText.find(raw, words);
 			if (hits == null || hits.isEmpty()) {
@@ -85,7 +85,7 @@ public final class QolText {
 		if (c == null) return "";
 		//? if >=1.16 {
 		final StringBuilder sb = new StringBuilder();
-		c.visit((FormattedText.StyledContentConsumer<Object>) (style, text) -> {
+		dev.theredstonee.trsclient.compat.Texts.visit(c, (FormattedText.StyledContentConsumer<Object>) (style, text) -> {
 			if (text.isEmpty()) return Optional.empty();
 			sb.append(codes(style)).append(text);
 			return Optional.empty();

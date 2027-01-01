@@ -57,7 +57,7 @@ public final class SocialHooks {
 		@Override
 		public void playToastSound() {
 			try {
-				Mc.mc().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.4F));
+				Mc.mc().getSoundManager().play(dev.theredstonee.trsclient.compat.Sounds.button(1.4F));
 			} catch (RuntimeException | LinkageError ignored) {
 				// kein Ton
 			}

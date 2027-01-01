@@ -1,3 +1,4 @@
+//? if <26.4 {
 package dev.theredstonee.trsclient.online;
 
 import com.mojang.blaze3d.platform.NativeImage;
@@ -170,3 +171,32 @@ final class SmoothCapeTexture {
 	}
 	//?}
 }
+
+//?} else {
+/*package dev.theredstonee.trsclient.online;
+
+import com.mojang.blaze3d.platform.NativeImage;
+import dev.theredstonee.trsclient.core.cape.CapeFilter;
+import dev.theredstonee.trsclient.ui.TrsTextures;
+import net.minecraft.client.renderer.texture.TextureResources;
+
+final class SmoothCapeTexture {
+	private SmoothCapeTexture() {
+	}
+
+	static TextureResources create(String label, int width, int height, int[] argb) {
+		int[][] chain = CapeFilter.mipChain(argb, width, height);
+		NativeImage[] levels = new NativeImage[chain.length];
+		try {
+			for (int l = 0; l < chain.length; l++) levels[l] = OnlineHooks.Textures.image(width >> l, height >> l, chain[l]);
+			return TrsTextures.create(label, levels, true);
+		} catch (RuntimeException e) {
+			return null;
+		} finally {
+			for (NativeImage level : levels) {
+				if (level != null) level.close();
+			}
+		}
+	}
+}
+*///?}

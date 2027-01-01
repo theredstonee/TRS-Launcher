@@ -249,7 +249,7 @@ test {
 }
 
 // Mixin-Liste je Version (alle NeoForge-Versionen sind ≥ 1.20.2, daher nur wenige Ausnahmen).
-def mixinClasses = ['CameraMixin', 'FovMixin', 'LightmapMixin', 'MouseHandlerMixin', 'OverlayTextureAccessor',
+def mixinClasses = ['CameraMixin', 'FovMixin', 'LightmapMixin', 'MouseHandlerMixin', stonecutter.eval(mc, '>=26.4') ? 'OverlayTextureKeepMixin' : 'OverlayTextureAccessor',
 		'TitleScreenMixin', 'AttackMixin', 'ChatComponentAccessor', 'ChatMixin', 'ChatScreenMixin',
 		'HurtCamMixin', 'OldAnimationsMixin', 'LowFireMixin', 'BlockOutlineMixin',
 		// TRS API: TRS-Umhang-Textur, Umhang-Physik, Abzeichen in Tabliste und über dem Namen

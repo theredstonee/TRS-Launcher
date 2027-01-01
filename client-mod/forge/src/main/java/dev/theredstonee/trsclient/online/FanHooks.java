@@ -387,7 +387,10 @@ public final class FanHooks {
 			int s = tex.width;
 			int sh = tex.height;
 			guiDraws++;
-			//? if >=26.1 {
+			//? if >=26.4 {
+			/*((net.minecraft.client.gui.GuiGraphicsExtractor) raw).blit(net.minecraft.client.gui.GuiPipeline.TEXTURED,
+					(net.minecraft.resources.Identifier) tex.id, px, y, 0f, 0f, w, SIZE, s, sh, s, sh);
+			*///?} elif >=26.1 {
 			/*((net.minecraft.client.gui.GuiGraphicsExtractor) raw).blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED,
 					(net.minecraft.resources.Identifier) tex.id, px, y, 0f, 0f, w, SIZE, s, sh, s, sh);
 			*///?} elif >=1.21.11 {
