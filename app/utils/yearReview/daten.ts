@@ -5,7 +5,7 @@ const STUNDE = 3600
 const MAX_WOCHEN = 53
 
 export function tagNummer(iso: string): number {
-  const [y, m, d] = iso.split('-').map(Number)
+  const [y = 0, m = 1, d = 1] = iso.split('-').map(Number)
   return Math.round(Date.UTC(y, m - 1, d) / TAG_MS)
 }
 
@@ -38,10 +38,10 @@ export function laengsteSerie(days: YearReviewDay[]): Serie | null {
   let best: Serie | null = null
   let laufStart = 0
   for (let i = 0; i < nummern.length; i++) {
-    if (i > 0 && nummern[i] !== nummern[i - 1] + 1) laufStart = i
+    if (i > 0 && nummern[i] !== nummern[i - 1]! + 1) laufStart = i
     const laenge = i - laufStart + 1
     if (!best || laenge > best.laenge) {
-      best = { laenge, start: tagIso(nummern[laufStart]), ende: tagIso(nummern[i]) }
+      best = { laenge, start: tagIso(nummern[laufStart]!), ende: tagIso(nummern[i]!) }
     }
   }
   return best
@@ -79,14 +79,14 @@ export function kalender(review: YearReview): Kalender {
 /** Sekunden je Monat (1–12), nur Monate mit Spielzeit. */
 export function monate(review: YearReview): { monat: number; seconds: number }[] {
   const summe = new Array<number>(12).fill(0)
-  for (const d of review.days) summe[monatVon(d.day) - 1] += d.seconds
+  for (const d of review.days) summe[monatVon(d.day) - 1]! += d.seconds
   return summe.map((seconds, i) => ({ monat: i + 1, seconds })).filter((m) => m.seconds > 0)
 }
 
 /** Sekunden je Wochentag, Montag zuerst. */
 export function wochentage(review: YearReview): number[] {
   const summe = new Array<number>(7).fill(0)
-  for (const d of review.days) summe[wochentag(tagNummer(d.day))] += d.seconds
+  for (const d of review.days) summe[wochentag(tagNummer(d.day))]! += d.seconds
   return summe
 }
 
@@ -120,7 +120,7 @@ export function kennzahlen(review: YearReview): Kennzahlen {
     serie: laengsteSerie(review.days),
     monate: monate(review),
     wochentage: wt,
-    wochenendAnteil: summe > 0 ? (wt[5] + wt[6]) / summe : 0,
+    wochenendAnteil: summe > 0 ? (wt[5]! + wt[6]!) / summe : 0,
     stundenBuckets: review.hours.filter((h) => h > 0).length,
   }
 }
