@@ -168,10 +168,6 @@ async function vorbereiten() {
     }
     musik.value = await YearMusik.laden(p, musikQuelle)
     bereit.value = true
-    if (yrSofort.value) {
-      yrSofort.value = false
-      if (!document.hidden) void start()
-    }
     await aktualisiereVorschau()
   } catch (e) {
     fehlerText.value = e instanceof BackendError ? e.message : tKey('yearReview.error')
@@ -256,6 +252,16 @@ function sprung(richtung: 1 | -1) {
   const m = markierungen.value.map((f) => f * ende.value)
   if (richtung > 0) springen(m.find((x) => x > zeit.value + 0.2) ?? zeit.value)
   else springen([...m].reverse().find((x) => x < zeit.value - 1.5) ?? 0)
+}
+
+const geladen = ref(false)
+const ladeAnteil = computed(() => (yrDaten.value ? 0.95 : yrFortschritt.value.total > 0 ? 0.92 * (yrFortschritt.value.done / yrFortschritt.value.total) : 0))
+
+function ladenFertig() {
+  geladen.value = true
+  if (!yrSofort.value) return
+  yrSofort.value = false
+  void start()
 }
 
 async function start() {
@@ -425,10 +431,10 @@ useOverlay(schliessen)
         <div data-film="blitz" class="yr-blitz" />
       </div>
 
-      <div v-if="phase === 'start'" class="yr-start">
+      <YearReviewLoading v-if="phase === 'start' && !geladen && !fehlerText && !yrFehler" :anteil="ladeAnteil" :bereit="bereit" :detail="fortschrittText" @fertig="ladenFertig" @schliessen="schliessen" />
+      <div v-else-if="phase === 'start'" class="yr-start">
         <h1>{{ t('yearReview.title') }}</h1>
-        <p v-if="yrLaedt || (!bereit && !fehlerText)">{{ t('yearReview.loading') }}<br><span v-if="fortschrittText">{{ fortschrittText }}</span></p>
-        <p v-else-if="fehlerText || yrFehler">{{ fehlerText ?? t('yearReview.error') }}</p>
+        <p v-if="fehlerText || yrFehler">{{ fehlerText ?? t('yearReview.error') }}</p>
         <p v-else>{{ t('yearReview.startIntro') }}</p>
         <button v-if="bereit" type="button" class="yr-knopf haupt" @click="start">{{ t('yearReview.start') }}</button>
         <button type="button" class="yr-knopf neben" @click="schliessen">{{ t('yearReview.close') }}</button>

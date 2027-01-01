@@ -772,6 +772,18 @@ pub struct UnreadEntry {
     pub muted: bool,
 }
 
+#[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
+pub struct DmCount {
+    pub uuid: String,
+    pub messages: u32,
+}
+
+#[derive(Debug, Default, Deserialize)]
+struct DmStats {
+    #[serde(default)]
+    dms: Vec<DmCount>,
+}
+
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct UnreadSummary {
     #[serde(default)]
@@ -1016,6 +1028,12 @@ impl Launcher {
     pub async fn chat_open_dm(&self, uuid: &str) -> Result<ChatConversation> {
         let uuid = uuid_arg(uuid)?;
         conversation(self.trs_get(Req::post("/v1/chat/dms", json!({ "uuid": uuid }))).await?)
+    }
+
+    pub async fn chat_stats(&self, from_ms: i64, to_ms: i64) -> Result<Vec<DmCount>> {
+        let mut stats: DmStats = self.trs_get(Req::get(format!("/v1/chat/stats?from={from_ms}&to={to_ms}"))).await?;
+        stats.dms.truncate(500);
+        Ok(stats.dms)
     }
 
     pub async fn chat_unread(&self) -> Result<UnreadSummary> {

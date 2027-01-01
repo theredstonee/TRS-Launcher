@@ -33,6 +33,8 @@ export const yearReviewSchema = z.object({
   servers: z.array(z.object({ host: z.string().max(253), seconds, joins: count })).max(6),
   friends: z.array(z.object({ uuid, name: z.string().max(64), days: count })).max(6),
   messages: count,
+  friendMessages: count,
+  topChat: z.object({ name: z.string().max(64), messages: count }).nullable(),
   mods: count,
   clips: count,
   screenshots: count,

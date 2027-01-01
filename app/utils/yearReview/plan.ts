@@ -25,6 +25,7 @@ export type SzenenArt =
   | 'uhr'
   | 'server'
   | 'freunde'
+  | 'freundechat'
   | 'nachrichten'
   | 'mods'
   | 'clips'
@@ -50,7 +51,8 @@ const BLOECKE: Block[] = [
   { art: 'woche', von: takt(16), bis: takt(19) },
   { art: 'uhr', von: takt(19), bis: takt(23) },
   { art: 'server', von: takt(23), bis: takt(27) },
-  { art: 'freunde', von: takt(27), bis: takt(32) },
+  { art: 'freunde', von: takt(27), bis: takt(31) },
+  { art: 'freundechat', von: takt(31), bis: takt(32) },
   { art: 'nachrichten', von: takt(32), bis: takt(33) },
   { art: 'mods', von: takt(33), bis: takt(34) },
   { art: 'clips', von: takt(34), bis: takt(35) },
@@ -106,6 +108,8 @@ export function verfuegbar(art: SzenenArt, daten: YearReview, kenn: Kennzahlen):
       return daten.servers.length >= 1
     case 'freunde':
       return daten.friends.length >= 1
+    case 'freundechat':
+      return daten.friendMessages > 0
     case 'nachrichten':
       return daten.messages > 0
     case 'mods':
@@ -133,14 +137,16 @@ export function planen(daten: YearReview): Plan {
   const schnitte: Schnitt[] = []
   let tau = 0
 
+  const chat = verfuegbar('freundechat', daten, kenn)
   for (const block of BLOECKE) {
     const art = block.art === 'nacht' && !verfuegbar('nacht', daten, kenn) ? RUHE_ERSATZ : block.art
     if (!verfuegbar(art, daten, kenn)) continue
 
-    const laenge = block.bis - block.von
+    const bis = art === 'freunde' && !chat ? takt(32) : block.bis
+    const laenge = bis - block.von
     const letzter = schnitte[schnitte.length - 1]
-    if (letzter && letzter.bis === block.von) letzter.bis = block.bis
-    else schnitte.push({ von: block.von, bis: block.bis, tau })
+    if (letzter && letzter.bis === block.von) letzter.bis = bis
+    else schnitte.push({ von: block.von, bis, tau })
     szenen.push({ art, start: tau, ende: tau + laenge, lied: block.von })
     tau += laenge
   }

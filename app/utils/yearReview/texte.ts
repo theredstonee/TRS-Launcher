@@ -151,6 +151,9 @@ export function textePlan(plan: Plan, daten: YearReview, tr: Uebersetzer, sp: Sp
         freunde.forEach((f, i) => schilder.push({ art: 'freunde', gruppe: i, fett: f.name, text: tr('yearReview.scene.freundTage', { n: sp.zahl(f.days) }, f.days), von: von + 0.9, bis: bis - 0.2 }))
         break
       }
+      case 'freundechat':
+        eintrag({ titel: titel('freundechat'), zeile: daten.topChat ? titel('freundechatZeile', { name: daten.topChat.name }) : undefined, mitte: true })
+        break
       case 'nachrichten':
         eintrag({ titel: titel('nachrichten'), mitte: true })
         break

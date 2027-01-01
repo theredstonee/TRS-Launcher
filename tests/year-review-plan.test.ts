@@ -30,12 +30,12 @@ describe('planen: Zeitplan', () => {
     expect(plan.ende).toBeCloseTo(ENDE, 6)
     expect(plan.szenen.map((s) => s.art)).toEqual([
       'keim', 'stunden', 'wand', 'monate', 'turm', 'serie', 'woche', 'uhr', 'server', 'freunde',
-      'nachrichten', 'mods', 'clips', 'screenshots', 'nacht', 'sturz', 'finale',
+      'freundechat', 'nachrichten', 'mods', 'clips', 'screenshots', 'nacht', 'sturz', 'finale',
     ])
     expect(plan.szenen[1].start).toBeCloseTo(takt(0), 9)
-    expect(plan.szenen[14].start).toBeCloseTo(takt(36), 9)
-    expect(plan.szenen[15].start).toBeCloseTo(takt(40), 9)
-    expect(plan.szenen[16].start).toBeCloseTo(takt(45), 9)
+    expect(plan.szenen[15].start).toBeCloseTo(takt(36), 9)
+    expect(plan.szenen[16].start).toBeCloseTo(takt(40), 9)
+    expect(plan.szenen[17].start).toBeCloseTo(takt(45), 9)
   })
 
   it('wenige Daten entfernen Szenen und kürzen den Film', () => {
@@ -88,7 +88,7 @@ describe('planen: Zeitplan', () => {
   it('Musikzeit überspringt entfallene Takte an Taktgrenzen', () => {
     const plan = planen(beispiel('wenig'))
     for (const s of plan.schnitte) {
-      const grenze = [takt(0), takt(2), takt(5), takt(8), takt(12), takt(16), takt(19), takt(23), takt(27), takt(32), takt(33), takt(34), takt(35), takt(36), takt(40), takt(45)]
+      const grenze = [takt(0), takt(2), takt(5), takt(8), takt(12), takt(16), takt(19), takt(23), takt(27), takt(31), takt(32), takt(33), takt(34), takt(35), takt(36), takt(40), takt(45)]
       expect(grenze.some((g) => Math.abs(g - s.von) < 1e-6) || s.von === 0).toBe(true)
     }
     for (const s of plan.szenen) {

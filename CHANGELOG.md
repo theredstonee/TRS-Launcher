@@ -33,13 +33,13 @@ How to write an entry:
 ### English
 
 - **Your year in Minecraft**: a large banner at the top of the home page starts a film about your 2026, with its own
-  music. It shows your hours, days, favourite instance, servers, friends and more. Everything is worked out on your PC.
+  music. It shows your hours, days, favourite instance, servers, friends, messages and more. Everything is worked out on your PC.
 - At the end you get a picture of your year. You choose what is on it, then save it or share it as a TRS Launcher link.
 
 ### Deutsch
 
 - **Dein Jahr in Minecraft**: Ein großes Banner oben auf der Startseite startet einen Film über dein 2026, mit eigener
-  Musik. Er zeigt deine Stunden, Tage, Lieblings-Instanz, Server, Freunde und mehr. Ausgewertet wird alles auf deinem PC.
+  Musik. Er zeigt deine Stunden, Tage, Lieblings-Instanz, Server, Freunde, Nachrichten und mehr. Ausgewertet wird alles auf deinem PC.
 - Am Ende bekommst du ein Bild von deinem Jahr. Du wählst, was darauf steht, und speicherst es oder teilst es als
   TRS-Launcher-Link.
 

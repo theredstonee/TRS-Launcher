@@ -36,6 +36,7 @@ const KAM_INDEX: Record<SzenenArt, number> = {
   server: 8,
   freunde: 9,
   nachrichten: 10,
+  freundechat: 10,
   mods: 11,
   clips: 12,
   screenshots: 13,
@@ -78,6 +79,7 @@ export function lichtStaerke(
       return i === 0 ? 0.25 + 0.75 * Math.exp(-((t / 0.5) % 1) * 3) * klemm(t / 3.6) : 0
     case 'stunden':
     case 'nachrichten':
+    case 'freundechat':
     case 'mods':
     case 'clips':
     case 'screenshots':
@@ -86,7 +88,7 @@ export function lichtStaerke(
     case 'wand':
       return f.l * aus((d - 0.35 - (f.v ?? 0)) / 0.35) * (0.85 + 0.15 * puls)
     case 'monate':
-      return f.k === undefined ? 0 : f.l * aus((d - 0.35 - (f.j ?? 0) * 0.022) / 0.25) * (f.k === 1 ? 0.85 + 0.2 * puls : 1)
+      return f.k === undefined ? 0 : f.l * aus((d - 0.35 - (f.j ?? 0) * 0.022) / 0.25) * (f.l > 0.9 ? 0.85 + 0.2 * puls : 1)
     case 'turm':
       return f.k === undefined ? 0 : f.l * (f.k === 0 ? aus((d - 0.5 - (f.j ?? 0) * 0.025) / 0.3) : aus((d - 2.6 - f.k * 0.25) / 0.4)) * (0.8 + 0.2 * puls)
     case 'serie': {
@@ -130,6 +132,8 @@ function zielFuer(art: SzenenArt, feld: FilmDaten): Lampe[] {
       return zahl(daten.totalSeconds / 3600)
     case 'nachrichten':
       return zahl(daten.messages)
+    case 'freundechat':
+      return zahl(daten.friendMessages)
     case 'mods':
       return zahl(daten.mods)
     case 'clips':
@@ -643,7 +647,7 @@ export class YearFilm {
     const szene = plan.szenen[k]!
     const art = szene.art
     const d = t - szene.start
-    const schnell = k > 1 && (art === 'nachrichten' || art === 'mods' || art === 'clips' || art === 'screenshots')
+    const schnell = k > 1 && (art === 'nachrichten' || art === 'freundechat' || art === 'mods' || art === 'clips' || art === 'screenshots')
     const nach = this.ziele[k]!
     const von = this.ziele[Math.max(0, k - 1)]!
     const ruhig = this.ruhig
@@ -739,7 +743,7 @@ export class YearFilm {
     const szene = plan.szenen[k]!
     const jz = this.fahrt(k, t)
     const vor = k ? this.fahrt(k - 1, Math.min(t, szene.start + 0.25)) : jz
-    const schnell = k > 1 && ['nachrichten', 'mods', 'clips', 'screenshots'].includes(szene.art)
+    const schnell = k > 1 && ['nachrichten', 'freundechat', 'mods', 'clips', 'screenshots'].includes(szene.art)
     const bl = this.ruhig || !k ? 1 : smooth5(klemm((d + 0.02) / (schnell ? 0.55 : 1.15)))
     const blick = jz.blick.map((v, j) => mix(vor.blick[j]!, v, bl))
     const pos = jz.pos.map((v, j) => mix(vor.pos[j]!, v, bl))

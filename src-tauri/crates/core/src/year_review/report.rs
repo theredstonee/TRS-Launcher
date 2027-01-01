@@ -9,6 +9,7 @@ use serde::Serialize;
 
 use super::logs::{self, Context, LogDigest};
 use super::{YearFile, summarize, summarize_with_spans};
+use crate::trs_api::chat::DmCount;
 use crate::instance::LoaderKind;
 use crate::paths::Paths;
 use crate::{Error, Launcher, Result};
@@ -69,6 +70,13 @@ pub struct FriendLine {
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "camelCase")]
+pub struct ChatLine {
+    pub name: String,
+    pub messages: u32,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "camelCase")]
 pub struct YearReview {
     pub year: i32,
     pub first_day: String,
@@ -82,6 +90,8 @@ pub struct YearReview {
     pub servers: Vec<ServerLine>,
     pub friends: Vec<FriendLine>,
     pub messages: u32,
+    pub friend_messages: u32,
+    pub top_chat: Option<ChatLine>,
     pub mods: u32,
     pub clips: u32,
     pub screenshots: u32,
@@ -114,6 +124,7 @@ pub struct Inputs<'a> {
     pub year: i32,
     pub instances: &'a [InstanceMeta],
     pub friends: &'a [Friend],
+    pub dms: &'a [DmCount],
     pub clip_times: &'a [DateTime<Utc>],
     pub shot_times: &'a [DateTime<Utc>],
     pub can_share: bool,
@@ -155,6 +166,29 @@ fn gap_spans(digests: &[LogDigest], year: i32, covered: &BTreeSet<String>) -> Ve
         spans.extend(current);
     }
     spans
+}
+
+fn plain_uuid(uuid: &str) -> String {
+    uuid.replace('-', "").to_ascii_lowercase()
+}
+
+fn friend_chats(friends: &[Friend], dms: &[DmCount]) -> (u32, Option<ChatLine>) {
+    let names: BTreeMap<String, &str> = friends.iter().map(|f| (plain_uuid(&f.uuid), f.name.as_str())).collect();
+    let mut total = 0u32;
+    let mut top: Option<ChatLine> = None;
+    for dm in dms.iter().filter(|d| d.messages > 0) {
+        let Some(name) = names.get(&plain_uuid(&dm.uuid)) else { continue };
+        total = total.saturating_add(dm.messages);
+        if top.as_ref().is_none_or(|t| dm.messages > t.messages) {
+            top = Some(ChatLine { name: (*name).to_owned(), messages: dm.messages });
+        }
+    }
+    (total, top)
+}
+
+fn year_bounds_ms(year: i32) -> Option<(i64, i64)> {
+    let start = |y| NaiveDate::from_ymd_opt(y, 1, 1).and_then(|d| local_instant(d, 0));
+    Some((start(year)? * 1000, start(year + 1)? * 1000))
 }
 
 pub fn assemble(inp: &Inputs<'_>, files: &[YearFile], digests: &[LogDigest]) -> YearReview {
@@ -232,6 +266,8 @@ pub fn assemble(inp: &Inputs<'_>, files: &[YearFile], digests: &[LogDigest]) -> 
         .collect();
 
     let in_year = |at: &DateTime<Utc>| at.with_timezone(&Local).year() == year;
+    let (friend_messages, top_chat) = friend_chats(inp.friends, inp.dms);
+
     YearReview {
         year,
         first_day: days.first().map(|d| d.day.clone()).unwrap_or_default(),
@@ -245,6 +281,8 @@ pub fn assemble(inp: &Inputs<'_>, files: &[YearFile], digests: &[LogDigest]) -> 
         servers: server_lines,
         friends: friend_lines,
         messages,
+        friend_messages,
+        top_chat,
         mods: summary.mods_installed + summary.mods_updated,
         clips: inp.clip_times.iter().filter(|t| in_year(t)).count() as u32,
         screenshots: inp.shot_times.iter().filter(|t| in_year(t)).count() as u32,
@@ -304,6 +342,13 @@ impl Launcher {
         } else {
             Vec::new()
         };
+        let dms = match year_bounds_ms(year) {
+            Some((from, to)) if !friends.is_empty() => self.chat_stats(from, to).await.unwrap_or_else(|e| {
+                tracing::warn!("Nachrichten mit Freunden nicht zählbar: {e}");
+                Vec::new()
+            }),
+            _ => Vec::new(),
+        };
         let instances = self.instances.list().await?;
         let metas: Vec<InstanceMeta> = instances
             .iter()
@@ -342,6 +387,7 @@ impl Launcher {
             year,
             instances: &metas,
             friends: &friends,
+            dms: &dms,
             clip_times: &clip_times,
             shot_times: &shot_times,
             can_share: status.signed_in,
@@ -370,7 +416,7 @@ mod tests {
     }
 
     fn inputs<'a>(instances: &'a [InstanceMeta], friends: &'a [Friend], clips: &'a [DateTime<Utc>], shots: &'a [DateTime<Utc>]) -> Inputs<'a> {
-        Inputs { year: 2026, instances, friends, clip_times: clips, shot_times: shots, can_share: true }
+        Inputs { year: 2026, instances, friends, dms: &[], clip_times: clips, shot_times: shots, can_share: true }
     }
 
     #[test]
@@ -397,6 +443,19 @@ mod tests {
         assert_eq!(day("2026-03-05"), Some(5400));
         assert_eq!(out.first_day, "2026-03-02");
         assert_eq!(out.sessions, 1);
+    }
+
+    #[test]
+    fn counts_only_chats_with_friends() {
+        let friend = |uuid: &str, name: &str| Friend { uuid: uuid.into(), name: name.into() };
+        let dm = |uuid: &str, messages| DmCount { uuid: uuid.into(), messages };
+        let friends = [friend("AA-11", "Kumpel"), friend("bb22", "Freundin")];
+        let (total, top) = friend_chats(&friends, &[dm("aa11", 5), dm("bb22", 9), dm("cc33", 100)]);
+        assert_eq!(total, 14);
+        assert_eq!(top, Some(ChatLine { name: "Freundin".into(), messages: 9 }));
+        assert_eq!(friend_chats(&friends, &[dm("aa11", 0)]), (0, None));
+        let (from, to) = year_bounds_ms(2026).unwrap();
+        assert!((to - from) / 86_400_000 >= 364 && to - from <= 367 * 86_400_000);
     }
 
     #[test]
