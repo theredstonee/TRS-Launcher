@@ -1,3 +1,4 @@
+//? if >=1.16 {
 package dev.theredstonee.trsclient.compat;
 
 import net.minecraft.network.chat.FormattedText;
@@ -17,3 +18,4 @@ public final class Texts {
 		//?}
 	}
 }
+//?}

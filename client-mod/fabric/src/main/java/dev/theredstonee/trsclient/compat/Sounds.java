@@ -1,7 +1,9 @@
 package dev.theredstonee.trsclient.compat;
 
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
+//? if >=26.4 {
 import net.minecraft.core.Holder;
+//?}
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 

@@ -19,8 +19,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
-//? if >=1.15
-//? if <26.4 {
+//? if >=1.15 && <26.4 {
 import dev.theredstonee.trsclient.mixin.OverlayTextureAccessor;
 //?}
 import net.minecraft.client.KeyMapping;

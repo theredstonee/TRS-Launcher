@@ -1,3 +1,4 @@
+//? if >=1.17 {
 package dev.theredstonee.trsclient.compat;
 
 import net.minecraft.client.multiplayer.resolver.ServerAddress;
@@ -14,3 +15,4 @@ public final class Servers {
 		//?}
 	}
 }
+//?}

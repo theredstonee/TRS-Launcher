@@ -22,6 +22,7 @@ public final class Widgets {
 		//?}
 	}
 
+	//? if >=1.16 {
 	public static boolean highlighted(AbstractWidget w) {
 		//? if >=26.4 {
 		/*return w.isHighlighted();
@@ -29,4 +30,5 @@ public final class Widgets {
 		return w.isHoveredOrFocused();
 		//?}
 	}
+	//?}
 }
