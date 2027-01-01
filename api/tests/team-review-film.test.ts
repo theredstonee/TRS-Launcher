@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import type { ReviewMember, TeamYearReview } from '../shared/team-year-review'
-import { N } from '../app/utils/teamReview/formen'
+import { N, zahlForm } from '../app/utils/teamReview/formen'
 import { ersatzKopf } from '../app/utils/teamReview/kopf'
-import { ENDE, gruppen, monateVon, planen, takt } from '../app/utils/teamReview/plan'
+import { ENDE, gruppen, monateVon, planen, TAKT, takt } from '../app/utils/teamReview/plan'
 import { reviewTexte, sprache, textePlan, uebersicht } from '../app/utils/teamReview/texte'
 
 const leute = (n: number): ReviewMember[] => Array.from({ length: n }, (_, i) => ({ name: `M${i}`, roleId: 'admin', roleName: null, titles: {}, skin: null }))
@@ -70,6 +70,18 @@ describe('team review film', () => {
       expect(p.szenen.flatMap((s) => s.leute)).toHaveLength(n)
       expect(p.szenen.at(-1)!.ende - p.szenen.at(-1)!.start).toBeGreaterThan(7)
     }
+  })
+
+  it('ends with 2026 turning into 2027 on a bar', () => {
+    const p = plan(daten())
+    const finale = p.szenen.at(-1)!
+    const wand = finale.ziel.filter((l) => l.danach !== undefined)
+    const nur = (k: 'l' | 'danach') => wand.filter((l) => l[k] === 1).length
+    expect(wand).toHaveLength(225)
+    expect([nur('l'), nur('danach')]).toEqual([zahlForm(2026), zahlForm(2027)].map((z) => z.filter((l) => l.l === 1).length))
+    const takte = (p.jahreswechsel - finale.start) / TAKT
+    expect(takte).toBeCloseTo(Math.round(takte), 6)
+    expect(p.jahreswechsel).toBeLessThan(ENDE - 3)
   })
 
   it('keeps small event parts visible on the ring', () => {

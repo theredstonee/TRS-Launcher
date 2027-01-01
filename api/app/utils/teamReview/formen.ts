@@ -10,6 +10,7 @@ export interface Lampe {
   z: number
   s: number
   l: number
+  danach?: number
   k?: number
   j?: number
   q?: number
@@ -98,6 +99,27 @@ export function kalenderForm(kal: Kalender): Lampe[] {
       v: spalte * (spalten > 18 ? 0.11 : 0.2),
     }
   }))
+}
+
+function ziffernMuster(text: string): Set<string> {
+  const an = new Set<string>()
+  ;[...text].forEach((q, n) => [...(ZIFFERN[q] ?? '')].forEach((v, i) => {
+    if (v === '1') an.add(`${n * 6 + (i % 5)}:${Math.floor(i / 5)}`)
+  }))
+  return an
+}
+
+export function jahresForm(jahr: number): Lampe[] {
+  const alt = ziffernMuster(String(jahr))
+  const neu = ziffernMuster(String(jahr + 1))
+  const liste: Lampe[] = []
+  for (let x = -1; x <= 23; x++) {
+    for (let y = -1; y <= 7; y++) {
+      const ort = `${x}:${y}`
+      liste.push({ x: (x - 11) * A, y: (7.6 - y) * A, z: 0, s: 1, l: alt.has(ort) ? 1 : 0, danach: neu.has(ort) ? 1 : 0, v: (x + 1) * 0.045 })
+    }
+  }
+  return fuell(liste)
 }
 
 export function bodenForm(kal: Kalender): Lampe[] {

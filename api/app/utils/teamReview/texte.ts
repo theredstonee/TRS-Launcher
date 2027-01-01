@@ -403,9 +403,8 @@ export function textePlan(plan: Plan, d: TeamYearReview, w: ReviewTexte, sp: Spr
         s.leute.forEach((m, i) => schild(i, rolle(m), m.name))
         break
       case 'finale': {
-        const mitte = (s.start + s.ende) / 2
-        text({ titel: w.finale, mitte: true, bis: mitte - 0.1 })
-        text({ von: mitte + 0.1, bis: plan.ende, titel: w.ausklang, mitte: true })
+        text({ titel: w.finale, mitte: true, bis: plan.jahreswechsel - 0.1 })
+        text({ von: plan.jahreswechsel + 0.1, bis: plan.ende, titel: w.ausklang, mitte: true })
         break
       }
     }

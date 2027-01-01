@@ -1,5 +1,5 @@
 import { REVIEW_EVENT_PARTS, type ReviewEventPart, type ReviewMember, type TeamYearReview } from '#shared/team-year-review'
-import { balkenForm, bodenForm, kalenderForm, keimForm, koepfeForm, nachtForm, ringForm, turmForm, uhrForm, wocheForm, zahlForm, type Lampe } from './formen'
+import { balkenForm, bodenForm, jahresForm, kalenderForm, keimForm, koepfeForm, nachtForm, ringForm, turmForm, uhrForm, wocheForm, zahlForm, type Lampe } from './formen'
 import { kalender, type Kalender } from './kalender'
 import type { Farbe } from './kopf'
 
@@ -49,6 +49,7 @@ export interface Plan {
   leitung: number[]
   leitungSchritt: number
   sturzZeiten: number[]
+  jahreswechsel: number
   neueMonate: Monat[]
   freundeMonate: Monat[]
   eventTeile: { id: ReviewEventPart, n: number }[]
@@ -124,7 +125,7 @@ function bloecke(d: TeamYearReview, farben: Map<ReviewMember, Farbe[]>, p: Pick<
       bis: takt(45 + ((teamEnde - 45) * (i + 1)) / seiten.length),
       ziel: () => koepfeForm(leute.map((m) => farben.get(m)!)),
     })),
-    { id: 'finale', form: 'finale', kamera: 16, bis: ENDE, da: true, ziel: () => kalenderForm(kal) },
+    { id: 'finale', form: 'finale', kamera: 16, bis: ENDE, da: true, ziel: () => jahresForm(d.year) },
   ]
 }
 
@@ -158,6 +159,7 @@ export function planen(d: TeamYearReview, farben: Map<ReviewMember, Farbe[]>): P
 
   const leitung = kalVersionen.zellen.flatMap((z, i) => (z.n > 0 ? [i] : []))
   const boden = szenen.find((s) => s.form === 'leitung')
+  const finale = szenen.at(-1)!
   const sturz = szenen.find((s) => s.form === 'sturz')
   const fallende = Math.min(d.team.bugsFixed, MAX_STURZ, kal.zellen.length)
   return {
@@ -166,6 +168,7 @@ export function planen(d: TeamYearReview, farben: Map<ReviewMember, Farbe[]>): P
     schnitte: [{ von: 0, bis: ENDE, tau: 0 }],
     ende: ENDE,
     leitung,
+    jahreswechsel: finale.start + Math.round((finale.ende - finale.start) / TAKT / 2) * TAKT,
     leitungSchritt: boden ? Math.min(SCHLAG, (boden.ende - boden.start - 1.5) / leitung.length) : SCHLAG,
     sturzZeiten: sturz
       ? Array.from({ length: fallende }, (_, i) => sturz.start + 0.25 + ((sturz.ende - sturz.start - TAKT - 0.6) * i) / Math.max(1, fallende - 1))

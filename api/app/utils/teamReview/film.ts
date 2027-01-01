@@ -45,7 +45,7 @@ export function lichtStaerke(
   f: Lampe,
   t: number,
   d: number,
-  szene: { lied: number; schritt: number; serie: Map<number, number>; sturzAbBis: number; fallen: Map<number, number> },
+  szene: { lied: number; schritt: number; serie: Map<number, number>; sturzAbBis: number; jahreswechsel: number; fallen: Map<number, number> },
 ): number {
   const puls = Math.exp(-(((((szene.lied - T0) / SCHLAG) % 1) + 1) % 1) * 3.2)
   switch (art) {
@@ -84,8 +84,10 @@ export function lichtStaerke(
       return f.l * 0.8
     }
     case 'finale': {
-      const spalte = (f.v ?? 0) / 0.11
-      return f.l * (0.7 + 0.55 * Math.exp(-Math.pow(spalte / 2 - ((d / SCHLAG / 2) % 8), 2) * 1.3))
+      const seit = t - szene.jahreswechsel - (f.v ?? 0) * 0.8
+      const puls2 = 0.82 + 0.18 * puls
+      if (seit < 0) return f.l * aus((d - 0.5 - (f.v ?? 0)) / 0.4) * puls2
+      return Math.max((f.danach ?? 0) * puls2, mix(f.l, 0, klemm(seit / 0.3))) + 1.1 * Math.exp(-seit * 7)
     }
   }
 }
@@ -548,7 +550,7 @@ export class YearFilm {
     const nach = this.ziele[k]!
     const von = this.ziele[Math.max(0, k - 1)]!
     const ruhig = this.ruhig
-    const spanne = { lied: t, schritt: plan.leitungSchritt, serie: this.serie, sturzAbBis: this.sturzBis, fallen: this.fallen }
+    const spanne = { lied: t, schritt: plan.leitungSchritt, serie: this.serie, sturzAbBis: this.sturzBis, jahreswechsel: plan.jahreswechsel, fallen: this.fallen }
     for (let i = 0; i < N; i++) {
       const a = von[i]!
       const n = nach[i]!
