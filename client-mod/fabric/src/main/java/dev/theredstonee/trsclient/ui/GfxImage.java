@@ -21,7 +21,10 @@ public final class GfxImage {
 	 * wurden Flächen/Text gesammelt, die vorher gezeichnet werden müssen (nur 1.20–1.21.1 von Bedeutung).
 	 */
 	public static void blit(Object raw, TextureRef t, float u, float v, int w, int h, int argb, boolean pending) {
-		//? if >=26.1 {
+		//? if >=26.4 {
+		/*((net.minecraft.client.gui.GuiGraphicsExtractor) raw).blit(net.minecraft.client.gui.GuiPipeline.TEXTURED,
+				(net.minecraft.resources.Identifier) t.id, 0, 0, u, v, w, h, t.width, t.height, argb);
+		*///?} elif >=26.1 {
 		/*((net.minecraft.client.gui.GuiGraphicsExtractor) raw).blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED,
 				(net.minecraft.resources.Identifier) t.id, 0, 0, u, v, w, h, t.width, t.height, argb);
 		*///?} elif >=1.21.11 {

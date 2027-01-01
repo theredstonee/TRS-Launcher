@@ -198,7 +198,13 @@ public final class TrsClient implements ClientModInitializer {
 	 * nach der Spielerliste bleibt es über allen Vanilla-Anzeigen, aber im normalen HUD-Durchgang.
 	 */
 	private void registerHud() {
-		//? if >=1.21.6 {
+		//? if >=26.4 {
+		/*HudElementRegistry.attachElementAfter(VanillaHudElements.PLAYER_LIST, id("hud"), g -> hud.render(Gfx.of(g)));
+		HudElementRegistry.replaceElement(VanillaHudElements.CROSSHAIR, vanilla -> g -> {
+			if (hud.crosshair().replacesVanilla()) hud.crosshair().drawInGame(Gfx.of(g));
+			else vanilla.extractRenderState(g);
+		});
+		*///?} elif >=1.21.6 {
 		/*HudElementRegistry.attachElementAfter(VanillaHudElements.PLAYER_LIST, id("hud"), (g, delta) -> hud.render(Gfx.of(g)));
 		HudElementRegistry.replaceElement(VanillaHudElements.CROSSHAIR, vanilla -> (g, delta) -> {
 			if (hud.crosshair().replacesVanilla()) hud.crosshair().drawInGame(Gfx.of(g));

@@ -401,7 +401,7 @@ public final class ShareTest {
 		//? if >=1.16 {
 		Component c = raw.getString().startsWith("x:") ? dev.theredstonee.trsclient.qol.ChatLinks.decorate(raw) : raw;
 		final net.minecraft.network.chat.Style[] hit = {null};
-		c.visit((net.minecraft.network.chat.FormattedText.StyledContentConsumer<Object>) (style, text) -> {
+		dev.theredstonee.trsclient.compat.Texts.visit(c, (net.minecraft.network.chat.FormattedText.StyledContentConsumer<Object>) (style, text) -> {
 			if (hit[0] == null && style.getInsertion() != null && style.getInsertion().startsWith(insertionPrefix)) hit[0] = style;
 			return java.util.Optional.empty();
 		}, net.minecraft.network.chat.Style.EMPTY);

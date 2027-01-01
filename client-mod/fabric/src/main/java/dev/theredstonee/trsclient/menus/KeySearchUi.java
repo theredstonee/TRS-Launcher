@@ -304,18 +304,17 @@ public final class KeySearchUi {
 		String code = null;
 		//? if >=26.3 {
 		/*// Ab 26.3 SDL: Tasten über InputConstants (Scancodes), Maus nur rechts/mitte (Seitentasten meldet 26.x hier nicht).
-		net.minecraft.client.MouseHandler mouse = Mc.mc().mouseHandler;
-		anyDown = mouse.isLeftPressed();
+		anyDown = dev.theredstonee.trsclient.compat.Mouse.pressed(0);
 		for (int k = 4; k < 512; k++) {
 			if (!InputConstants.isKeyDown(k)) continue;
 			anyDown = true;
 			if (code == null) code = InputConstants.Type.KEYBOARD.getOrCreate(k).getName();
 		}
-		if (mouse.isRightPressed()) {
+		if (dev.theredstonee.trsclient.compat.Mouse.pressed(1)) {
 			anyDown = true;
 			if (code == null) code = InputConstants.Type.MOUSE.getOrCreate(InputConstants.MOUSE_BUTTON_RIGHT).getName();
 		}
-		if (mouse.isMiddlePressed()) {
+		if (dev.theredstonee.trsclient.compat.Mouse.pressed(2)) {
 			anyDown = true;
 			if (code == null) code = InputConstants.Type.MOUSE.getOrCreate(InputConstants.MOUSE_BUTTON_MIDDLE).getName();
 		}

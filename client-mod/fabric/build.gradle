@@ -310,7 +310,7 @@ if (stonecutter.eval(mc, '>=1.15')) mixinClasses << 'WingsLayerMixin'
 // Begleiter am Boden (Pinguine): Welt-Haken nach den Entities.
 if (stonecutter.eval(mc, '>=1.15')) mixinClasses << 'PetWorldMixin'
 if (stonecutter.eval(mc, '<1.15')) mixinClasses << 'HatGlMixin'
-if (stonecutter.eval(mc, '>=1.15')) mixinClasses << 'OverlayTextureAccessor'
+if (stonecutter.eval(mc, '>=1.15') && stonecutter.eval(mc, '<26.4')) mixinClasses << 'OverlayTextureAccessor'
 if (stonecutter.eval(mc, '<1.15')) mixinClasses += ['HudMixin', 'KeyMappingAccessor']
 // ScreenEffectRenderer (niedriges Feuer) und die Block-Umrandung mit Farbe gibt es erst ab 1.15.
 if (stonecutter.eval(mc, '>=1.15')) mixinClasses += ['LowFireMixin', 'BlockOutlineMixin']

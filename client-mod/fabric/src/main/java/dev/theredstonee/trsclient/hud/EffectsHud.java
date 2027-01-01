@@ -116,7 +116,10 @@ public final class EffectsHud extends HudElement {
 	/** Effekt-Symbol 18×18 bei (x, y); {@code handle} = MobEffectInstance#getEffect (Holder ab 1.20.5). */
 	@SuppressWarnings("unchecked")
 	static void icon(Gfx g, Object handle, int x, int y, int argb) {
-		//? if >=26.2 {
+		//? if >=26.4 {
+		/*((net.minecraft.client.gui.GuiGraphicsExtractor) g.raw()).blitSprite(net.minecraft.client.gui.GuiPipeline.TEXTURED,
+				net.minecraft.client.gui.Hud.getMobEffectSprite((net.minecraft.core.Holder<MobEffect>) handle), x, y, 18, 18, argb);
+		*///?} elif >=26.2 {
 		/*((net.minecraft.client.gui.GuiGraphicsExtractor) g.raw()).blitSprite(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED,
 				net.minecraft.client.gui.Hud.getMobEffectSprite((net.minecraft.core.Holder<MobEffect>) handle), x, y, 18, 18, argb);
 		*///?} elif >=26.1 {

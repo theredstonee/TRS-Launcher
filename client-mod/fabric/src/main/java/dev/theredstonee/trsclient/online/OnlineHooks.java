@@ -14,7 +14,9 @@ import net.minecraft.client.User;
 import net.minecraft.client.multiplayer.PlayerInfo;
 import net.minecraft.client.multiplayer.ServerData;
 import net.minecraft.client.player.AbstractClientPlayer;
+//? if <26.4 {
 import net.minecraft.client.renderer.texture.DynamicTexture;
+//?}
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.PlayerModelPart;
@@ -398,6 +400,24 @@ public final class OnlineHooks {
 		 */
 		@Override
 		public Object upload(String name, int width, int height, int[] argb, boolean smooth) {
+			//? if >=26.4 {
+			/*try {
+				net.minecraft.resources.Identifier id = (net.minecraft.resources.Identifier) id(name);
+				net.minecraft.client.renderer.texture.TextureResources resources = smooth ? SmoothCapeTexture.create("trsclient " + name, width, height, argb) : null;
+				if (resources == null) {
+					NativeImage img = image(width, height, argb);
+					try {
+						resources = dev.theredstonee.trsclient.ui.TrsTextures.sharp("trsclient " + name, img);
+					} finally {
+						img.close();
+					}
+				}
+				dev.theredstonee.trsclient.ui.TrsTextures.register(id, resources);
+				return id;
+			} catch (RuntimeException e) {
+				return null;
+			}
+			*///?} else {
 			try {
 				net.minecraft.client.renderer.texture.AbstractTexture texture =
 						smooth ? SmoothCapeTexture.create("trsclient " + name, width, height, argb) : null;
@@ -416,11 +436,14 @@ public final class OnlineHooks {
 			} catch (RuntimeException e) {
 				return null;
 			}
+			//?}
 		}
 
 		@Override
 		public void release(Object texture) {
-			//? if >=1.21.11 {
+			//? if >=26.4 {
+			/*dev.theredstonee.trsclient.ui.TrsTextures.release((net.minecraft.resources.Identifier) texture);
+			*///?} elif >=1.21.11 {
 			/*Minecraft.getInstance().getTextureManager().release((net.minecraft.resources.Identifier) texture);
 			*///?} else
 			Minecraft.getInstance().getTextureManager().release((net.minecraft.resources.ResourceLocation) texture);

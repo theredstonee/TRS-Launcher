@@ -195,7 +195,11 @@ public final class TypingTest {
 			return;
 		}
 		if ("handler".equals(mode)) {
-			//? if >=26.3 {
+			//? if >=26.4 {
+			/*int code = dev.theredstonee.trsclient.compat.Keys.code(keyName);
+			Mc.mc().keyboardHandler.keyPress(handle(), 1, new net.minecraft.client.input.KeyEvent(code, 0, 0, false));
+			Mc.mc().keyboardHandler.keyPress(handle(), 0, new net.minecraft.client.input.KeyEvent(code, 0, 0, false));
+			*///?} elif >=26.3 {
 			/*int code = dev.theredstonee.trsclient.compat.Keys.code(keyName);
 			Mc.mc().keyboardHandler.keyPress(handle(), 1, new net.minecraft.client.input.KeyEvent(code, 0, 0));
 			Mc.mc().keyboardHandler.keyPress(handle(), 0, new net.minecraft.client.input.KeyEvent(code, 0, 0));

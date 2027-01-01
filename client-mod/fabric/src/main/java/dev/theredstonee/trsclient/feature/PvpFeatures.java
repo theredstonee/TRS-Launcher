@@ -20,10 +20,14 @@ import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 //? if >=1.15
+//? if <26.4 {
 import dev.theredstonee.trsclient.mixin.OverlayTextureAccessor;
+//?}
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
+//? if <26.4 {
 import net.minecraft.client.renderer.texture.DynamicTexture;
+//?}
 
 /**
  * Toggle-Sprint/-Schleichen, Freelook und Treffer-Farbe. Wird zu Beginn jedes Client-Ticks
@@ -248,6 +252,25 @@ public final class PvpFeatures {
 		/*// 1.14 hat noch keine Overlay-Textur (Treffer-Färbung über feste Farbwerte) – dort nicht verfügbar.
 		hitColorFailed = true;
 		*///?} else {
+		//? if >=26.4 {
+		/*try {
+			NativeImage image = new NativeImage(16, 16, false);
+			try {
+				for (int y = 0; y < 16; y++) {
+					for (int x = 0; x < 16; x++) {
+						setPixel(image, x, y, y < 8 ? wanted : net.minecraft.util.ARGB.white((int) ((1.0F - x / 15.0F * 0.75F) * 255.0F)));
+					}
+				}
+				image.writeToGpuTexture(com.mojang.blaze3d.systems.RenderSystem.getDevice().createCommandEncoder(), mc.gameRenderer.overlayTexture().getTextureView().texture());
+			} finally {
+				image.close();
+			}
+			appliedHitColor = wanted;
+		} catch (RuntimeException e) {
+			hitColorFailed = true;
+			dev.theredstonee.trsclient.TrsClient.LOGGER.error("Treffer-Farbe konnte nicht gesetzt werden", e);
+		}
+		*///?} else {
 		try {
 			DynamicTexture texture = ((OverlayTextureAccessor) mc.gameRenderer.overlayTexture()).trsclient$getTexture();
 			NativeImage image = texture.getPixels();
@@ -262,6 +285,7 @@ public final class PvpFeatures {
 			hitColorFailed = true;
 			dev.theredstonee.trsclient.TrsClient.LOGGER.error("Treffer-Farbe konnte nicht gesetzt werden", e);
 		}
+		//?}
 		//?}
 	}
 

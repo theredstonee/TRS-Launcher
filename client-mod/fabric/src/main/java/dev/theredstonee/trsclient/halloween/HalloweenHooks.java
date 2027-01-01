@@ -297,7 +297,7 @@ public final class HalloweenHooks {
 			/*SoundEvent ev = SoundEvent.createVariableRangeEvent(new net.minecraft.resources.ResourceLocation("trsclient", id));
 			*///?} else
 			/*SoundEvent ev = new SoundEvent(new net.minecraft.resources.ResourceLocation("trsclient", id));*/
-			Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(ev, 0.9f, 1.0f));
+			Minecraft.getInstance().getSoundManager().play(dev.theredstonee.trsclient.compat.Sounds.ui(ev, 0.9f, 1.0f));
 		} catch (RuntimeException | LinkageError ignored) {
 			// kein Ton
 		}

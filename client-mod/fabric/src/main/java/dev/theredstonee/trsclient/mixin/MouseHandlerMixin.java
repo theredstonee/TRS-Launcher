@@ -29,6 +29,7 @@ public abstract class MouseHandlerMixin {
 	//? if >=1.21.9 {
 	/*@Inject(method = "onButton", at = @At("HEAD"), cancellable = true, require = 1)
 	private void trsclient$countClick(long window, MouseButtonInfo info, int action, CallbackInfo ci) {
+		dev.theredstonee.trsclient.compat.Mouse.button(info.button(), action);
 		HookStats.press++;
 		if (action == Keys.PRESS && window == trsclient$window()) {
 			if (dev.theredstonee.trsclient.screenshot.ScreenshotHooks.onMousePress(Keys.uiButton(info.button()))) {

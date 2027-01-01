@@ -160,8 +160,13 @@ public final class PetHooks {
 			FluidState fluid = s.getFluidState();
 			if (!fluid.isEmpty()) {
 				Fluid t = fluid.getType();
+				//? if >=26.4 {
+				/*if (t == Fluids.WATER) flags |= WATER;
+				else if (t == Fluids.LAVA) flags |= DANGER;
+				*///?} else {
 				if (t == Fluids.WATER || t == Fluids.FLOWING_WATER) flags |= WATER;
 				else if (t == Fluids.LAVA || t == Fluids.FLOWING_LAVA) flags |= DANGER;
+				//?}
 			}
 			Block b = s.getBlock();
 			if (danger(b)) flags |= DANGER;

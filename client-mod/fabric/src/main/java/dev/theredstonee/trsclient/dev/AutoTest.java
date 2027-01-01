@@ -1198,7 +1198,10 @@ public final class AutoTest {
 	/** Taste drücken und loslassen – wie ein echter Tastendruck des Fensters. */
 	static void key(Minecraft mc, int code) {
 		dev.theredstonee.trsclient.mixin.KeyboardHandlerAccessor keyboard = (dev.theredstonee.trsclient.mixin.KeyboardHandlerAccessor) mc.keyboardHandler;
-		//? if >=1.21.9 {
+		//? if >=26.4 {
+		/*keyboard.trsclient$keyPress(windowHandle(), dev.theredstonee.trsclient.compat.Keys.PRESS, new net.minecraft.client.input.KeyEvent(code, 0, 0, false));
+		keyboard.trsclient$keyPress(windowHandle(), 0, new net.minecraft.client.input.KeyEvent(code, 0, 0, false));
+		*///?} elif >=1.21.9 {
 		/*keyboard.trsclient$keyPress(windowHandle(), dev.theredstonee.trsclient.compat.Keys.PRESS, new net.minecraft.client.input.KeyEvent(code, 0, 0));
 		keyboard.trsclient$keyPress(windowHandle(), 0, new net.minecraft.client.input.KeyEvent(code, 0, 0));
 		*///?} else {

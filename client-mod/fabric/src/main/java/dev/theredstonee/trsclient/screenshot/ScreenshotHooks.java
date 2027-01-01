@@ -162,8 +162,8 @@ public final class ScreenshotHooks {
 	/** Mausposition in GUI-Koordinaten. */
 	static double[] guiMouse() {
 		Window w = Mc.window();
-		double x = Mc.mc().mouseHandler.xpos() * w.getGuiScaledWidth() / Math.max(1, w.getScreenWidth());
-		double y = Mc.mc().mouseHandler.ypos() * w.getGuiScaledHeight() / Math.max(1, w.getScreenHeight());
+		double x = dev.theredstonee.trsclient.compat.Mouse.guiX(w);
+		double y = dev.theredstonee.trsclient.compat.Mouse.guiY(w);
 		return new double[]{x, y};
 	}
 

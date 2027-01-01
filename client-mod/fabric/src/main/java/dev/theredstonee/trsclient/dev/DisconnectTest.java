@@ -63,7 +63,7 @@ public final class DisconnectTest {
 		StringBuilder sb = new StringBuilder();
 		if (s != null) {
 			for (GuiEventListener c : s.children()) {
-				if (c instanceof AbstractWidget && ((AbstractWidget) c).visible) sb.append('[').append(label((AbstractWidget) c)).append("] ");
+				if (c instanceof AbstractWidget && dev.theredstonee.trsclient.compat.Widgets.visible((AbstractWidget) c)) sb.append('[').append(label((AbstractWidget) c)).append("] ");
 			}
 		}
 		TrsClient.LOGGER.info("[Autotest] Fehlerbildschirm {}: {}", when, sb);
@@ -76,7 +76,9 @@ public final class DisconnectTest {
 		if (s == null) return;
 		for (GuiEventListener c : s.children()) {
 			if (c instanceof net.minecraft.client.gui.components.Button && label((AbstractWidget) c).equals(want)) {
-				//? if >=1.21.9 {
+				//? if >=26.4 {
+				/*((net.minecraft.client.gui.components.Button) c).onPress(new net.minecraft.client.input.KeyEvent(257, 0, 0, false));
+				*///?} elif >=1.21.9 {
 				/*((net.minecraft.client.gui.components.Button) c).onPress(new net.minecraft.client.input.KeyEvent(257, 0, 0));
 				*///?} else
 				((net.minecraft.client.gui.components.Button) c).onPress();

@@ -47,7 +47,7 @@ public final class TrsMenuHost implements MenuHost {
 
 	@Override
 	public void playClick() {
-		Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+		Minecraft.getInstance().getSoundManager().play(dev.theredstonee.trsclient.compat.Sounds.button(1.0F));
 	}
 
 	@Override

@@ -54,7 +54,7 @@ public final class DisconnectUi {
 		try {
 			int buttonY = Integer.MIN_VALUE;
 			for (GuiEventListener child : s.children()) {
-				if (child instanceof Button && ((Button) child).visible) {
+				if (child instanceof Button && dev.theredstonee.trsclient.compat.Widgets.visible((Button) child)) {
 					buttonY = Math.max(buttonY, VanillaMenus.y((Button) child));
 				}
 			}

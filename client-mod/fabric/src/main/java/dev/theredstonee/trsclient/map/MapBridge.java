@@ -259,6 +259,12 @@ public final class MapBridge implements MapPlatform {
 		// Der Server schickt nur die Befehle, die der Spieler benutzen darf – Einzelspieler mit Cheats, OP oder Berechtigung.
 		net.minecraft.client.multiplayer.ClientPacketListener connection = mc().getConnection();
 		if (connection == null) return 0;
+		//? if >=26.4 {
+		/*net.minecraft.server.permissions.PermissionSet perms = connection.getSuggestionsProvider().permissions();
+		if (!(perms instanceof net.minecraft.server.permissions.LevelBasedPermissionSet)) return 0;
+		if (!((net.minecraft.server.permissions.LevelBasedPermissionSet) perms).level().isEqualOrHigherThan(net.minecraft.server.permissions.PermissionLevel.GAMEMASTERS)) return 0;
+		return dev.theredstonee.trsclient.core.waypoint.WaypointTeleport.TP | dev.theredstonee.trsclient.core.waypoint.WaypointTeleport.EXECUTE_IN;
+		*///?} else {
 		com.mojang.brigadier.CommandDispatcher<?> commands = connection.getCommands();
 		com.mojang.brigadier.tree.CommandNode<?> root = commands.getRoot();
 		if (root.getChild("tp") == null && root.getChild("teleport") == null) return 0;
@@ -266,6 +272,7 @@ public final class MapBridge implements MapPlatform {
 		com.mojang.brigadier.tree.CommandNode<?> execute = root.getChild("execute");
 		if (execute != null && execute.getChild("in") != null) access |= dev.theredstonee.trsclient.core.waypoint.WaypointTeleport.EXECUTE_IN;
 		return access;
+		//?}
 	}
 
 	@Override

@@ -82,7 +82,7 @@ public abstract class TrsScreen extends Screen {
 	}
 
 	protected void clickSound() {
-		minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+		minecraft.getSoundManager().play(dev.theredstonee.trsclient.compat.Sounds.button(1.0F));
 	}
 
 	protected static boolean inside(double mx, double my, int x, int y, int w, int h) {
@@ -118,7 +118,24 @@ public abstract class TrsScreen extends Screen {
 
 	// --- Versionsabhängige Einstiegspunkte ---
 
-	//? if >=26.1 {
+	//? if >=26.4 {
+	/*@Override
+	public void extractBackground(GuiGraphicsExtractor g) {
+		if (customBackground()) drawBackground(Gfx.of(g), partialTick());
+		else super.extractBackground(g);
+	}
+
+	@Override
+	public void extractRenderState(GuiGraphicsExtractor g) {
+		super.extractRenderState(g);
+		keepTextInput();
+		draw(Gfx.of(g), g.mouseX(), g.mouseY(), partialTick());
+	}
+
+	private static float partialTick() {
+		return Mc.mc().getDeltaTracker().getGameTimeDeltaPartialTick(false);
+	}
+	*///?} elif >=26.1 {
 	/*@Override
 	public void extractBackground(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
 		if (customBackground()) drawBackground(Gfx.of(g), partialTick);
