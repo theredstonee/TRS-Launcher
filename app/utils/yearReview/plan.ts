@@ -1,4 +1,4 @@
-import { kennzahlen, ueberNacht, type Kennzahlen } from './daten'
+import { kennzahlen, turmInstanzen, ueberNacht, type Kennzahlen } from './daten'
 import type { YearReview } from './schema'
 
 // Takt-Raster: nicht ohne neues Lied ändern
@@ -95,7 +95,7 @@ export function verfuegbar(art: SzenenArt, daten: YearReview, kenn: Kennzahlen):
     case 'monate':
       return kenn.monate.length >= 2
     case 'turm':
-      return daten.instances.length >= 2
+      return turmInstanzen(daten).length >= 2
     case 'serie':
       return (kenn.serie?.laenge ?? 0) >= MIN_SERIE
     case 'woche':

@@ -8235,9 +8235,8 @@
   },
   "yearReview": {
     "title": "Retrospectiva do ano",
-    "cardTitle": "Seu ano no Minecraft {year}",
+    "cardTitle": "Seu ano no Minecraft",
     "cardText": "Cerca de dois minutos com música. Todos os números ficam neste PC.",
-    "cardOpen": "Assistir",
     "cardHide": "Ocultar",
     "palette": "Retrospectiva do ano",
     "startIntro": "Cerca de dois minutos, com música. Todos os números vêm do seu launcher e ficam neste PC.",

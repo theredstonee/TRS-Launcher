@@ -5,7 +5,7 @@ import { BackendError } from '~/utils/backend'
 import { playerSkinUrl } from '~/utils/playerSkins'
 import { kalender } from '~/utils/yearReview/daten'
 import { planen, ENDE, type Plan } from '~/utils/yearReview/plan'
-import { sprache, textePlan } from '~/utils/yearReview/texte'
+import { serverName, sprache, textePlan } from '~/utils/yearReview/texte'
 import { kopfFarben, ersatzKopf, type Farbe } from '~/utils/yearReview/kopf'
 import { teilenBild, TEILEN_B, TEILEN_H, type TeilenWerte } from '~/utils/yearReview/karte'
 import { YearMusik } from '~/utils/yearReview/musik'
@@ -15,7 +15,7 @@ import {
   yrFehler,
   yrFortschritt,
   yrLaedt,
-  yrSchliessen,
+  yrSchliessen, yrSofort,
   yrTeilen,
   yrTonAus,
   yrTonSpeichern,
@@ -76,7 +76,7 @@ const werte = computed<TeilenWerte | null>(() => {
     tage: k.tage,
     serie: k.serie?.laenge ?? 0,
     instanz: top?.name ?? null,
-    server: d.servers[0]?.host ?? null,
+    server: d.servers[0] ? serverName(d.servers[0].host) : null,
     uhrzeit: d.hours.some((h) => h > 0) ? sp.value.uhr(spitze) : null,
   }
 })
@@ -168,6 +168,10 @@ async function vorbereiten() {
     }
     musik.value = await YearMusik.laden(p, musikQuelle)
     bereit.value = true
+    if (yrSofort.value) {
+      yrSofort.value = false
+      if (!document.hidden) void start()
+    }
     await aktualisiereVorschau()
   } catch (e) {
     fehlerText.value = e instanceof BackendError ? e.message : tKey('yearReview.error')
@@ -413,7 +417,7 @@ useOverlay(schliessen)
   <Teleport to="body">
     <div ref="root" class="yr" role="dialog" aria-modal="true" :aria-label="t('yearReview.title')" tabindex="-1" @keydown="tasten">
       <canvas ref="bild" class="yr-bild" :class="{ 'yr-bild-aus': phase === 'ende' }" aria-hidden="true" />
-      <div ref="host" class="yr-host">
+      <div v-show="phase !== 'ende'" ref="host" class="yr-host">
         <div data-film="schleier" class="yr-schleier" />
         <div data-film="seite" class="yr-seite" />
         <div data-film="worte" class="yr-worte" aria-live="polite" />
@@ -424,7 +428,7 @@ useOverlay(schliessen)
       <div v-if="phase === 'start'" class="yr-start">
         <h1>{{ t('yearReview.title') }}</h1>
         <p v-if="yrLaedt || (!bereit && !fehlerText)">{{ t('yearReview.loading') }}<br><span v-if="fortschrittText">{{ fortschrittText }}</span></p>
-        <p v-else-if="fehlerText || yrFehler">{{ fehlerText ?? yrFehler }}</p>
+        <p v-else-if="fehlerText || yrFehler">{{ fehlerText ?? t('yearReview.error') }}</p>
         <p v-else>{{ t('yearReview.startIntro') }}</p>
         <button v-if="bereit" type="button" class="yr-knopf haupt" @click="start">{{ t('yearReview.start') }}</button>
         <button type="button" class="yr-knopf neben" @click="schliessen">{{ t('yearReview.close') }}</button>
@@ -487,7 +491,8 @@ useOverlay(schliessen)
 .yr .wort .uhrwert { color: #ffb84d; font: 800 clamp(46px, 7.4vw, 118px)/0.95 "Bricolage Grotesque", "Segoe UI", sans-serif; }
 .yr .wort b { font-weight: 700; color: #ffb84d; }
 .yr .schild { position: absolute; left: 0; top: 0; text-align: center; font-size: clamp(14px, 1.2vw, 19px); line-height: 1.25; white-space: nowrap; text-shadow: 0 1px 10px #000; pointer-events: none; }
-.yr .schild b { display: block; font-weight: 700; }
+.yr .schild b { display: -webkit-box; max-width: 10em; margin: 0 auto; overflow: hidden; font-weight: 700; line-height: 1.15; white-space: normal; overflow-wrap: anywhere; text-wrap: balance; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.yr .schild[data-art="server"] b { display: block; max-width: none; white-space: nowrap; }
 @font-face {
   font-family: "Bricolage Grotesque";
   src: url("../../assets/fonts/bricolage-grotesque-latin.woff2") format("woff2");

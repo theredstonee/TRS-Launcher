@@ -9040,9 +9040,8 @@
   },
   "yearReview": {
     "title": "Jahresrückblick",
-    "cardTitle": "Dein Jahr in Minecraft {year}",
+    "cardTitle": "Dein Jahr in Minecraft",
     "cardText": "Knapp zwei Minuten mit Musik. Alle Zahlen bleiben auf diesem PC.",
-    "cardOpen": "Ansehen",
     "cardHide": "Ausblenden",
     "palette": "Jahresrückblick",
     "startIntro": "Knapp zwei Minuten, mit Musik. Alle Zahlen kommen aus deinem Launcher und bleiben auf diesem PC.",

@@ -20,7 +20,7 @@ export interface Lampe {
   rz?: number
 }
 
-const ZIFFERN: Record<string, string> = {
+export const ZIFFERN: Record<string, string> = {
   '0': '01110100011000110001100011000101110',
   '1': '00100011000010000100001000010001110',
   '2': '01110100010000100110010001000011111',
@@ -115,7 +115,7 @@ export function turmForm(instanzen: { seconds: number }[]): Lampe[] {
   const liste: Lampe[] = []
   instanzen.forEach((inst, k) => {
     const n = Math.max(2, Math.round((inst.seconds / hoechst) * 40))
-    const x = (k - (instanzen.length - 1) / 2) * 5.2
+    const x = (k - (instanzen.length - 1) / 2) * 7.4
     for (let j = 0; j < n; j++) {
       const p = j % 4
       liste.push({ x: x + ((p % 2) - 0.5) * A, y: 0.5 + Math.floor(j / 4) * A, z: (Math.floor(p / 2) - 0.5) * A, s: 1, l: k === 0 ? 0.85 : 0.4, k, j })

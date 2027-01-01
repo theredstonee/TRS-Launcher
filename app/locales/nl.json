@@ -8235,9 +8235,8 @@
   },
   "yearReview": {
     "title": "Jaaroverzicht",
-    "cardTitle": "Jouw jaar in Minecraft {year}",
+    "cardTitle": "Jouw jaar in Minecraft",
     "cardText": "Ruim twee minuten met muziek. Alle cijfers blijven op deze pc.",
-    "cardOpen": "Bekijken",
     "cardHide": "Verbergen",
     "palette": "Jaaroverzicht",
     "startIntro": "Ruim twee minuten, met muziek. Alle cijfers komen uit je launcher en blijven op deze pc.",

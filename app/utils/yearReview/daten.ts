@@ -119,3 +119,10 @@ export function kennzahlen(review: YearReview): Kennzahlen {
     stundenBuckets: review.hours.filter((h) => h > 0).length,
   }
 }
+
+export function turmInstanzen(review: YearReview): YearReview['instances'] {
+  return [...review.instances]
+    .sort((a, b) => b.seconds - a.seconds)
+    .filter((i, n) => n === 0 || i.seconds >= 1800)
+    .slice(0, 5)
+}

@@ -1,4 +1,4 @@
-import { tagNummer } from './daten'
+import { tagNummer, turmInstanzen } from './daten'
 import { TAKT, type Plan, type SzenenArt } from './plan'
 import type { YearReview } from './schema'
 
@@ -39,7 +39,7 @@ export interface Sprache {
 export function sprache(lang: string): Sprache {
   const nf = new Intl.NumberFormat(lang)
   const mf = new Intl.DateTimeFormat(lang, { month: 'long', timeZone: 'UTC' })
-  const df = new Intl.DateTimeFormat(lang, { day: 'numeric', month: 'short', timeZone: 'UTC' })
+  const df = new Intl.DateTimeFormat(lang, { day: 'numeric', month: 'long', timeZone: 'UTC' })
   return {
     lang,
     zahl: (n) => nf.format(Math.round(n)),
@@ -106,9 +106,9 @@ export function textePlan(plan: Plan, daten: YearReview, tr: Uebersetzer, sp: Sp
         const top = [...daten.instances].sort((a, b) => b.seconds - a.seconds)[0]
         if (top) {
           const anteil = (top.seconds / Math.max(1, daten.totalSeconds)) * 100
-          eintrag({ titel: titel('turm'), gross: sp.zahl(Math.min(100, anteil)), einheit: titel('turmEinheit'), zeile: titel('turmZeile', { name: top.name, n: sp.zahl(top.seconds / 3600) }, Math.round(top.seconds / 3600)), links: true })
+          eintrag({ titel: titel('turm'), gross: anteil >= 25 ? sp.zahl(Math.min(100, anteil)) : sp.zahl(top.seconds / 3600), einheit: anteil >= 25 ? titel('turmEinheit') : tr('yearReview.scene.monateEinheit', undefined, Math.round(top.seconds / 3600)), zeile: titel('turmZeile', { name: top.name, n: sp.zahl(top.seconds / 3600) }, Math.round(top.seconds / 3600)), links: true })
         }
-        daten.instances.forEach((inst, i) => schilder.push({ art: 'turm', gruppe: i, fett: inst.name, text: sp.zahl(inst.seconds / 3600) + ' h', von: von + 0.9, bis: bis - 0.2 }))
+        turmInstanzen(daten).forEach((inst, i) => schilder.push({ art: 'turm', gruppe: i, fett: inst.name, text: sp.zahl(inst.seconds / 3600) + ' h', von: von + 0.9, bis: bis - 0.2 }))
         break
       }
       case 'serie': {
@@ -180,7 +180,7 @@ export function textePlan(plan: Plan, daten: YearReview, tr: Uebersetzer, sp: Sp
         break
       case 'finale': {
         const tage = Math.round(stunden / 24)
-        eintrag({ titel: titel('finale'), zeile: titel('finaleZeile', { h: sp.zahl(stunden), d: sp.zahl(tage) }, Math.round(stunden)), mitte: true })
+        eintrag({ titel: titel('finale'), zeile: titel('finaleZeile', { h: sp.zahl(stunden), d: sp.zahl(tage) }, Math.round(stunden)), mitte: true, bis: (von + bis) / 2 - 0.1 })
         break
       }
     }
@@ -188,7 +188,8 @@ export function textePlan(plan: Plan, daten: YearReview, tr: Uebersetzer, sp: Sp
 
   const finale = ueber('finale')
   if (finale >= 0) {
-    texte.push({ von: plan.szenen[finale]!.start + 2.6, bis: plan.ende, titel: tr('yearReview.scene.ausklang'), mitte: true })
+    const wechsel = (plan.szenen[finale]!.start + plan.szenen[finale]!.ende) / 2
+    texte.push({ von: wechsel + 0.1, bis: plan.ende, titel: tr('yearReview.scene.ausklang'), mitte: true })
   }
   return { texte, schilder }
 }

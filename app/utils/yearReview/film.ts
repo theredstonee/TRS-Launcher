@@ -2,6 +2,8 @@ import { N, bodenForm, freundeForm, kalenderForm, monatForm, nachtForm, serverFo
 import { KAMERA_BILDER } from './kamera-bilder'
 import type { Kalender } from './daten'
 import { kleinsterAbstand, rahmenFuer, ueberstand, type Punkt, type Rahmen } from './einpassen'
+import { turmInstanzen } from './daten'
+import { aussehenFarbe, glutFarbe } from './lampe'
 import { ENDE, liedZeit, SCHLAG, T0, TAKT, type Plan, type SzenenArt } from './plan'
 import type { SchildEintrag, TextEintrag } from './texte'
 import type { YearReview } from './schema'
@@ -139,7 +141,7 @@ function zielFuer(art: SzenenArt, feld: FilmDaten): Lampe[] {
     case 'monate':
       return monatForm(plan.kenn.monate)
     case 'turm':
-      return turmForm(daten.instances)
+      return turmForm(turmInstanzen(daten))
     case 'serie':
       return bodenForm(kal)
     case 'woche':
@@ -431,6 +433,7 @@ export class YearFilm {
     for (const s of this.feld.schilder) {
       const e = document.createElement('div')
       e.className = 'schild'
+      e.dataset.art = s.art
       e.style.display = 'none'
       if (s.fett) {
         const b = document.createElement('b')
@@ -446,6 +449,8 @@ export class YearFilm {
   private ankerFuer(art: SzenenArt, gruppe: number, ziel: Lampe[]): Vec | null {
     if (art === 'uhr') {
       const w = -Math.PI / 2 + (gruppe / 24) * Math.PI * 2
+      const spitze = Math.max(0, ...ziel.filter((f) => f.s >= 0.9 && f.st === gruppe).map((f) => f.y))
+      if (spitze > 2) return [Math.cos(w) * 7.4, spitze + 0.85, Math.sin(w) * 7.4]
       return [Math.cos(w) * 9.9, 0, Math.sin(w) * 9.9]
     }
     const treffer = ziel.filter((f) => {
@@ -470,10 +475,10 @@ export class YearFilm {
       let w = -Infinity
       for (const k of [...mitten.keys()].sort((a, b) => b - a)) {
         const q = mitten.get(k)!
-        w = Math.max(Math.PI / 2 - (q.reduce((a, b) => a + b, 0) / q.length) * Math.PI * 2, w + 0.32)
+        w = Math.max(Math.PI / 2 - (q.reduce((a, b) => a + b, 0) / q.length) * Math.PI * 2, w + 0.44)
         if (k === gruppe) break
       }
-      return [Math.cos(w) * 11.4, 9.2 + Math.sin(w) * 10.2, 0]
+      return [Math.cos(w) * 13, 8.4 + Math.sin(w) * 10.9, 0]
     }
     const x = treffer.reduce((a, f) => a + f.x, 0) / treffer.length
     const z = treffer.reduce((a, f) => a + f.z, 0) / treffer.length
@@ -965,21 +970,6 @@ function himmelsVerlauf(T: Three) {
 function steinFarbe(x: number, y: number): string {
   const g = x % 16 === 0 || y % 16 === 0 ? 14 : 22 + ((Math.random() * 9) | 0)
   return `rgb(${g},${g},${g + 5})`
-}
-
-function kern(x: number, y: number): string {
-  const r = Math.min(x, y, 15 - x, 15 - y)
-  const d = Math.hypot(x - 7.5, y - 7.5)
-  return r === 0 ? 'rand' : (x === 7 || x === 8 || y === 7 || y === 8) && r < 4 ? 'steg' : d < 3.4 ? 'kern' : d < 6 ? 'glas' : 'aussen'
-}
-
-function aussehenFarbe(x: number, y: number): string {
-  return ({ rand: '#2a1a10', steg: '#3a2416', kern: '#7a4a22', glas: '#5b3519', aussen: '#462a15' } as Record<string, string>)[kern(x, y)] ?? '#462a15'
-}
-
-function glutFarbe(x: number, y: number): string {
-  const z = Math.random()
-  return ({ rand: '#1c0c02', steg: '#8a3d08', kern: z < 0.3 ? '#fff3cf' : '#ffd98a', glas: z < 0.25 ? '#ffc45c' : '#ff9f2e', aussen: z < 0.3 ? '#e07a16' : '#c9640c' } as Record<string, string>)[kern(x, y)] ?? '#c9640c'
 }
 
 function sonnenFarbe(x: number, y: number): string {

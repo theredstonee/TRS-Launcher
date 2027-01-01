@@ -9,6 +9,7 @@ const TON_KEY = 'trs.yearReview.muted'
 
 export const yrAvailable = ref<YearReviewAvailable | null>(null)
 export const yrOffen = ref(false)
+export const yrSofort = ref(false)
 export const yrDaten = ref<YearReview | null>(null)
 export const yrFortschritt = ref<YearReviewProgress>({ done: 0, total: 0 })
 export const yrFehler = ref<string | null>(null)
@@ -64,7 +65,8 @@ function fortschrittStoppen() {
   unlisten = null
 }
 
-export async function yrOeffnen(year: number): Promise<void> {
+export async function yrOeffnen(year: number, sofort = false): Promise<void> {
+  yrSofort.value = sofort
   yrOffen.value = true
   yrFehler.value = null
   yrDaten.value = null

@@ -9040,9 +9040,8 @@
   },
   "yearReview": {
     "title": "Year review",
-    "cardTitle": "Your year in Minecraft {year}",
+    "cardTitle": "Your year in Minecraft",
     "cardText": "About two minutes with music. All numbers stay on this PC.",
-    "cardOpen": "Watch",
     "cardHide": "Hide",
     "palette": "Year review",
     "startIntro": "About two minutes, with music. All numbers come from your launcher and stay on this PC.",

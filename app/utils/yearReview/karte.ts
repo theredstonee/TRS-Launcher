@@ -19,6 +19,16 @@ export interface TeilenOptionen {
 export const TEILEN_B = 1600
 export const TEILEN_H = 900
 
+function einpassenText(g: CanvasRenderingContext2D, text: string, breite: number, font: string): string {
+  for (let px = 30; px >= 22; px -= 2) {
+    g.font = `700 ${px}px ${font}`
+    if (g.measureText(text).width <= breite) return text
+  }
+  let s = text
+  while (s.length > 1 && g.measureText(`${s}…`).width > breite) s = s.slice(0, -1)
+  return `${s.trimEnd()}…`
+}
+
 export function teilenBild(
   quelle: HTMLCanvasElement | null,
   werte: TeilenWerte,
@@ -63,7 +73,7 @@ export function teilenBild(
     g.fillText(a, sx, sy)
     g.fillStyle = '#ffffff'
     g.font = `700 30px ${font}`
-    g.fillText(z, sx, sy + 38)
+    g.fillText(einpassenText(g, z, 240, font), sx, sy + 38)
   })
   g.textAlign = 'left'
   g.fillStyle = '#ffffff'

@@ -8235,9 +8235,8 @@
   },
   "yearReview": {
     "title": "Yıl özeti",
-    "cardTitle": "Minecraft yılın {year}",
+    "cardTitle": "Minecraft yılın",
     "cardText": "Müzikli yaklaşık iki dakika. Tüm sayılar bu bilgisayarda kalır.",
-    "cardOpen": "İzle",
     "cardHide": "Gizle",
     "palette": "Yıl özeti",
     "startIntro": "Müzikli yaklaşık iki dakika. Tüm sayılar launcher'ından gelir ve bu bilgisayarda kalır.",
