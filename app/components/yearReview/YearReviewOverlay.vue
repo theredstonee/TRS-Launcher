@@ -374,12 +374,13 @@ onMounted(() => {
   void vorbereiten()
   addEventListener('resize', beimGroesse)
   if (import.meta.dev) {
-    const w = window as unknown as { __yrSpringen?: (t: number) => void; __yrEinpassen?: () => void; __yrEnde?: () => void; pruefe?: () => unknown; __yrSpeicher?: () => unknown }
+    const w = window as unknown as { __yrSpringen?: (t: number) => void; __yrEinpassen?: () => void; __yrEnde?: () => void; pruefe?: () => unknown; __yrSpeicher?: () => unknown; __yrAudio?: () => unknown }
     w.__yrSpringen = springen
     w.__yrEinpassen = () => film.value?.einpassen()
     w.__yrEnde = enden
     w.pruefe = () => film.value?.pruefe() ?? []
     w.__yrSpeicher = () => film.value?.speicher() ?? null
+    w.__yrAudio = () => musik.value?.hatAudio ?? null
   }
   document.addEventListener('visibilitychange', sichtbarkeit)
 })
@@ -397,7 +398,7 @@ onBeforeUnmount(() => {
   if (vorschauUrl.value) URL.revokeObjectURL(vorschauUrl.value)
   if (import.meta.dev) {
     const w = window as unknown as Record<string, unknown>
-    for (const k of ['__yrSpringen', '__yrEinpassen', '__yrEnde', 'pruefe', '__yrSpeicher']) delete w[k]
+    for (const k of ['__yrSpringen', '__yrEinpassen', '__yrEnde', 'pruefe', '__yrSpeicher', '__yrAudio']) delete w[k]
   }
 })
 

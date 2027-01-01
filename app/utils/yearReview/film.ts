@@ -411,7 +411,14 @@ export class YearFilm {
       if (w.abstuerze !== undefined) {
         abEl = document.createElement('div')
         abEl.className = 'gross'
-        abEl.textContent = '0'
+        const zahl = document.createElement('span')
+        zahl.textContent = '0'
+        abEl.append(zahl)
+        if (w.einheit) {
+          const einheit = document.createElement('small')
+          einheit.textContent = w.einheit
+          abEl.append(einheit)
+        }
         e.append(abEl)
       }
       this.rahmenEl.append(e)
@@ -808,7 +815,7 @@ export class YearFilm {
         uhrEl.textContent = `${String(Math.floor(min / 60)).padStart(2, '0')}:${String(min % 60).padStart(2, '0')} Uhr`
       }
       if (abEl && w.abstuerze !== undefined) {
-        abEl.textContent = String(this.sturzZeiten.filter((q) => t > q).length)
+        abEl.firstElementChild!.textContent = String(this.sturzZeiten.filter((q) => t > q).length)
       }
     }
     for (const x of this.schildEls) {

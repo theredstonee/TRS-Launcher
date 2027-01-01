@@ -127,19 +127,21 @@ export function textePlan(plan: Plan, daten: YearReview, tr: Uebersetzer, sp: Sp
         break
       }
       case 'server': {
-        const top = daten.servers[0]
+        const server = [...daten.servers].sort((a, b) => b.seconds - a.seconds)
+        const top = server[0]
         if (top) {
           eintrag({ titel: titel('server', { host: top.host }), gross: sp.zahl(top.seconds / 3600), einheit: tr('yearReview.scene.serverEinheit', undefined, Math.round(top.seconds / 3600)), zeile: tr('yearReview.scene.serverZeile', { n: sp.zahl(top.joins) }, top.joins), links: true })
         }
-        daten.servers.forEach((srv, i) => schilder.push({ art: 'server', gruppe: i, text: srv.host, von: von + 0.9, bis: bis - 0.2 }))
+        server.forEach((srv, i) => schilder.push({ art: 'server', gruppe: i, text: srv.host, von: von + 0.9, bis: bis - 0.2 }))
         break
       }
       case 'freunde': {
-        const top = daten.friends[0]
+        const freunde = [...daten.friends].sort((a, b) => b.days - a.days)
+        const top = freunde[0]
         if (top) {
           eintrag({ titel: titel('freunde', { name: top.name }), gross: sp.zahl(top.days), einheit: tr('yearReview.scene.freundeEinheit', undefined, top.days), zeile: titel('freundeZeile'), links: true })
         }
-        daten.friends.forEach((f, i) => schilder.push({ art: 'freunde', gruppe: i, fett: f.name, text: tr('yearReview.scene.freundTage', { n: sp.zahl(f.days) }, f.days), von: von + 0.9, bis: bis - 0.2 }))
+        freunde.forEach((f, i) => schilder.push({ art: 'freunde', gruppe: i, fett: f.name, text: tr('yearReview.scene.freundTage', { n: sp.zahl(f.days) }, f.days), von: von + 0.9, bis: bis - 0.2 }))
         break
       }
       case 'nachrichten':
