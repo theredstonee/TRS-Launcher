@@ -214,7 +214,7 @@ dependencies {
 	if (!unobfuscated) {
 		mappings loom.officialMojangMappings()
 	}
-	add(modImpl, "net.fabricmc:fabric-loader:${rootProject.loader_version}")
+	add(modImpl, "net.fabricmc:fabric-loader:${project.hasProperty('fabric_loader_version') ? project.fabric_loader_version : rootProject.loader_version}")
 	// Alte Fabric-API-Versionen (1.14–1.16) ziehen ein altes fabric-loader mit – das bringen wir selbst mit.
 	fapiModules.each {
 		add(modImpl, fabricApi.module(it, project.fabric_api_version)) { exclude group: 'net.fabricmc', module: 'fabric-loader' }
@@ -311,6 +311,7 @@ if (stonecutter.eval(mc, '>=1.15')) mixinClasses << 'WingsLayerMixin'
 if (stonecutter.eval(mc, '>=1.15')) mixinClasses << 'PetWorldMixin'
 if (stonecutter.eval(mc, '<1.15')) mixinClasses << 'HatGlMixin'
 if (stonecutter.eval(mc, '>=1.15') && stonecutter.eval(mc, '<26.4')) mixinClasses << 'OverlayTextureAccessor'
+if (stonecutter.eval(mc, '>=26.4')) mixinClasses << 'OverlayTextureKeepMixin'
 if (stonecutter.eval(mc, '<1.15')) mixinClasses += ['HudMixin', 'KeyMappingAccessor']
 // ScreenEffectRenderer (niedriges Feuer) und die Block-Umrandung mit Farbe gibt es erst ab 1.15.
 if (stonecutter.eval(mc, '>=1.15')) mixinClasses += ['LowFireMixin', 'BlockOutlineMixin']
