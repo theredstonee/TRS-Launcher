@@ -1,5 +1,5 @@
 {
-  "version": "0.31.0",
+  "version": "0.32.0",
   "builds": [
     {
       "loader": "fabric",
@@ -10,8 +10,8 @@
       "requires": [
         "fabric-api"
       ],
-      "sha256": "d71a95a9d44b98ff0b98599b9d7abc1bebffe103c84dcfcf72572049be1dd982",
-      "size": 5513120
+      "sha256": "838cd2e031577d9e890faaa82391ceba32c80dab37093390d30d6fc29c33888b",
+      "size": 5095476
     },
     {
       "loader": "fabric",
@@ -22,8 +22,8 @@
       "requires": [
         "fabric-api"
       ],
-      "sha256": "289ccf83658cceae0a042e35cbfab8c34f56a9f72a8d09348df1a2622c9c7636",
-      "size": 5535324
+      "sha256": "f4e48870f4d924d87acc6343045a76fa1099181b930e22aebf2f76967d68638d",
+      "size": 5114473
     },
     {
       "loader": "fabric",
@@ -41,8 +41,8 @@
           "version": "0.6.6"
         }
       ],
-      "sha256": "85b2f29d112a24919baebedad73545afdcd3539067052a012ecdb75c67adfa08",
-      "size": 5840018
+      "sha256": "718409a074c99e90ed25bac991724984c261b388fe9e896a90c65b86dd3f5141",
+      "size": 5417434
     },
     {
       "loader": "fabric",
@@ -60,8 +60,8 @@
           "version": "0.6.6"
         }
       ],
-      "sha256": "777b427120ee38666cb28f6a7fddee384ce1b58f8d89faee63e5650cac2737d3",
-      "size": 5840018
+      "sha256": "b051427c75336af9eacf41ef057db03d25594a3fd679ef8911e8805ac8bc55ad",
+      "size": 5417436
     },
     {
       "loader": "fabric",
@@ -79,8 +79,8 @@
           "version": "0.6.6"
         }
       ],
-      "sha256": "4f3eee85a7071d958976118525c51e591a04c31b380aa246e69837048d94b36b",
-      "size": 5841274
+      "sha256": "c538afe1d71e0cf76ad3447e6789eee9e28b86a5086b90e9d838d5b6262a49c2",
+      "size": 5418448
     },
     {
       "loader": "fabric",
@@ -103,8 +103,8 @@
           "version": "2.1.1"
         }
       ],
-      "sha256": "110ffec422b5bd5f1ee0c1edc1245d979bf747b655a006128da3242592b71c2b",
-      "size": 5934798
+      "sha256": "448c6166e914e1ccc1425e7762148be4ca2f909906f296559ce7e12bd5bf4c99",
+      "size": 5511973
     },
     {
       "loader": "fabric",
@@ -127,8 +127,8 @@
           "version": "3.0.1"
         }
       ],
-      "sha256": "7f01d74204f70379e042806dbcc9f48efe99954545030441dec037d471677217",
-      "size": 6031887
+      "sha256": "8be4397ff2a4373c96837105d94338fa8ce5e89ff9c1cbb7e415d69339b3da92",
+      "size": 5621104
     },
     {
       "loader": "fabric",
@@ -151,8 +151,8 @@
           "version": "3.0.3"
         }
       ],
-      "sha256": "a4f1183703e8c31c95ba94d9229946343d6cf5d1e204a8ab9198a0bc1f301ef6",
-      "size": 6033504
+      "sha256": "3db3b0702116c94187df1eff27f606478d85e7804abdb61f1d9af3f87a4484a7",
+      "size": 5622723
     },
     {
       "loader": "fabric",
@@ -175,8 +175,8 @@
           "version": "4.0.0"
         }
       ],
-      "sha256": "b39e6fbb90c576faafee11c8fda79127b16843b7a91df25ed56bdeeb46217b7a",
-      "size": 5991333
+      "sha256": "4d92ef8cf8331f359280217d5c67d7c1082b963b35529e45c1976cb36f1c1c90",
+      "size": 5580591
     },
     {
       "loader": "fabric",
@@ -199,8 +199,8 @@
           "version": "4.1.2"
         }
       ],
-      "sha256": "afa40e3bd2964b31bbd581cbfccc1f03184524397bf53aa54dd6a3eafcba3ba9",
-      "size": 6045660
+      "sha256": "2a488295288edec9bdd4b11633a34042e47b942ce00841579c3cc092a6dbd6b0",
+      "size": 5634919
     },
     {
       "loader": "fabric",
@@ -228,8 +228,8 @@
           "version": "1.1.12"
         }
       ],
-      "sha256": "469ca5d1b23f04f43c2299b88caa18b7fbf758b3544bae7e7bfa19a40d6e176a",
-      "size": 6302367
+      "sha256": "7de1ff2b55ed93d4173ec40b71d6c9ba81838bc4376e14323dd131dd6365b95f",
+      "size": 5891588
     },
     {
       "loader": "fabric",
@@ -257,8 +257,8 @@
           "version": "1.4.0+1.19.2"
         }
       ],
-      "sha256": "d6a7232c4b3ff633ea6c6c50fb549a077ac3397917820701c4069df58e674416",
-      "size": 6443156
+      "sha256": "411ed24675fda2598f566f40a7290034dc8d3dd576e2817e2ef65ac7d4b84a92",
+      "size": 6032360
     },
     {
       "loader": "fabric",
@@ -291,8 +291,8 @@
           "version": "2.1.4"
         }
       ],
-      "sha256": "94be816ce8c0681eedc69451cbd808ee36c850d8b2212b046b2469115233bb52",
-      "size": 6851824
+      "sha256": "6bec990207788195d073fb053e3c2302525a7f2736d86b68428c6a31b69bec90",
+      "size": 6440706
     },
     {
       "loader": "fabric",
@@ -325,8 +325,8 @@
           "version": "2.1.4"
         }
       ],
-      "sha256": "6c480beb618a835dc72dd56299f5e1ba61e5670e3837ed77639a764a4a0d648d",
-      "size": 6965844
+      "sha256": "8bed695943ffc7032e67eb74b3da3fd7dc29bfceb6108d0ec5e3b3f91f7fbade",
+      "size": 6554677
     },
     {
       "loader": "fabric",
@@ -359,8 +359,8 @@
           "version": "2.1.4"
         }
       ],
-      "sha256": "b8f5162726d6e37b5401d57fcb25a59f72b8d3696ef38fc0d8f089fd9e7e1cc4",
-      "size": 6764009
+      "sha256": "049d7fd75188ff59ca747e14881078f8c47f33141a69aee8684a8708dca00d51",
+      "size": 6352795
     },
     {
       "loader": "fabric",
@@ -393,8 +393,8 @@
           "version": "2.1.4"
         }
       ],
-      "sha256": "be91e63dd382bf31396400b317ba87ee83eb6999a3a69325034f607ce69e41f2",
-      "size": 6950933
+      "sha256": "b7568a2745e8dd59166999f6a27001cc8d1db8f5af681122bf28314e1db42add",
+      "size": 6540100
     },
     {
       "loader": "fabric",
@@ -432,8 +432,8 @@
           "version": "2.4.1"
         }
       ],
-      "sha256": "30acefbacaa32d4882431a6961539dacf28d42f8508f87625a37323299a988c0",
-      "size": 7492343
+      "sha256": "0a55bfdf2598ce5a34efa5ff126d2eddfe4707d8ec4ad64f9d8326b4eba62f30",
+      "size": 7081468
     },
     {
       "loader": "fabric",
@@ -471,8 +471,8 @@
           "version": "2.4.1"
         }
       ],
-      "sha256": "3a09c2f44bef8ad108423e89520da26cc47b9d6d997af5f0dc5a1041a1edf759",
-      "size": 7338517
+      "sha256": "bcb7e188733f32773afa87c91c3ffcf513140763029e5bfa854691f9f3d10127",
+      "size": 6927458
     },
     {
       "loader": "fabric",
@@ -505,8 +505,8 @@
           "version": "2.4.1"
         }
       ],
-      "sha256": "e9e502a1b68a1ccbf06f200e04b95b2e07a0d1bed6fe8a2accbfe6cca553c17d",
-      "size": 7314963
+      "sha256": "d3ac32c77b6525ff64563317de85453f0fbf4d54ea0c7026e7ce9834d0e1a0d7",
+      "size": 6903575
     },
     {
       "loader": "fabric",
@@ -544,8 +544,8 @@
           "version": "2.4.1"
         }
       ],
-      "sha256": "ab7546c1b5b6186e6dc21486f77a0a6da323b03f67c8357a0a531bda1ac1dad2",
-      "size": 7277957
+      "sha256": "226abe4215ff31767ccb24996f65ad684ab08af3ce7200c753de0947d93b0803",
+      "size": 6866569
     },
     {
       "loader": "fabric",
@@ -583,8 +583,8 @@
           "version": "2.4.1"
         }
       ],
-      "sha256": "9b2a9715abec7cedb9c766e59188a6d2fda5bf9fb811cdaa0a99a70a14c0bf05",
-      "size": 7122885
+      "sha256": "2cd7a576e68245399c086a848958e622a55c7e5fbb6d924d22765ca76dec2802",
+      "size": 6719651
     },
     {
       "loader": "fabric",
@@ -622,8 +622,8 @@
           "version": "2.4.1"
         }
       ],
-      "sha256": "eff9eb48a92ad97d9d669af7dbb46b6bdd6f2abb00cc4eb14b807ba5c033592e",
-      "size": 7135572
+      "sha256": "3f4740bf8a1b3c4b6207283ac335f645afdc8fb8767fb86a3db2c7857b94037f",
+      "size": 6732337
     },
     {
       "loader": "fabric",
@@ -661,8 +661,8 @@
           "version": "2.1.4"
         }
       ],
-      "sha256": "5ccb8fcbfc02ddee10af97a672cbca4c8ff2f4617265bf2ceb3cd90307502c4d",
-      "size": 7091782
+      "sha256": "ef5e1ee455d3be6ef60e9d1bdf8328139407b1c86cc46a2a5de4f94bda5bf181",
+      "size": 6688542
     },
     {
       "loader": "fabric",
@@ -700,8 +700,8 @@
           "version": "2.4.1"
         }
       ],
-      "sha256": "112bf662dbf633e6ab06a0c8f9f2c2f994e307de000cf07c3e51af960f283203",
-      "size": 7329369
+      "sha256": "e33a9fe26e399301b89e48b74fbf564c73102659cc1fb632878e42ae23246fa4",
+      "size": 6926128
     },
     {
       "loader": "fabric",
@@ -729,8 +729,8 @@
           "version": "2.4.1"
         }
       ],
-      "sha256": "a44e8bdf5f114cfddd02f8a288a5e692f7d4ece02dda215815de549934c9a479",
-      "size": 6652545
+      "sha256": "7c0dcc0198d76e9590bff932af0313e59faf02ed681b4d56ef6c399c4af7c7ed",
+      "size": 6249515
     },
     {
       "loader": "fabric",
@@ -763,8 +763,8 @@
           "version": "2.4.1"
         }
       ],
-      "sha256": "b4907619aba502260dff025437859f9666f7d9eb68652dfdac476f6a2188f3e3",
-      "size": 6745490
+      "sha256": "4f33bb08342124af7d83ea93ace7f21b6f642c6e6552836d70ca068dba8f4ae2",
+      "size": 6342462
     },
     {
       "loader": "fabric",
@@ -802,8 +802,8 @@
           "version": "2.4.1"
         }
       ],
-      "sha256": "6aef346596beec00c9148d86bf551779d2958b627c34dada2b1c9b4392544ddd",
-      "size": 7276724
+      "sha256": "f05d04e73fdaf29c86a26bd8dab4d9cf05315b2a9e1c2e1aea8d8697e2750998",
+      "size": 6873694
     },
     {
       "loader": "fabric",
@@ -836,8 +836,8 @@
           "version": "2.4.1"
         }
       ],
-      "sha256": "9b293acd1a0df5023b0e2d2dadc31c5c428344c135ab3b544acea9d2b7a4154e",
-      "size": 6760719
+      "sha256": "94f6dd30b97ae6441b966e39df1c9849efac581328e76e22bce1249d5650c2fb",
+      "size": 6357506
     },
     {
       "loader": "fabric",
@@ -870,8 +870,8 @@
           "version": "2.4.1"
         }
       ],
-      "sha256": "db80a93269bbe874421aa1c86ebfab5cc4cc14b1f4ecc723b547cd6d1d8403a8",
-      "size": 6737006
+      "sha256": "060fc04e99d372503bedbe30671c7e45eaccfde7c1c32b072947e2a85ca09780",
+      "size": 16907935
     },
     {
       "loader": "fabric",
@@ -904,8 +904,8 @@
           "version": "2.4.1"
         }
       ],
-      "sha256": "c61e5904297f1420c97a0416868b3495c0ab0ac62f8cb170ce97f98590aacf1f",
-      "size": 6737008
+      "sha256": "3e455b23d3678f5d836d2358983570f6f9856f0db6180023ade05cb59b3c58c2",
+      "size": 16907944
     },
     {
       "loader": "fabric",
@@ -938,8 +938,8 @@
           "version": "2.4.1"
         }
       ],
-      "sha256": "9626471270e712e0cc63b93474fefb552dd99c16837255f51dd12a2caf04448d",
-      "size": 6883594
+      "sha256": "32729dd37a45431505af01772fe44a3a6cd75511204e09237d6eea5e6a8e054f",
+      "size": 17054531
     },
     {
       "loader": "fabric",
@@ -972,8 +972,8 @@
           "version": "2.3.3"
         }
       ],
-      "sha256": "09498691c51a3b4cfcd3954862745423cd54c55f654338f8f5e5b7ab770b9595",
-      "size": 6872275
+      "sha256": "c4310d7e8cb81c94555aa9e72edfcf9bc41878fee8ed3d1ecb16451f7996e184",
+      "size": 17041816
     },
     {
       "loader": "fabric",
@@ -1006,8 +1006,8 @@
           "version": "2.4.1"
         }
       ],
-      "sha256": "d13ad605f18d6019dac5e4e7b8ac6fb98e33ed0565e11f85a409b46c5b284325",
-      "size": 6885246
+      "sha256": "56f085a76c6fa2cd9700c957124dcaf7adb79ece223df48098add744d772ffe0",
+      "size": 17054788
     },
     {
       "loader": "fabric",
@@ -1040,8 +1040,8 @@
           "version": "2.4.1"
         }
       ],
-      "sha256": "adb712695dd548909b7a4170db462ba854632e5adbff258586204934202efb88",
-      "size": 6928548
+      "sha256": "f361992f107f3018b69057974229ded476cbfbfca1274a2ee1745aeed8dc0fc6",
+      "size": 17102038
     },
     {
       "loader": "fabric",
@@ -1074,8 +1074,8 @@
           "version": "2.4.1"
         }
       ],
-      "sha256": "96e791da51999b6b7f6d9ea64deef50287dc03e08adc4a0e367a47679cc65400",
-      "size": 6735944
+      "sha256": "72bcc35577a6db4070aba7c91ff34d10083aca4d459f8484e789f2632b01546d",
+      "size": 20875224
     },
     {
       "loader": "fabric",
@@ -1108,8 +1108,8 @@
           "version": "2.4.1"
         }
       ],
-      "sha256": "79d660c2cb72f85c8d727afeaf643157111b3b49b9f539fec68707493172aa9e",
-      "size": 6735947
+      "sha256": "d019e7d7250ab2eb16e5ae49b1fbcd948fc8da722a5c4a907621c63faf9ee7ef",
+      "size": 20875227
     },
     {
       "loader": "fabric",
@@ -1142,8 +1142,8 @@
           "version": "2.4.1"
         }
       ],
-      "sha256": "f6c156656687a9e7e346972d1ac7b6895855439f18074083bc71443bfa04c8b4",
-      "size": 6735949
+      "sha256": "db18c4e9d4166656397116b38f89fa21c7101a3f7fb4ac074e78e40f490161ec",
+      "size": 20875385
     },
     {
       "loader": "fabric",
@@ -1176,8 +1176,8 @@
           "version": "2.4.1"
         }
       ],
-      "sha256": "f78ff5d8e6cb6ebc2dbe5833b8b5e5e250f4cf7d0795e8053c3d8bd9f9a90970",
-      "size": 6532100
+      "sha256": "8d14293769dd47af8edfe9d89a0cb3e966eea0f1f44b6cb868daf728aa3e1baa",
+      "size": 6073920
     },
     {
       "loader": "fabric",
@@ -1210,8 +1210,76 @@
           "version": "2.4.1"
         }
       ],
-      "sha256": "85287eb14ae75fb5dd16082ae0a4a5f942c8ab45054732e5e51f5c4010e19ad1",
-      "size": 6525726
+      "sha256": "0b4a086f777c43b6d14545212f04e4dfbfad9ca6a57a5edcd878aa65acb0d92b",
+      "size": 6067975
+    },
+    {
+      "loader": "fabric",
+      "minecraft": [
+        "26.4"
+      ],
+      "file": "trsclient-fabric-26.4.jar",
+      "requires": [
+        "fabric-api"
+      ],
+      "bundled": [
+        {
+          "id": "lithium",
+          "name": "Lithium",
+          "version": "0.27.1+mc26.4"
+        },
+        {
+          "id": "ferritecore",
+          "name": "FerriteCore",
+          "version": "9.0.0"
+        },
+        {
+          "id": "immediatelyfast",
+          "name": "ImmediatelyFast",
+          "version": "1.18.1+26.4.1"
+        },
+        {
+          "id": "badoptimizations",
+          "name": "BadOptimizations",
+          "version": "3.0.3"
+        }
+      ],
+      "sha256": "05356c3c3f3ca0ca3beb258d901f769d97425d932ffab0e0f396ef41e441eb12",
+      "size": 6100115
+    },
+    {
+      "loader": "fabric",
+      "minecraft": [
+        "26.4.1"
+      ],
+      "file": "trsclient-fabric-26.4.1.jar",
+      "requires": [
+        "fabric-api"
+      ],
+      "bundled": [
+        {
+          "id": "lithium",
+          "name": "Lithium",
+          "version": "0.27.1+mc26.4"
+        },
+        {
+          "id": "ferritecore",
+          "name": "FerriteCore",
+          "version": "9.0.0"
+        },
+        {
+          "id": "immediatelyfast",
+          "name": "ImmediatelyFast",
+          "version": "1.18.1+26.4.1"
+        },
+        {
+          "id": "badoptimizations",
+          "name": "BadOptimizations",
+          "version": "3.0.2"
+        }
+      ],
+      "sha256": "cd9e32999ee1b41b55a580484349dcf534f65f62b17bc281c3de37dbdc8e7372",
+      "size": 6099566
     },
     {
       "loader": "forge",
@@ -1221,8 +1289,8 @@
       "file": "trsclient-forge-1.13.2.jar",
       "requires": [],
       "forge": "1.13.2-25.0.223",
-      "sha256": "1cc0f847c9784f3399fba81d39b85180a9913d84ae359ab2d0c42ac451316d2d",
-      "size": 4819241
+      "sha256": "0147947e7d83b9a3788572023754b845e854b946d872d807b688c468075a6deb",
+      "size": 4819342
     },
     {
       "loader": "forge",
@@ -1232,8 +1300,8 @@
       "file": "trsclient-forge-1.14.4.jar",
       "requires": [],
       "forge": "1.14.4-28.2.26",
-      "sha256": "ba5feecb869768e3923f507de302cf4a22fbf4d1bf6f747a44088732da06d760",
-      "size": 5144622
+      "sha256": "4134cfacfea843de35af6cd8ccf5721763fb0a53c47f9961891d4b5cba60e7e2",
+      "size": 5144722
     },
     {
       "loader": "forge",
@@ -1243,8 +1311,8 @@
       "file": "trsclient-forge-1.15.2.jar",
       "requires": [],
       "forge": "1.15.2-31.2.57",
-      "sha256": "474fedccba0a713d37b1a9f2c1306864dcbf2d21910aa69d7fef0b3066133449",
-      "size": 5251811
+      "sha256": "4980e9ed9ec5ba3abf9ea7a3d4f0b078f2ddb6ddd1d6aab8bd95253db3781645",
+      "size": 5251912
     },
     {
       "loader": "forge",
@@ -1254,8 +1322,8 @@
       "file": "trsclient-forge-1.16.2.jar",
       "requires": [],
       "forge": "1.16.2-33.0.61",
-      "sha256": "73c6337788e141939eda713e60b625f90c23691b054193104adf1c9ce304b1c8",
-      "size": 5269647
+      "sha256": "adc4e4b1b1b6348c2cdf6005c966a1979fd7dae0f62fcadeb9be38840906912b",
+      "size": 5269748
     },
     {
       "loader": "forge",
@@ -1265,8 +1333,8 @@
       "file": "trsclient-forge-1.16.4.jar",
       "requires": [],
       "forge": "1.16.4-35.1.4",
-      "sha256": "4a7088fa1b91012f677d18eb1a1b96ebf1220ffdb1e18da5a8f1dad5110791f7",
-      "size": 5270639
+      "sha256": "d1247957918fbb6ffc1b6dfad7b19fde5ce0cc004a0cba07c960e86964c6d117",
+      "size": 5270739
     },
     {
       "loader": "forge",
@@ -1276,8 +1344,8 @@
       "file": "trsclient-forge-1.16.5.jar",
       "requires": [],
       "forge": "1.16.5-36.2.34",
-      "sha256": "3882a1b8e7a1381b3fb65e2371e99ad383c20f12e7560852d9836d488fdb0945",
-      "size": 5270639
+      "sha256": "de9fb6816e6b2ea3d60020e2f5e6a35d64c58a889c05b7cfebcdfdf6806130c1",
+      "size": 5270739
     },
     {
       "loader": "forge",
@@ -1287,8 +1355,8 @@
       "file": "trsclient-forge-1.17.1.jar",
       "requires": [],
       "forge": "1.17.1-37.1.1",
-      "sha256": "52c4d6f19f10970d7e937d9fdafdb7069373b4892920c00bd169844f9e7e87d0",
-      "size": 5298561
+      "sha256": "a04912a990dd3190d9110f1d92e87a3eaf1aca0cd3b5a171ffdb91b5e13ce2f8",
+      "size": 5298662
     },
     {
       "loader": "forge",
@@ -1298,8 +1366,8 @@
       "file": "trsclient-forge-1.18.jar",
       "requires": [],
       "forge": "1.18-38.0.17",
-      "sha256": "1e36e55a178efffdf23abbd57ba76ba4c728d0a32c22280ab7d941b162f9c5f8",
-      "size": 5299072
+      "sha256": "e609f75573b3771c5e769dcc7b0d9b83887dd5dce163b47fb5c62bae0991185b",
+      "size": 5299173
     },
     {
       "loader": "forge",
@@ -1309,8 +1377,8 @@
       "file": "trsclient-forge-1.18.1.jar",
       "requires": [],
       "forge": "1.18.1-39.1.0",
-      "sha256": "2ead26db81071b6d7ffab806dee1dc4701d3cf76230011c4822cbdfe1858e29c",
-      "size": 5299074
+      "sha256": "4b40d6e8287fec5899449f53c8f1b0dd3e81064970ad7081806f5ecb11ba947a",
+      "size": 5299174
     },
     {
       "loader": "forge",
@@ -1320,8 +1388,8 @@
       "file": "trsclient-forge-1.18.2.jar",
       "requires": [],
       "forge": "1.18.2-40.3.0",
-      "sha256": "2dcdade939cc4cd92e6c751bc18f98901f253a5fd9724daed9fe470acc279750",
-      "size": 5299523
+      "sha256": "28940328cbc93138bc1ff6868ad165dcbb17d83bc5efef04a1b611322e7b0e48",
+      "size": 5299623
     },
     {
       "loader": "forge",
@@ -1331,8 +1399,8 @@
       "file": "trsclient-forge-1.19.jar",
       "requires": [],
       "forge": "1.19-41.1.0",
-      "sha256": "17d86e3a66c8a18d28f193b9851301497fca688e489e4e65945ae0a38b956c5a",
-      "size": 5300039
+      "sha256": "4713b498d292c46d75668ccf984c5ab3fc0a25577cbb0c0574d7240e74065627",
+      "size": 5300139
     },
     {
       "loader": "forge",
@@ -1342,8 +1410,8 @@
       "file": "trsclient-forge-1.19.1.jar",
       "requires": [],
       "forge": "1.19.1-42.0.9",
-      "sha256": "9bb1fe87f8de677495aee4d11354df83604ef7a69e567f60da602fda1f593aa1",
-      "size": 5301472
+      "sha256": "abcd550bf45f840b3adadcb2d604e64ab27c335a6aaec3073187f5779378cd64",
+      "size": 5301572
     },
     {
       "loader": "forge",
@@ -1353,8 +1421,8 @@
       "file": "trsclient-forge-1.19.2.jar",
       "requires": [],
       "forge": "1.19.2-43.5.0",
-      "sha256": "98c12858e33b2708b61ee5512cd880fdf7e8445b486ec408e8497ec1f27c5dd1",
-      "size": 5301716
+      "sha256": "5141ae7ab6e178aab05a298c9a1d6afad4c8e6d55fd3f064d1df9a4ef79e12a7",
+      "size": 5301816
     },
     {
       "loader": "forge",
@@ -1364,8 +1432,8 @@
       "file": "trsclient-forge-1.19.3.jar",
       "requires": [],
       "forge": "1.19.3-44.1.0",
-      "sha256": "a388b684fe3c2e84fb21ea01f446775b8a995980b099fc92cf7ae6193038b47f",
-      "size": 5301660
+      "sha256": "f51893937d407845bf29342cc555e210c5828522c0e99416c3e49b3f6db1250b",
+      "size": 5301760
     },
     {
       "loader": "forge",
@@ -1375,8 +1443,8 @@
       "file": "trsclient-forge-1.19.4.jar",
       "requires": [],
       "forge": "1.19.4-45.4.0",
-      "sha256": "d58ee30c7683825bfafbac23545eba0396e953c04f1567c4ac4ceeccdacd4cad",
-      "size": 5300067
+      "sha256": "5e40a4d85c7861875e12e4246051d9a2ba85bcd577250d9028d978e75c9e60cd",
+      "size": 5300167
     },
     {
       "loader": "forge",
@@ -1386,8 +1454,8 @@
       "file": "trsclient-forge-1.20.jar",
       "requires": [],
       "forge": "1.20-46.0.14",
-      "sha256": "6427f0b3dc79f8c5f4b29b4eacc090c2d0c9b067a5f340a3b3befb94b28b9d76",
-      "size": 5242129
+      "sha256": "2fc449d29829983482411f75061eb0ec0b676f48fe0de14827d6299c7f81752d",
+      "size": 5245592
     },
     {
       "loader": "forge",
@@ -1397,8 +1465,8 @@
       "file": "trsclient-forge-1.20.1.jar",
       "requires": [],
       "forge": "1.20.1-47.4.10",
-      "sha256": "60e8304ffc3808932bbbddc9342943bc2e8b5153361641f42ff929c6c9abd270",
-      "size": 5242184
+      "sha256": "0054fe39e08e01361df551e9f078e4b13900cb5873818a14109e900685a693b1",
+      "size": 5245647
     },
     {
       "loader": "forge",
@@ -1408,8 +1476,8 @@
       "file": "trsclient-forge-1.20.2.jar",
       "requires": [],
       "forge": "1.20.2-48.1.0",
-      "sha256": "7d9cd4449fca2f400d6c27f3bb48022af5439dc7230ddbe6e0bee037ecb9bb1c",
-      "size": 5243484
+      "sha256": "00451c03f74d08524aaebb7c09059f651a70258df1ccc7a60046ab3211f05aa3",
+      "size": 5246949
     },
     {
       "loader": "forge",
@@ -1419,8 +1487,8 @@
       "file": "trsclient-forge-1.20.3.jar",
       "requires": [],
       "forge": "1.20.3-49.0.2",
-      "sha256": "6c5eb08badf3f9938f93d92ebe10903fbb336a297e3f9ce7c50e260bba030af6",
-      "size": 5246123
+      "sha256": "30d7a0b9f44957f467a8c1405f88d6bafe5d20837e0151ee7b29468a60208a1b",
+      "size": 5249576
     },
     {
       "loader": "forge",
@@ -1430,8 +1498,8 @@
       "file": "trsclient-forge-1.20.4.jar",
       "requires": [],
       "forge": "1.20.4-49.2.0",
-      "sha256": "989bc526b5f7a564eab19efea3b8761c453adb0f56e21d8d25d033b29d8fab7c",
-      "size": 5246122
+      "sha256": "f42e8e9101231f07978372976a29a6371f5e6c609d7f4ebd14c0392e1e88f143",
+      "size": 5249575
     },
     {
       "loader": "forge",
@@ -1441,8 +1509,8 @@
       "file": "trsclient-forge-1.20.6.jar",
       "requires": [],
       "forge": "1.20.6-50.2.0",
-      "sha256": "074969b3d912c6f7402ff34cb243c05ad2d48d4801a2710242badefaa39e298d",
-      "size": 5214811
+      "sha256": "fcd0954fead5c70512d6ad048ca72561ef76aeb785ded9fdef4a5eea5942e93c",
+      "size": 5218117
     },
     {
       "loader": "forge",
@@ -1452,8 +1520,8 @@
       "file": "trsclient-forge-1.21.jar",
       "requires": [],
       "forge": "1.21-51.0.33",
-      "sha256": "b4720c71079fadc6cd5dc9dbe8d4d042dd2835db15a7a480483ba2f8c36899e7",
-      "size": 5214720
+      "sha256": "9866a8a3bc0f4703e47c10629ab5d62d98a343bedd62bb800b9042d8c547da9b",
+      "size": 5218029
     },
     {
       "loader": "forge",
@@ -1463,8 +1531,8 @@
       "file": "trsclient-forge-1.21.1.jar",
       "requires": [],
       "forge": "1.21.1-52.1.0",
-      "sha256": "1efb0d80fbbc53e86978899d75d8f79df3a57db448d9a879c489edc5729acf60",
-      "size": 5214724
+      "sha256": "f5bb29a293818d093c8db1224643018c4c4be84e4738e56166efe4998f7ec814",
+      "size": 5218033
     },
     {
       "loader": "forge",
@@ -1474,8 +1542,8 @@
       "file": "trsclient-forge-1.21.3.jar",
       "requires": [],
       "forge": "1.21.3-53.1.0",
-      "sha256": "38026052c74febdabe1916aea472442335624ed3ba4fdcc47a6af32d791861ca",
-      "size": 5214642
+      "sha256": "e7be0afe862876cf718d16a3a567e2f192c0e52b921f0ad7d44db14c6d942e5f",
+      "size": 5217936
     },
     {
       "loader": "forge",
@@ -1485,8 +1553,8 @@
       "file": "trsclient-forge-1.21.4.jar",
       "requires": [],
       "forge": "1.21.4-54.1.14",
-      "sha256": "7a0e199a99296421809b8cde7df437bf6c23bf280b05e46b7483b39968d24966",
-      "size": 5214620
+      "sha256": "192dcbfa9aae857e5115aba60762fe2e88f419e1c789a2eee15ce52d668befcf",
+      "size": 5217922
     },
     {
       "loader": "forge",
@@ -1496,8 +1564,8 @@
       "file": "trsclient-forge-1.21.5.jar",
       "requires": [],
       "forge": "1.21.5-55.1.0",
-      "sha256": "4b69c376938140a0face4f7910dd436e7cac7779ee3c96f6a1678284fc1226d3",
-      "size": 5216087
+      "sha256": "e3aed16e637bb841ca7062d7a74275e4de0bd51f602268c7d0d4555ca4e9e227",
+      "size": 5219381
     },
     {
       "loader": "forge",
@@ -1507,8 +1575,8 @@
       "file": "trsclient-forge-1.21.6.jar",
       "requires": [],
       "forge": "1.21.6-56.0.9",
-      "sha256": "866fe587025098132f644b15f984aadc2f8c79dafe03949c56332ddf2bf698fa",
-      "size": 5216732
+      "sha256": "253b356c755c6e1078bedcdd8e53972ea25bb3c4283b06020eb832b19e7c0e02",
+      "size": 5220026
     },
     {
       "loader": "forge",
@@ -1518,8 +1586,8 @@
       "file": "trsclient-forge-1.21.7.jar",
       "requires": [],
       "forge": "1.21.7-57.0.3",
-      "sha256": "0b3d1da8137687a220cf139806faa8a3069c984a459ec04a0d654b2dd1956c33",
-      "size": 5216732
+      "sha256": "835788e1a2913e427da6ab9b301f6dd392214cce1c892f50711566c4acd551b9",
+      "size": 5220026
     },
     {
       "loader": "forge",
@@ -1529,8 +1597,8 @@
       "file": "trsclient-forge-1.21.8.jar",
       "requires": [],
       "forge": "1.21.8-58.1.0",
-      "sha256": "c423a44539360c62ba837c78aba25a7c41b16ae8b14a8ff3f56972cb3a1fe3f0",
-      "size": 5216732
+      "sha256": "8f747ba1e55ecaf96beaa6a7c30c5ba628bebaee89bfb3b2a3b8ae97dcd22b1f",
+      "size": 5220026
     },
     {
       "loader": "forge",
@@ -1540,8 +1608,8 @@
       "file": "trsclient-forge-1.21.9.jar",
       "requires": [],
       "forge": "1.21.9-59.0.5",
-      "sha256": "7dd701572c37d4045eec86e9d7f880a64bb62b384b37728520af50845149ca13",
-      "size": 5217538
+      "sha256": "cc4a78fd626b5f937f8a74271c2c82044d17d31d0010d65b651f383e27df8ac7",
+      "size": 5220872
     },
     {
       "loader": "forge",
@@ -1551,8 +1619,8 @@
       "file": "trsclient-forge-1.21.10.jar",
       "requires": [],
       "forge": "1.21.10-60.1.0",
-      "sha256": "37ed8f24e9ea08f8eb56ed5d6679b23d33b8718d022cba4482da022c00e59709",
-      "size": 5217539
+      "sha256": "4e7aecf93d562612eab3b23fa2b4fe350b8a25c88541bd34d19fc4a0b236b64c",
+      "size": 5220873
     },
     {
       "loader": "forge",
@@ -1562,8 +1630,8 @@
       "file": "trsclient-forge-1.21.11.jar",
       "requires": [],
       "forge": "1.21.11-61.2.0",
-      "sha256": "51ed97ea3f4cc35dc0efe264f61fbb34adc805754934f3db749aa9c4b42acc92",
-      "size": 5218237
+      "sha256": "139922a0ad6df7732c3618679e90be4d0bb9f439d22007c63d17f5bbf1fade42",
+      "size": 5221577
     },
     {
       "loader": "forge",
@@ -1573,8 +1641,8 @@
       "file": "trsclient-forge-26.1.jar",
       "requires": [],
       "forge": "26.1-62.0.9",
-      "sha256": "d815b823fcf833010b4ebf75704758e253f511a8dee85e6d903d23a32b4d13e8",
-      "size": 5255465
+      "sha256": "0c4688648a22340e00b02651551ee5a64bc7db11f5e46be2d45517609986a9db",
+      "size": 5258817
     },
     {
       "loader": "forge",
@@ -1584,8 +1652,8 @@
       "file": "trsclient-forge-26.1.1.jar",
       "requires": [],
       "forge": "26.1.1-63.0.2",
-      "sha256": "9772700c16c9e9854d88825fba2c4317dec9c7928f57f0d64b24f75aae1213cf",
-      "size": 5255468
+      "sha256": "999de0b15a2a7c9337d97533e31e91486bb23aedde4750420b8b7e36a472ee39",
+      "size": 5258819
     },
     {
       "loader": "forge",
@@ -1595,8 +1663,8 @@
       "file": "trsclient-forge-26.1.2.jar",
       "requires": [],
       "forge": "26.1.2-64.1.0",
-      "sha256": "612f0fe8f8c8570f12e80edb7b462353dfa5fa48d1af956424bf250a4242d6be",
-      "size": 5255470
+      "sha256": "9080acf990b515cd46f3f19ac720540be82dc0dad265e4aff8c7503524790487",
+      "size": 5258821
     },
     {
       "loader": "forge",
@@ -1606,8 +1674,8 @@
       "file": "trsclient-forge-26.2.jar",
       "requires": [],
       "forge": "26.2-65.1.0",
-      "sha256": "6ced1d85fc9ea98b4b6ab339cb247d72b063d7344861d7199f75bacb47e98303",
-      "size": 5256658
+      "sha256": "f761d510e2555e65abf9c2c575196a650c3f9a1c8903932de556fff53b11e852",
+      "size": 5260008
     },
     {
       "loader": "forge",
@@ -1617,8 +1685,30 @@
       "file": "trsclient-forge-26.3.jar",
       "requires": [],
       "forge": "26.3-66.0.2",
-      "sha256": "d908675440031faa23668916b68904b0bf41ff1497fb9fdcc60b13221da00c92",
-      "size": 5253505
+      "sha256": "3ae9157316df16d07663194871e8a6d2a24f87ce8e6e00c0881833ac8986c0b4",
+      "size": 5256900
+    },
+    {
+      "loader": "forge",
+      "minecraft": [
+        "26.4"
+      ],
+      "file": "trsclient-forge-26.4.jar",
+      "requires": [],
+      "forge": "26.4-67.0.8",
+      "sha256": "6d6f783b2ddca986f881cd2613d4721097309fa88e6357ceb74a38f547866715",
+      "size": 5257693
+    },
+    {
+      "loader": "forge",
+      "minecraft": [
+        "26.4.1"
+      ],
+      "file": "trsclient-forge-26.4.1.jar",
+      "requires": [],
+      "forge": "26.4.1-68.0.4",
+      "sha256": "387b2ccea4b302085c161749acb01b83622530beae9caf70cd09d09bbebc0553",
+      "size": 5257695
     },
     {
       "loader": "forge",
@@ -1628,8 +1718,8 @@
       "file": "trsclient-forge-1.7.10.jar",
       "requires": [],
       "forge": "1.7.10-10.13.4.1614",
-      "sha256": "a23615b21fef2692adda30eb55261a6287b1e96d1ed4926814aba4328a5c90da",
-      "size": 4812676
+      "sha256": "1f7381eebfb37d51cf52d2659841c09641bd19692d54c19f888fb6d0ca93e3b8",
+      "size": 4812776
     },
     {
       "loader": "forge",
@@ -1639,8 +1729,8 @@
       "file": "trsclient-forge-1.8.9.jar",
       "requires": [],
       "forge": "1.8.9-11.15.1.2318",
-      "sha256": "3d7ad0e8b839b77d638f95ee879ae8f7354f4e97a4b23c1166692be73ce45f9b",
-      "size": 5373880
+      "sha256": "bc3fa2a96a52bfd73bb905bd916969432cd78906c1535e3a46d0817aa4e4ddbe",
+      "size": 5373981
     },
     {
       "loader": "forge",
@@ -1650,8 +1740,8 @@
       "file": "trsclient-forge-1.9.jar",
       "requires": [],
       "forge": "1.9-12.16.1.1887",
-      "sha256": "2f5d13804fe15ecf3c3a4a0581da128580587ce6534b9b82cb2ccca0b28c0ec0",
-      "size": 5373539
+      "sha256": "f9c495ec376821094474b4cad999f01d8b7b3f3739dbd34cd56a388e8c6ea4b6",
+      "size": 5373638
     },
     {
       "loader": "forge",
@@ -1661,8 +1751,8 @@
       "file": "trsclient-forge-1.9.4.jar",
       "requires": [],
       "forge": "1.9.4-12.17.0.2317",
-      "sha256": "f97cc7006b069736c7e8487032df494d81d15a7c77524d2f6734e26317a7fe08",
-      "size": 5373542
+      "sha256": "25e822cb1190462859f41c3fcafc013510c9ba21856f6544f6eb509d5f992807",
+      "size": 5373643
     },
     {
       "loader": "forge",
@@ -1673,8 +1763,8 @@
       "file": "trsclient-forge-1.10.2.jar",
       "requires": [],
       "forge": "1.10.2-12.18.3.2511",
-      "sha256": "3f94819fbd051f6f22828c6e2640c75bfb51d4edc8e4697fe5e28980fb677d7a",
-      "size": 5378138
+      "sha256": "76e76aa82254f5913538d8f0846f6feff55f4ab0f3485c6b3a64386656399e9d",
+      "size": 5378239
     },
     {
       "loader": "forge",
@@ -1685,8 +1775,8 @@
       "file": "trsclient-forge-1.11.2.jar",
       "requires": [],
       "forge": "1.11.2-13.20.1.2588",
-      "sha256": "da5a940b54ec03157de2c478860c7e5a2a6daa22d0e0ff61592093ce8fbc1614",
-      "size": 5378880
+      "sha256": "895d6e1b1717c0010fcfa0d287f256541d31ebad77c137811816a2c33fdd3b70",
+      "size": 5378981
     },
     {
       "loader": "forge",
@@ -1698,8 +1788,8 @@
       "file": "trsclient-forge-1.12.2.jar",
       "requires": [],
       "forge": "1.12.2-14.23.5.2859",
-      "sha256": "87b9db75af2a5c89ef14504952065643092297a0f8b05a824c4134dc3c4fecf9",
-      "size": 5379090
+      "sha256": "562c7b643b708b5de006570c76b24f096c5b691401af8309aaf3cf78ed797c7d",
+      "size": 5379190
     },
     {
       "loader": "neoforge",
@@ -1709,8 +1799,8 @@
       "file": "trsclient-neoforge-1.20.2.jar",
       "requires": [],
       "neoforge": "20.2.93",
-      "sha256": "39a2d849dd553d955e9580f902eae0b3f53e6c3db7ef08edb61b456da8bbb038",
-      "size": 5212719
+      "sha256": "fdae669139ea6ed0c9a05334eb2fa19f4c9363d1e5b8943240ccd640678cba4e",
+      "size": 5216020
     },
     {
       "loader": "neoforge",
@@ -1720,8 +1810,8 @@
       "file": "trsclient-neoforge-1.20.3.jar",
       "requires": [],
       "neoforge": "20.3.8-beta",
-      "sha256": "48d83220a93812474c3d78079fdab45f927934183247e9915459a605e2201e11",
-      "size": 5215113
+      "sha256": "8dbde464df1b26dbe870cebbba7c041ea24bbcc371d09f6b063ddb237617c41d",
+      "size": 5218410
     },
     {
       "loader": "neoforge",
@@ -1731,8 +1821,8 @@
       "file": "trsclient-neoforge-1.20.4.jar",
       "requires": [],
       "neoforge": "20.4.251",
-      "sha256": "ac41848aed3727930801ccb780092c216a55614310861130b5d37fc43aa27e9a",
-      "size": 5215106
+      "sha256": "b5560afb31c367e60f620d3ea728c04091493f5d3ed5dd078362a4c531bcd8e5",
+      "size": 5218403
     },
     {
       "loader": "neoforge",
@@ -1742,8 +1832,8 @@
       "file": "trsclient-neoforge-1.20.5.jar",
       "requires": [],
       "neoforge": "20.5.21-beta",
-      "sha256": "1dc58f32ca89bceec79ab9846ec5f99a0f7cb3f9f14f8016737c77a34b749473",
-      "size": 5215621
+      "sha256": "026a851da22587e516ad97cfc538b23e517bfe435ad4ff3797ec79841cba2284",
+      "size": 5218920
     },
     {
       "loader": "neoforge",
@@ -1753,8 +1843,8 @@
       "file": "trsclient-neoforge-1.20.6.jar",
       "requires": [],
       "neoforge": "20.6.141",
-      "sha256": "6869441cd3ba3ee6ff55820cbb516775db4e62dbe66167eb5e4f490041651222",
-      "size": 5215623
+      "sha256": "0b4df07f68c3aa0979c0cfabc85f668cf664284d0fcdbfb04226b26f21d2238b",
+      "size": 5218922
     },
     {
       "loader": "neoforge",
@@ -1764,8 +1854,8 @@
       "file": "trsclient-neoforge-1.21.jar",
       "requires": [],
       "neoforge": "21.0.167",
-      "sha256": "c07368bb52ceed605a69f1ab2d745db07577bf02aa9510608ffe2a30a8e18d27",
-      "size": 5215520
+      "sha256": "2554f508a926be7264e459dd1a8b610b143ae05aaf8e9b43d4e33fc14c3fed19",
+      "size": 5218821
     },
     {
       "loader": "neoforge",
@@ -1775,8 +1865,8 @@
       "file": "trsclient-neoforge-1.21.1.jar",
       "requires": [],
       "neoforge": "21.1.251",
-      "sha256": "d6ceda83d33686e1506bbb5ac893d4a136e088b4f1879358933ae48724249d03",
-      "size": 5215522
+      "sha256": "d5277a6d7be39af4fc16395670e9058485746bd99a843a88d94a074a2395818f",
+      "size": 5218822
     },
     {
       "loader": "neoforge",
@@ -1786,8 +1876,8 @@
       "file": "trsclient-neoforge-1.21.2.jar",
       "requires": [],
       "neoforge": "21.2.1-beta",
-      "sha256": "181d355227b7f2577bb41017b1b80da66e5d8bd14e09c755a70c972283770907",
-      "size": 5215726
+      "sha256": "e99d5fe4f9dba7a283a2b135e66e61edbf4408cd8ff8711a051648c809d9fd95",
+      "size": 5219010
     },
     {
       "loader": "neoforge",
@@ -1797,8 +1887,8 @@
       "file": "trsclient-neoforge-1.21.3.jar",
       "requires": [],
       "neoforge": "21.3.97",
-      "sha256": "f926b23778997b632fa6db024c08e9f82976ed7e3e849da8bd59c7695ab06d9a",
-      "size": 5215727
+      "sha256": "df087fe7c39d744ba046498695986ef46307c08aec7af700f8b28733691dc1e9",
+      "size": 5219011
     },
     {
       "loader": "neoforge",
@@ -1808,8 +1898,8 @@
       "file": "trsclient-neoforge-1.21.4.jar",
       "requires": [],
       "neoforge": "21.4.157",
-      "sha256": "62cb329d6b27b346287ac0fd46562ad5286b0db9f0e8f86ac426ea2053c3588e",
-      "size": 5215601
+      "sha256": "abe32f6673b213afe92a01a560ac213302c564b54f1b9fe90c8739b944c55dc0",
+      "size": 5218893
     },
     {
       "loader": "neoforge",
@@ -1819,8 +1909,8 @@
       "file": "trsclient-neoforge-1.21.5.jar",
       "requires": [],
       "neoforge": "21.5.98",
-      "sha256": "f57bc810a8196a8e0a351a325ced77955850a5e0195444d68d104e2bc111c6d9",
-      "size": 5217035
+      "sha256": "6f93b14b0fdbe29c041ae111c598449d7a1a65e4400dd97f546b96efb98151c4",
+      "size": 5220318
     },
     {
       "loader": "neoforge",
@@ -1830,8 +1920,8 @@
       "file": "trsclient-neoforge-1.21.6.jar",
       "requires": [],
       "neoforge": "21.6.20-beta",
-      "sha256": "9578bab7c0b1c2567a1472295c3cdb96e5daddff8f8542cc428736c45ed949e2",
-      "size": 5217647
+      "sha256": "6ede052916dade2446fd6c4999ed839e1c149e5df687a73e747e965bb3375ac3",
+      "size": 5220935
     },
     {
       "loader": "neoforge",
@@ -1841,8 +1931,8 @@
       "file": "trsclient-neoforge-1.21.7.jar",
       "requires": [],
       "neoforge": "21.7.25-beta",
-      "sha256": "3d8563fa4062880b8bfe02327440d4145d0fbf7b64f53c60bf2257f3af45ca95",
-      "size": 5217647
+      "sha256": "85df2f67d3e6a4d6b23ca2f41965c58f3b3e65e7967b1ec589ea812aec9dd5fe",
+      "size": 5220935
     },
     {
       "loader": "neoforge",
@@ -1852,8 +1942,8 @@
       "file": "trsclient-neoforge-1.21.8.jar",
       "requires": [],
       "neoforge": "21.8.54",
-      "sha256": "6a1b11fbc5f06e0fc4d7e2f204487ae9c23bd57d3c052f318b3d26ea0f3ec9c3",
-      "size": 5217647
+      "sha256": "5a70a58cd5499cb07a8ff948758022dd36bf7ede7bc7b6a7a2817852d81f83fa",
+      "size": 5220935
     },
     {
       "loader": "neoforge",
@@ -1863,8 +1953,8 @@
       "file": "trsclient-neoforge-1.21.9.jar",
       "requires": [],
       "neoforge": "21.9.16-beta",
-      "sha256": "f172b9a6c0afb865995642c4550be6c1eee7767cd18696c52377209b6290ed4b",
-      "size": 5219726
+      "sha256": "09c53fb6144c33df5f20f6ee594bcf7f635dc59c6bd78b2f70c41f4403e427a6",
+      "size": 5223061
     },
     {
       "loader": "neoforge",
@@ -1874,8 +1964,8 @@
       "file": "trsclient-neoforge-1.21.10.jar",
       "requires": [],
       "neoforge": "21.10.64",
-      "sha256": "d671c67b3be5de3520883124ee21b42fc70ebf54dac17efa3d26c628148fa1e1",
-      "size": 5219726
+      "sha256": "f81b0ba876d0e2d5bcf70dc9f7fb462dfae5c4eb940e6804363d4f4dd902ceb1",
+      "size": 5223061
     },
     {
       "loader": "neoforge",
@@ -1885,8 +1975,8 @@
       "file": "trsclient-neoforge-1.21.11.jar",
       "requires": [],
       "neoforge": "21.11.45",
-      "sha256": "b56ac39401c48a534687a32ee175a5bf03fbfb5ba47e1cc99d4f9542b2d7f111",
-      "size": 5221375
+      "sha256": "8521504d857e8be4292e35bd036394e50ed490b262a52a7f41ff1fee4c17277d",
+      "size": 5224715
     },
     {
       "loader": "neoforge",
@@ -1896,8 +1986,8 @@
       "file": "trsclient-neoforge-26.1.jar",
       "requires": [],
       "neoforge": "26.1.0.19-beta",
-      "sha256": "3afa6fdecaec35b022d181ece815d2dc15402b8584c1fe35c4917707bdd8e655",
-      "size": 5258733
+      "sha256": "2ec23adfb6ebd77bb70edc728079b7cf3a54d6d7367860ce7db7be6d40956151",
+      "size": 5262087
     },
     {
       "loader": "neoforge",
@@ -1907,8 +1997,8 @@
       "file": "trsclient-neoforge-26.1.1.jar",
       "requires": [],
       "neoforge": "26.1.1.15-beta",
-      "sha256": "846645a66a36a57f2aa0695957ae18fdd9de58aa37cb36b382cb2aa0ba981b41",
-      "size": 5258736
+      "sha256": "ffe6794c218643665019dcdf465cf2cc2c24a7ba55fc0c474a81b9f5b54b9ab2",
+      "size": 5262090
     },
     {
       "loader": "neoforge",
@@ -1918,8 +2008,8 @@
       "file": "trsclient-neoforge-26.1.2.jar",
       "requires": [],
       "neoforge": "26.1.2.109",
-      "sha256": "cc9be04f114240f10f6bd6f9de2bddba5676849513918ae529d847192e57f50c",
-      "size": 5258738
+      "sha256": "4356e9324b2e5b7497da81950caac5da6f146e99a62a81dc4474bf13d9f9a7e8",
+      "size": 5262092
     },
     {
       "loader": "neoforge",
@@ -1929,8 +2019,8 @@
       "file": "trsclient-neoforge-26.2.jar",
       "requires": [],
       "neoforge": "26.2.0.88",
-      "sha256": "7b120a1966e71713c0c991ffe548cbdc8ea52c725da1bff6bef7a4033ad34a73",
-      "size": 5259942
+      "sha256": "84321eb8b4d90220b5912fc1278e84762e5ccea1c7346e619ff58f5aaea61615",
+      "size": 5263291
     },
     {
       "loader": "neoforge",
@@ -1940,8 +2030,30 @@
       "file": "trsclient-neoforge-26.3.jar",
       "requires": [],
       "neoforge": "26.3.0.8-beta",
-      "sha256": "31e3e7505efa612d9bad979099f1baa6b514b448e020c4f36a078286acc3655f",
-      "size": 5256589
+      "sha256": "cb6d8a2e006838d915247a8009e37b0a93f515a77452b51f8768e53986e8a46e",
+      "size": 5259983
+    },
+    {
+      "loader": "neoforge",
+      "minecraft": [
+        "26.4"
+      ],
+      "file": "trsclient-neoforge-26.4.jar",
+      "requires": [],
+      "neoforge": "26.4.0.34-beta",
+      "sha256": "7695822b9adf1ba7ec125ba706ae3d4edf99daadcd5e9683a7cfb939f174e9d5",
+      "size": 5260943
+    },
+    {
+      "loader": "neoforge",
+      "minecraft": [
+        "26.4.1"
+      ],
+      "file": "trsclient-neoforge-26.4.1.jar",
+      "requires": [],
+      "neoforge": "26.4.1.9-beta",
+      "sha256": "6b146616cb8183db509f3ae9b3b1eff2a7a101b9f87087917048018c521547df",
+      "size": 5260944
     }
   ]
 }
