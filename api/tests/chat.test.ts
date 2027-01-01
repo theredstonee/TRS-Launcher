@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import {
   access,
   addMembers,
+  chatStats,
   conversationView,
   createGroup,
   deleteGroup,
@@ -35,6 +36,24 @@ import { befriend, code, listen, players } from './chathelpers'
 import { makeEnv } from './helpers'
 
 describe('direct messages', () => {
+  it('counts messages per direct chat in a time range', async () => {
+    const env = makeEnv()
+    const [a, b, c] = await players(env, 'Alex', 'Bob', 'Carl')
+    befriend(env, a!, b!)
+    befriend(env, a!, c!)
+    const ab = openDm(env.ctx, a!.uuid, b!.uuid)
+    const ac = openDm(env.ctx, a!.uuid, c!.uuid)
+    const t = env.ctx.now()
+    sendMessage(env.ctx, a!.uuid, ab.id, { text: 'eins' })
+    sendMessage(env.ctx, b!.uuid, ab.id, { text: 'zwei' })
+    sendMessage(env.ctx, a!.uuid, ac.id, { text: 'drei' })
+    const weg = sendMessage(env.ctx, a!.uuid, ab.id, { text: 'weg' })
+    deleteMessage(env.ctx, a!.uuid, weg.message.id)
+    expect(chatStats(env.ctx, a!.uuid, t, t + 86_400_000)).toEqual({ dms: [{ uuid: b!.uuid, messages: 2 }, { uuid: c!.uuid, messages: 1 }] })
+    expect(chatStats(env.ctx, c!.uuid, t, t + 86_400_000)).toEqual({ dms: [{ uuid: a!.uuid, messages: 1 }] })
+    expect(chatStats(env.ctx, a!.uuid, t - 86_400_000, t)).toEqual({ dms: [] })
+  })
+
   it('friends can open a DM and chat; strangers get 404/403 without leaks', async () => {
     const env = makeEnv()
     const [a, b, c] = await players(env, 'Alex', 'Bob', 'Carl')

@@ -1883,6 +1883,7 @@ Chat between TRS users. **Who may write:** friends (direct messages, "DM") and m
 | `GET /v1/chat/conversations/{id}` | – | `{ conversation }` |
 | `POST /v1/chat/dms` | `{ "uuid": "<friend>" }` | **200** `{ conversation }` – opens the DM or returns the existing one. Without friendship: `403 not_friends` (also for unknown UUIDs); an **existing** DM is returned read-only. Yourself: `400 cannot_target_self`. |
 | `GET /v1/chat/unread` | – | `{ total, conversations: [{ id, unread, markedUnread, muted }] }` – only conversations with unread messages or the "unread" mark. `total` sums non-muted conversations (a mark without messages counts 1). Use it as polling fallback for badges. |
+| `GET /v1/chat/stats?from=<ms>&to=<ms>` | – | `{ dms: [{ uuid, messages }] }` – number of text messages (both sides, deleted ones excluded) per direct chat with `from <= createdAt < to`, most first. Counts only, never contents. `from`/`to` are Unix ms, at most 367 days apart (`400` otherwise). Used by the year in review. |
 
 ### 18.3 Groups
 

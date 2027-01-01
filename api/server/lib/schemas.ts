@@ -418,6 +418,9 @@ export const renameGroupBody = z.strictObject({ name: groupNameRaw })
 export const addMembersBody = z.strictObject({ members: z.array(uuidSchema).min(1).max(24) })
 export const transferOwnerBody = z.strictObject({ uuid: uuidSchema })
 
+const statsTime = z.coerce.number().int().min(0).max(4_102_444_800_000)
+export const chatStatsQuery = z.strictObject({ from: statsTime, to: statsTime }).refine((q) => q.to > q.from && q.to - q.from <= 367 * 86_400_000)
+
 export const listMessagesQuery = z
   .strictObject({
     before: z.coerce.number().int().min(1).max(Number.MAX_SAFE_INTEGER).optional(),

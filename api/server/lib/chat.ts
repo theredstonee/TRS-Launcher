@@ -563,6 +563,27 @@ export function unreadSummary(ctx: AppContext, me: string): UnreadSummary {
   return { total, conversations }
 }
 
+export interface ChatStats {
+  dms: { uuid: string, messages: number }[]
+}
+
+export function chatStats(ctx: AppContext, me: string, from: number, to: number): ChatStats {
+  const dms = all<{ uuid: string, messages: number }>(
+    ctx.db,
+    `SELECT peer.uuid AS uuid, COUNT(*) AS messages
+       FROM chat_members mine
+       JOIN chat_conversations c ON c.id = mine.conversation_id AND c.kind = 'dm'
+       JOIN chat_members peer ON peer.conversation_id = c.id AND peer.uuid <> mine.uuid
+       JOIN chat_messages m ON m.conversation_id = c.id
+      WHERE mine.uuid = ? AND m.kind = 'text' AND m.deleted_at IS NULL AND m.created_at >= ? AND m.created_at < ?
+      GROUP BY peer.uuid
+      ORDER BY messages DESC, peer.uuid
+      LIMIT 500`,
+    me, from, to,
+  )
+  return { dms }
+}
+
 export interface MessagePage {
   messages: MessageView[]
   /** Gibt es ältere (bei `before`/Standard) bzw. neuere (bei `after`) Nachrichten? */
