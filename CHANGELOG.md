@@ -41,13 +41,13 @@ How to write an entry:
 - **Your year in Minecraft.** A large banner at the top of the home page starts a film about your 2026, with its own music. It shows your hours, days, favourite instance, servers, friends, messages and more. Everything is worked out on your PC; only the number of messages with your friends comes from our server, never their content.
 - **A picture of your year.** At the end you choose what is on your picture, then save it or share it as a TRS Launcher link.
 - **TRS Client for Minecraft 26.4 and 26.4.1.** Works with Fabric, NeoForge and Forge and is installed automatically in matching instances. The "Colors" module needs OpenGL; with Minecraft's own Vulkan graphics it is not available.
-- **Smart Threads and the Vulkan renderer are back.** Both were missing from the TRS Client since version 0.25.1. They work on Fabric again; the Vulkan renderer covers Minecraft 1.21.6 to 1.21.11.
+- **Smart Threads and the Vulkan renderer are back.** Both were missing from the TRS Client since version 0.25.1. They work on Fabric again; the experimental Vulkan renderer covers Minecraft 1.21.6 to 26.1.2, and from 26.2 the switch uses Minecraft's own Vulkan graphics.
 
 ### Deutsch
 - **Dein Jahr in Minecraft.** Ein großes Banner oben auf der Startseite startet einen Film über dein 2026, mit eigener Musik. Er zeigt deine Stunden, Tage, Lieblings-Instanz, Server, Freunde, Nachrichten und mehr. Ausgewertet wird alles auf deinem PC; nur die Anzahl der Nachrichten mit deinen Freunden kommt von unserem Server, nie ihr Inhalt.
 - **Ein Bild von deinem Jahr.** Am Ende wählst du, was auf deinem Bild steht, und speicherst es oder teilst es als TRS-Launcher-Link.
 - **TRS Client für Minecraft 26.4 und 26.4.1.** Läuft mit Fabric, NeoForge und Forge und wird in passenden Instanzen automatisch installiert. Das Modul „Farben“ braucht OpenGL; mit Minecrafts eigener Vulkan-Grafik ist es nicht verfügbar.
-- **Smart Threads und der Vulkan-Renderer sind zurück.** Beides fehlte im TRS Client seit Version 0.25.1. Unter Fabric laufen sie jetzt wieder, der Vulkan-Renderer für Minecraft 1.21.6 bis 1.21.11.
+- **Smart Threads und der Vulkan-Renderer sind zurück.** Beides fehlte im TRS Client seit Version 0.25.1. Unter Fabric laufen sie jetzt wieder, der experimentelle Vulkan-Renderer für Minecraft 1.21.6 bis 26.1.2. Ab 26.2 nutzt der Schalter Minecrafts eigene Vulkan-Grafik.
 
 ## 0.38.0 – 2026-12-02 – Snowed In | Eingeschneit
 <!-- banner: accent=#ffb650 motif=/news/0.38.0/banner.png -->
