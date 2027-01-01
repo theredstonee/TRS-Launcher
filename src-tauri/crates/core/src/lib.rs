@@ -33,6 +33,7 @@ pub mod fsutil;
 pub mod gamelog;
 pub mod gpu;
 pub mod history;
+pub mod year_review;
 pub mod hooks;
 pub mod hosting_mods;
 pub mod icon;
@@ -189,6 +190,13 @@ impl Launcher {
             .build()?;
 
         let settings = Settings::load(&paths.settings_file()).await?;
+
+        let backfill_paths = paths.clone();
+        tokio::spawn(async move {
+            let store = InstanceStore::new(backfill_paths.clone());
+            let ids: Vec<String> = store.list().await.map(|all| all.into_iter().map(|i| i.id).collect()).unwrap_or_default();
+            year_review::backfill(&backfill_paths, &ids).await;
+        });
 
         // Spielende landet zusätzlich im Verlauf der Instanz.
         let history_paths = paths.clone();
