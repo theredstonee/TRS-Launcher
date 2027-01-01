@@ -532,7 +532,7 @@ useOverlay(schliessen)
 .yr-start { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; text-align: center; gap: 20px; padding: 24px; background: radial-gradient(circle at 50% 46%, #0000 0, #07060acc 75%); pointer-events: auto; }
 .yr-start h1 { font-weight: 800; font-size: clamp(38px, 6.4vw, 92px); line-height: 1; margin: 0; }
 .yr-start p { margin: 0; color: #b9b2b0; max-width: 44ch; }
-.yr-leiste { position: absolute; left: 0; right: 0; bottom: 0; height: 7vh; min-height: 48px; display: flex; align-items: center; gap: 16px; padding: 0 clamp(14px, 3vw, 44px); pointer-events: auto; }
+.yr-leiste { position: absolute; z-index: 4; left: 0; right: 0; bottom: 0; height: 7vh; min-height: 48px; display: flex; align-items: center; gap: 16px; padding: 0 clamp(14px, 3vw, 44px); pointer-events: auto; }
 .yr-leiste .yr-knopf { padding: 6px 10px; font-size: 15px; }
 .yr-zeit { position: relative; flex: 1; height: 30px; cursor: pointer; }
 .yr-zeit::before, .yr-zeit i { content: ""; position: absolute; left: 0; top: 13px; height: 4px; }
