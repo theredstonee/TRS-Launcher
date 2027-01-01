@@ -18,14 +18,14 @@
 .tr .wort.links { width: 37vw; }
 .tr .wort.links h2 { text-wrap: balance; }
 .tr .wort.mitte { left: 50%; transform: translateX(-50%); text-align: center; width: 100%; }
-.tr .wort h2 { font: 800 clamp(28px, 3.7vw, 60px)/1.06 "Bricolage Grotesque", "Segoe UI", sans-serif; letter-spacing: -0.022em; margin: 0; overflow: hidden; padding-bottom: 0.14em; }
+.tr .wort h2 { font: 800 clamp(28px, 3.7vw, 84px)/1.06 "Bricolage Grotesque", "Segoe UI", sans-serif; letter-spacing: -0.022em; margin: 0; overflow: hidden; padding-bottom: 0.14em; }
 .tr .wort h2 .wortteil { display: inline-block; white-space: nowrap; }
 .tr .wort h2 span > span { display: inline-block; white-space: pre; will-change: transform; }
-.tr .wort p { margin: 4px 0 0; font-size: clamp(17px, 1.6vw, 24px); color: #e7ddd2; }
-.tr .wort .gross { display: block; color: #ffb84d; font: 800 clamp(46px, 7.4vw, 118px)/0.95 "Bricolage Grotesque", "Segoe UI", sans-serif; font-variant-numeric: tabular-nums; letter-spacing: -0.045em; margin-bottom: 10px; }
+.tr .wort p { margin: 4px 0 0; font-size: clamp(17px, 1.6vw, 34px); color: #e7ddd2; }
+.tr .wort .gross { display: block; color: #ffb84d; font: 800 clamp(46px, 7.4vw, 160px)/0.95 "Bricolage Grotesque", "Segoe UI", sans-serif; font-variant-numeric: tabular-nums; letter-spacing: -0.045em; margin-bottom: 10px; }
 .tr .wort .gross small { font-size: 0.36em; letter-spacing: -0.01em; color: #fff; margin-left: 0.3em; }
 .tr .wort b { font-weight: 700; color: #ffb84d; }
-.tr .schild { position: absolute; left: 0; top: 0; text-align: center; font-size: clamp(14px, 1.2vw, 19px); line-height: 1.25; white-space: nowrap; text-shadow: 0 1px 10px #000; pointer-events: none; }
+.tr .schild { position: absolute; left: 0; top: 0; text-align: center; font-size: clamp(14px, 1.2vw, 30px); line-height: 1.25; white-space: nowrap; text-shadow: 0 1px 10px #000; pointer-events: none; }
 .tr .schild b { display: -webkit-box; max-width: 10em; margin: 0 auto; overflow: hidden; font-weight: 700; line-height: 1.15; white-space: normal; overflow-wrap: anywhere; text-wrap: balance; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
 .tr { position: fixed; inset: 0; z-index: 60; background: #07060a; color: #f6f1ea; font-family: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif; outline: none; }
 .tr-bild { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
@@ -43,7 +43,7 @@
 .tr-knopf.neben { box-shadow: inset 0 0 0 2px #ffffff40; }
 .tr-knopf:focus-visible, .tr-zeit:focus-visible { outline: 3px solid #ffb84d; outline-offset: 3px; }
 .tr-leiste { position: absolute; z-index: 4; left: 0; right: 0; bottom: 0; height: 7vh; min-height: 48px; display: flex; align-items: center; gap: 16px; padding: 0 clamp(14px, 3vw, 44px); pointer-events: auto; }
-.tr-leiste .tr-knopf { padding: 6px 10px; font-size: 15px; }
+.tr-leiste .tr-knopf { padding: 6px 10px; font-size: clamp(15px, 0.9vw, 22px); }
 .tr-zeit { position: relative; flex: 1; height: 30px; cursor: pointer; }
 .tr-zeit::before, .tr-zeit i { content: ""; position: absolute; left: 0; top: 13px; height: 4px; }
 .tr-zeit::before { right: 0; background: #4a1511; }
@@ -58,12 +58,12 @@
 .tr-lampen i { width: clamp(22px, 3vw, 40px); aspect-ratio: 1; background: radial-gradient(#ffe2a0 0 24%, #ff9f2e 46%, #c9640c 74%, #2a1a10 76%); animation: tr-glimmen 1.3s ease-in-out infinite alternate; }
 @keyframes tr-glimmen { from { filter: brightness(0.22); } to { filter: brightness(1.1); } }
 .tr-ende { position: absolute; inset: 0; overflow: auto; display: grid; align-content: safe center; gap: clamp(18px, 3vh, 34px); padding: clamp(20px, 5vw, 80px); background: radial-gradient(90% 70% at 50% 110%, #5a2708 0, #1a0d08 46%, #07060a 78%); }
-.tr-ende h2 { margin: 0; font-weight: 800; font-size: clamp(32px, 5vw, 76px); line-height: 1; letter-spacing: -0.03em; }
-.tr-ende dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: clamp(16px, 2.6vh, 30px) 28px; margin: 0; }
+.tr-ende h2 { margin: 0; font-weight: 800; font-size: clamp(32px, 5vw, 120px); line-height: 1; letter-spacing: -0.03em; }
+.tr-ende dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, max(210px, 17vw)), 1fr)); gap: clamp(16px, 2.6vh, 30px) 28px; margin: 0; }
 .tr-ende dl > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
-.tr-ende dt { color: #e7ddd2; font-size: clamp(15px, 1.2vw, 19px); line-height: 1.25; }
-.tr-ende dd { margin: 0; color: #ffb84d; font-weight: 800; font-size: clamp(32px, 3.6vw, 58px); line-height: 1.05; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
-.tr-ende p { margin: 0; max-width: 68ch; color: #c4b9ae; }
+.tr-ende dt { color: #e7ddd2; font-size: clamp(15px, 1.2vw, 28px); line-height: 1.25; }
+.tr-ende dd { margin: 0; color: #ffb84d; font-weight: 800; font-size: clamp(32px, 3.6vw, 96px); line-height: 1.05; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.tr-ende p { margin: 0; font-size: clamp(16px, 1.1vw, 26px); max-width: 68ch; color: #c4b9ae; }
 .tr-reihe { display: flex; flex-wrap: wrap; gap: 12px; }
 @media (max-width: 640px) {
   .tr-leiste { gap: 8px; }

@@ -128,6 +128,18 @@ function bloecke(d: TeamYearReview, farben: Map<ReviewMember, Farbe[]>, p: Pick<
   ]
 }
 
+// Der Song läuft immer ganz, Nachbarn teilen sich freie Takte
+function lueckenFuellen(szenen: Szene[]) {
+  for (let i = 1; i < szenen.length; i++) {
+    const davor = szenen[i - 1]!
+    const danach = szenen[i]!
+    const takte = Math.round((danach.start - davor.ende) / TAKT)
+    if (takte < 1) continue
+    const grenze = i === 1 ? davor.ende : davor.ende + (danach.start - davor.ende) * (Math.ceil(takte / 2) / takte)
+    davor.ende = danach.start = grenze
+  }
+}
+
 export function planen(d: TeamYearReview, farben: Map<ReviewMember, Farbe[]>): Plan {
   const teile = {
     neueMonate: monateVon(spielerMonate(d)),
@@ -137,20 +149,12 @@ export function planen(d: TeamYearReview, farben: Map<ReviewMember, Farbe[]>): P
   const kal = kalender(d.year, d.players.days)
   const kalVersionen = kalender(d.year, d.releases?.days ?? [])
   const szenen: Szene[] = []
-  const schnitte: Schnitt[] = []
-  let tau = 0
   let von = 0
   for (const b of bloecke(d, farben, teile, kal, kalVersionen)) {
-    if (b.da) {
-      const letzter = schnitte.at(-1)
-      if (letzter && letzter.bis === von) letzter.bis = b.bis
-      else schnitte.push({ von, bis: b.bis, tau })
-      const ende = tau + b.bis - von
-      szenen.push({ id: b.id, form: b.form, kamera: b.kamera, start: tau, ende, ziel: b.ziel(), leute: b.leute ?? [] })
-      tau = ende
-    }
+    if (b.da) szenen.push({ id: b.id, form: b.form, kamera: b.kamera, start: von, ende: b.bis, ziel: b.ziel(), leute: b.leute ?? [] })
     von = b.bis
   }
+  lueckenFuellen(szenen)
 
   const leitung = kalVersionen.zellen.flatMap((z, i) => (z.n > 0 ? [i] : []))
   const boden = szenen.find((s) => s.form === 'leitung')
@@ -159,8 +163,8 @@ export function planen(d: TeamYearReview, farben: Map<ReviewMember, Farbe[]>): P
   return {
     ...teile,
     szenen,
-    schnitte,
-    ende: tau,
+    schnitte: [{ von: 0, bis: ENDE, tau: 0 }],
+    ende: ENDE,
     leitung,
     leitungSchritt: boden ? Math.min(SCHLAG, (boden.ende - boden.start - 1.5) / leitung.length) : SCHLAG,
     sturzZeiten: sturz
@@ -171,9 +175,4 @@ export function planen(d: TeamYearReview, farben: Map<ReviewMember, Farbe[]>): P
 
 export function szeneBei(plan: Plan, t: number): number {
   return Math.max(0, plan.szenen.findLastIndex((s) => s.start <= t))
-}
-
-export function liedZeit(plan: Plan, t: number): number {
-  const s = plan.schnitte.findLast((x) => x.tau <= t) ?? plan.schnitte[0]
-  return s ? Math.min(s.bis, s.von + Math.max(0, t - s.tau)) : t
 }

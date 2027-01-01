@@ -3,7 +3,7 @@ import { N, zuf, type Lampe } from './formen'
 import { KAMERA_BILDER } from './kamera-bilder'
 import { kleinsterAbstand, rahmenFuer, ueberstand, type Punkt, type Rahmen } from './einpassen'
 import { aussehenFarbe, glutFarbe } from './lampe'
-import { liedZeit, SCHLAG, szeneBei, T0, TAKT, type Form, type Plan } from './plan'
+import { SCHLAG, szeneBei, T0, TAKT, type Form, type Plan } from './plan'
 import type { SchildEintrag, TextEintrag } from './texte'
 
 type Three = typeof import('three')
@@ -481,14 +481,16 @@ export class YearFilm {
     const szene = this.feld.plan.szenen[k]!
     const out: { anker: Vec; halbB: number; hoehe: number }[] = []
     const kalender = KALENDER.has(szene.form)
+    const huepfen = szene.form === 'koepfe' ? 0.4 : 0
+    const tiefe = szene.form === 'koepfe' ? 1.8 : 0.55
     for (const f of this.ziele[k]!) {
       if (f.s < 0.9 || (!kalender && f.l <= 0 && !f.c)) continue
-      for (const dx of [-0.55, 0.55]) for (const dy of [-0.55, 0.55]) for (const dz of [-0.55, 0.55]) out.push({ anker: [f.x + dx, f.y + dy, f.z + dz], halbB: 0, hoehe: 0 })
+      for (const dx of [-0.55, 0.55]) for (const dy of [-0.55, 0.55 + huepfen]) for (const dz of [-tiefe, tiefe]) out.push({ anker: [f.x + dx, f.y + dy, f.z + dz], halbB: 0, hoehe: 0 })
     }
     for (const x of this.schildEls) {
       if (x.s.szene !== k) continue
       const anker = this.ankerFuer(szene.form, x.s.gruppe, this.ziele[k]!)
-      if (anker) out.push({ anker, halbB: (x.breite ?? 90) / 2, hoehe: x.hoehe ?? 48 })
+      if (anker) out.push({ anker: [anker[0], anker[1] + huepfen, anker[2]], halbB: (x.breite ?? 90) / 2, hoehe: x.hoehe ?? 48 })
     }
     return out
   }
@@ -532,12 +534,12 @@ export class YearFilm {
   zeige(t: number): void {
     if (this.disposed) return
     const plan = this.feld.plan
-    this.welt(szeneBei(plan, t), t, liedZeit(plan, t))
+    this.welt(szeneBei(plan, t), t)
     this.texte(t)
     this.comp.render()
   }
 
-  private welt(k: number, t: number, lied: number) {
+  private welt(k: number, t: number) {
     const plan = this.feld.plan
     const szene = plan.szenen[k]!
     const art = szene.form
@@ -546,7 +548,7 @@ export class YearFilm {
     const nach = this.ziele[k]!
     const von = this.ziele[Math.max(0, k - 1)]!
     const ruhig = this.ruhig
-    const spanne = { lied, schritt: plan.leitungSchritt, serie: this.serie, sturzAbBis: this.sturzBis, fallen: this.fallen }
+    const spanne = { lied: t, schritt: plan.leitungSchritt, serie: this.serie, sturzAbBis: this.sturzBis, fallen: this.fallen }
     for (let i = 0; i < N; i++) {
       const a = von[i]!
       const n = nach[i]!

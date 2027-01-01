@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import type { ReviewMember, TeamYearReview } from '../shared/team-year-review'
 import { N } from '../app/utils/teamReview/formen'
 import { ersatzKopf } from '../app/utils/teamReview/kopf'
-import { ENDE, gruppen, liedZeit, monateVon, planen, takt } from '../app/utils/teamReview/plan'
+import { ENDE, gruppen, monateVon, planen, takt } from '../app/utils/teamReview/plan'
 import { reviewTexte, sprache, textePlan, uebersicht } from '../app/utils/teamReview/texte'
 
 const leute = (n: number): ReviewMember[] => Array.from({ length: n }, (_, i) => ({ name: `M${i}`, roleId: 'admin', roleName: null, titles: {}, skin: null }))
@@ -41,17 +41,25 @@ describe('team review film', () => {
     for (const s of p.szenen) expect(s.ziel).toHaveLength(N)
   })
 
-  it('cuts the song at bars when scenes are missing', () => {
+  it('never cuts the song, neighbours fill missing scenes at bars', () => {
     const p = plan(daten({ releases: null, codes: 0 }))
+    const um = (id: string) => p.szenen.find((s) => s.id === id)!
     expect(p.szenen.map((s) => s.id)).not.toContain('downloads')
-    expect(p.schnitte.map((s) => [s.von, s.bis])).toEqual([[0, takt(8)], [takt(16), takt(35)], [takt(36), ENDE]])
-    for (const [i, s] of p.szenen.entries()) expect(s.start).toBeCloseTo(p.szenen[i - 1]?.ende ?? 0)
-    expect(liedZeit(p, p.schnitte[1]!.tau + 0.5)).toBeCloseTo(takt(16) + 0.5)
+    expect(um('monate').ende).toBeCloseTo(takt(12), 1)
+    expect(um('woche').start).toBe(um('monate').ende)
+    expect(um('creator').ende).toBeCloseTo(takt(36), 1)
   })
 
-  it('survives a year without any numbers', () => {
-    const p = plan(daten(leer))
-    expect(p.szenen.map((s) => s.id)).toEqual(['keim', 'finale'])
+  it.each([['all data', {}], ['gaps', { releases: null, codes: 0, members: [] }], ['no numbers', leer]] as const)('plays the song from start to end with %s', (_, patch) => {
+    const p = plan(daten(patch as Partial<TeamYearReview>))
+    expect(p.schnitte).toEqual([{ von: 0, bis: ENDE, tau: 0 }])
+    expect(p.ende).toBe(ENDE)
+    expect(p.szenen[0]!.start).toBe(0)
+    expect(p.szenen.at(-1)!.ende).toBe(ENDE)
+    for (const [i, s] of p.szenen.entries()) if (i) expect(s.start).toBe(p.szenen[i - 1]!.ende)
+  })
+
+  it('has no summary rows without numbers', () => {
     expect(uebersicht(daten(leer), reviewTexte.de, sprache('de'))).toEqual([])
   })
 
