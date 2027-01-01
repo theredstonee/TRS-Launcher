@@ -25,6 +25,8 @@ pub const MAX_SHARE_BYTES: usize = 10 * 1024 * 1024;
 pub const SHARE_SIDE: u32 = 4096;
 /// Größte Datei, die überhaupt gelesen wird.
 const MAX_INPUT_BYTES: u64 = 64 * 1024 * 1024;
+const MAX_PNG_BYTES: u64 = 16 * 1024 * 1024;
+const PNG_SIGNATURE: &[u8] = &[0x89, b'P', b'N', b'G', 0x0D, 0x0A, 0x1A, 0x0A];
 /// Unterordner für Panoramen im Screenshot-Ordner.
 pub const PANORAMA_DIR: &str = "panorama";
 
@@ -273,6 +275,20 @@ impl Launcher {
             return Err(invalid(crate::msg!("chatImage.fileTooLarge", "Die Datei ist zu groß.")));
         }
         let bytes = tokio::fs::read(&path).await.map_err(|_| gone())?;
+        self.upload_share(bytes).await
+    }
+
+    pub async fn share_png(&self, bytes: Vec<u8>) -> Result<SharedImage> {
+        if !bytes.starts_with(PNG_SIGNATURE) {
+            return Err(invalid(crate::msg!("chatImage.broken", "Das Bild ist beschädigt.")));
+        }
+        if bytes.len() as u64 > MAX_PNG_BYTES {
+            return Err(invalid(crate::msg!("chatImage.fileTooLarge", "Die Datei ist zu groß.")));
+        }
+        self.upload_share(bytes).await
+    }
+
+    async fn upload_share(&self, bytes: Vec<u8>) -> Result<SharedImage> {
         let prepared = tokio::task::spawn_blocking(move || prepare_share(bytes))
             .await
             .map_err(|_| invalid(crate::msg!("chatImage.broken", "Das Bild ist beschädigt.")))??;
