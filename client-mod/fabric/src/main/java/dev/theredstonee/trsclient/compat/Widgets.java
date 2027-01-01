@@ -27,7 +27,10 @@ public final class Widgets {
 		//? if >=26.4 {
 		/*return w.isHighlighted();
 		*///?} else {
+		//? if >=1.18 {
 		return w.isHoveredOrFocused();
+		//?} else
+		/*return w.isHovered();*/
 		//?}
 	}
 	//?}
