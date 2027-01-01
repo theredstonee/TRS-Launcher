@@ -45,6 +45,10 @@ const BLOCKED_COMMANDS = new Set([
   'clean_unused_storage',
   'data_move_plan',
   'confirm_data_move',
+  // Jahresrückblick: Besucher sehen fremde Daten nicht, kein Hochladen
+  'year_review_available',
+  'year_review',
+  'year_review_share',
   // Daten nach draußen
   'share_log',
   'share_log_source',
