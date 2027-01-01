@@ -38,5 +38,6 @@ pub mod skins;
 pub mod social;
 pub mod system;
 pub mod tasks;
+pub mod year_review;
 pub mod trs;
 pub mod worlds;

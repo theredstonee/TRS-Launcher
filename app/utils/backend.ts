@@ -292,6 +292,7 @@ import type {
 } from '~/types'
 import { presetCheckSchema, presetPickListSchema, sharedFolderStatusSchema } from './schemas'
 import { pingStatusSchema } from './ping'
+import { yearReviewAvailableSchema, yearReviewSchema, yearReviewSharedSchema } from './yearReview/schema'
 import {
   christmasStateSchema,
   doorOpenedSchema,
@@ -1499,6 +1500,13 @@ export const backend = {
     /** Bestimmte Modrinth-Versionen installieren (1–20). */
     installVersions: (versions: { project: string; version: string }[]) =>
       checked(craftingModsResultSchema, 'craftinghosting_install_versions', { versions }),
+  },
+
+  /** Jahresrückblick (Vertrag: year_review_available, year_review, year_review_share). */
+  yearReview: {
+    available: () => checked(yearReviewAvailableSchema.nullable(), 'year_review_available'),
+    review: (year: number) => checked(yearReviewSchema, 'year_review', { year }),
+    share: (png: Uint8Array) => checked(yearReviewSharedSchema, 'year_review_share', { png: Array.from(png) }),
   },
 }
 

@@ -13,7 +13,7 @@ use tokio::sync::Mutex;
 
 use crate::instance::validate_id;
 use crate::paths::Paths;
-use crate::{Result, fsutil};
+use crate::{Result, fsutil, year_review};
 
 pub const MAX_ENTRIES: usize = 500;
 const MAX_TEXT: usize = 120;
@@ -123,7 +123,7 @@ fn file(paths: &Paths, instance_id: &str) -> PathBuf {
     paths.instance_dir(instance_id).join("history.json")
 }
 
-/// Neuester Eintrag nach vorn, Liste auf [`MAX_ENTRIES`] kappen.
+#[cfg(test)]
 fn push_capped(entries: &mut Vec<HistoryEntry>, entry: HistoryEntry) {
     entries.insert(0, entry);
     entries.truncate(MAX_ENTRIES);
@@ -138,7 +138,9 @@ async fn try_record(paths: &Paths, instance_id: &str, entry: HistoryEntry) -> Re
     let _guard = WRITE_LOCK.lock().await;
     let path = file(paths, instance_id);
     let mut history: HistoryFile = fsutil::read_json(&path).await.ok().flatten().unwrap_or_default();
-    push_capped(&mut history.entries, entry);
+    history.entries.insert(0, entry);
+    year_review::ingest(paths, instance_id, &history.entries).await;
+    history.entries.truncate(MAX_ENTRIES);
     fsutil::write_json(&path, &history).await
 }
 
@@ -185,6 +187,23 @@ mod tests {
         assert_eq!(e.subject.as_deref(), Some("Sodium"));
         assert!(e.detail.is_none());
         assert_eq!(HistoryEntry::new(HistoryKind::Created).subject("x".repeat(500)).subject.unwrap().len(), MAX_TEXT);
+    }
+
+    #[tokio::test]
+    async fn keeps_sessions_beyond_cap_in_year_file() {
+        use chrono::TimeZone;
+        let dir = tempfile::tempdir().unwrap();
+        let paths = Paths::new(dir.path());
+        fsutil::write_json(&paths.instance_file("da"), &serde_json::json!({ "name": "Da" })).await.unwrap();
+        let start = chrono::Utc.with_ymd_and_hms(2026, 6, 1, 0, 0, 0).unwrap();
+        for i in 0..(MAX_ENTRIES + 20) {
+            let mut entry = HistoryEntry::new(HistoryKind::Stopped).seconds(60);
+            entry.at = start + chrono::Duration::minutes(i as i64 * 10);
+            record(&paths, "da", entry).await;
+        }
+        assert_eq!(list(&paths, "da").await.unwrap().len(), MAX_ENTRIES);
+        let summary = crate::year_review::summary(&paths, 2026).await;
+        assert_eq!(summary.session_count as usize, MAX_ENTRIES + 20);
     }
 
     #[tokio::test]

@@ -65,6 +65,7 @@ function onCreated(instance: { id: string }) {
   router.push(`/instances/${instance.id}`)
 }
 
+onMounted(() => void yrPruefen())
 onMounted(async () => {
   ui.restore()
   window.addEventListener('keydown', onKey)
@@ -275,6 +276,7 @@ onBeforeUnmount(() => void backListener?.unregister())
     <MyPacksDialog v-if="packs.mineOpen" @close="packs.mineOpen = false" />
     <PresetReportDialog />
     <CommandPalette v-if="ui.palette" @close="ui.palette = false" />
+    <YearReviewOverlay v-if="yrOffen" />
     <TrsConsentDialog v-if="trs.consentOpen" />
     <MySanctionsDialog v-if="sanctions.dialogOpen && !trs.consentOpen" />
     <MyApplicationsDialog v-if="applications.dialogOpen && !trs.consentOpen" />

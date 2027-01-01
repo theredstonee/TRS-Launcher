@@ -110,6 +110,7 @@ function play(instance: Instance) {
 <template>
   <div class="pb-10">
     <PullToRefresh :refresh="refreshAll" />
+    <YearReviewCard />
     <!-- Bühne: Redstone-Schaltung, darüber die zuletzt gespielte Instanz. -->
     <section
       class="hero relative isolate overflow-hidden"
