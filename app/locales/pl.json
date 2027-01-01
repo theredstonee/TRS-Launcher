@@ -8285,8 +8285,9 @@
       "monate": "{monat} był twoim miesiącem",
       "monateEinheit": "godzina | godziny | godzin",
       "monateZeile": "Tyle grałeś w tym miesiącu.",
-      "turm": "Twoje światy",
-      "turmEinheit": "godzina | godziny | godzin",
+      "turm": "Tu był twój dom",
+      "turmEinheit": "procent twojego czasu",
+      "turmZeile": "{name}, {n} godzina | {name}, {n} godziny | {name}, {n} godzin",
       "serie": "Ani jednego dnia bez Minecrafta",
       "serieEinheit": "dzień z rzędu | dni z rzędu | dni z rzędu",
       "serieZeile": "Od {von} do {bis}.",
@@ -8308,10 +8309,13 @@
       "screenshots": "Zrobione zrzuty ekranu",
       "nacht": "Raz światło zostało zapalone",
       "nachtZeile": "Ta sesja trwała przez całą noc.",
+      "nachtEnde": "I zgasło dopiero następnego dnia",
+      "nachtEinheit": "godzina bez przerwy | godziny bez przerwy | godzin bez przerwy",
       "sitzungen": "Tyle razy grałeś",
       "sitzungenEinheit": "sesja | sesje | sesji",
       "sturz": "Nie wszystko szło gładko",
       "sturzEinheit": "awaria | awarie | awarii",
+      "sturzEnde": "Zawsze wracasz",
       "finale": "To był twój rok",
       "finaleZeile": "{h} godzin, czyli {d} dni gry.",
       "ausklang": "A następny już się zaczął"
@@ -8328,6 +8332,7 @@
     "tageszeit": {
       "night": "w nocy",
       "morning": "rano",
+      "noon": "w południe",
       "afternoon": "po południu",
       "evening": "wieczorem"
     }

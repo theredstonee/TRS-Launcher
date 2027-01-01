@@ -160,7 +160,7 @@ export function serverForm(server: { seconds: number }[]): Lampe[] {
       let a = 0
       while (k < server.length - 1 && q >= (a + server[k]!.seconds) / gesamt) a += server[k++]!.seconds
       const w = Math.PI / 2 - q * 6.2832
-      liste.push({ x: Math.cos(w) * r, y: 9.2 + Math.sin(w) * r, z: 0, s: 0.94, l: [0.95, 0.5, 0.36, 0.26][Math.min(k, 3)]!, q, k, w })
+      liste.push({ x: Math.cos(w) * r, y: 9.2 + Math.sin(w) * r, z: 0, s: 0.94, l: [0.95, 0.5, 0.36, 0.26][Math.min(k, 3)]!, q, k, rz: w })
     }
   }
   return fuell(liste)

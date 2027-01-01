@@ -152,7 +152,7 @@ export function planen(daten: YearReview): Plan {
   const sturzZeiten: number[] = []
   if (sturz) {
     const n = Math.min(daten.crashes, MAX_STURZ)
-    for (let i = 0; i < n; i++) sturzZeiten.push(sturz.start + 0.25 + ((sturz.ende - sturz.start - 1.25) * i) / Math.max(1, n - 1))
+    for (let i = 0; i < n; i++) sturzZeiten.push(sturz.start + 0.25 + ((sturz.ende - sturz.start - TAKT - 0.6) * i) / Math.max(1, n - 1))
   }
 
   return { szenen, schnitte, ende: tau, serieSchritt, sturzZeiten, kenn }

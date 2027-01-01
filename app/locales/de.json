@@ -9090,8 +9090,9 @@
       "monate": "{monat} war dein Monat",
       "monateEinheit": "Stunde | Stunden",
       "monateZeile": "So viel hast du in diesem Monat gespielt.",
-      "turm": "Deine Welten",
-      "turmEinheit": "Stunde | Stunden",
+      "turm": "Hier warst du zu Hause",
+      "turmEinheit": "Prozent deiner Zeit",
+      "turmZeile": "{name}, {n} Stunde | {name}, {n} Stunden",
       "serie": "Kein Tag ohne Minecraft",
       "serieEinheit": "Tag am Stück | Tage am Stück",
       "serieZeile": "Vom {von} bis {bis}.",
@@ -9113,10 +9114,13 @@
       "screenshots": "Screenshots gemacht",
       "nacht": "Einmal blieb das Licht an",
       "nachtZeile": "Diese Sitzung ging über Nacht weiter.",
+      "nachtEnde": "Und ging erst am nächsten Tag aus",
+      "nachtEinheit": "Stunde am Stück | Stunden am Stück",
       "sitzungen": "So oft hast du gespielt",
       "sitzungenEinheit": "Sitzung | Sitzungen",
       "sturz": "Nicht alles lief glatt",
       "sturzEinheit": "Absturz | Abstürze",
+      "sturzEnde": "Du kamst immer wieder",
       "finale": "Das war dein Jahr",
       "finaleZeile": "{h} Stunden, das sind {d} Tage Spielzeit.",
       "ausklang": "Und das nächste hat gerade angefangen"
@@ -9133,6 +9137,7 @@
     "tageszeit": {
       "night": "nachts",
       "morning": "morgens",
+      "noon": "mittags",
       "afternoon": "nachmittags",
       "evening": "abends"
     }

@@ -8285,8 +8285,9 @@
       "monate": "{monat} senin ayındı",
       "monateEinheit": "saat | saat",
       "monateZeile": "Bu ayda bu kadar oynadın.",
-      "turm": "Dünyaların",
-      "turmEinheit": "saat | saat",
+      "turm": "Evin burasıydı",
+      "turmEinheit": "yüzde, zamanının payı",
+      "turmZeile": "{name}, {n} saat | {name}, {n} saat",
       "serie": "Minecraft'sız tek bir gün yok",
       "serieEinheit": "ardışık gün | ardışık gün",
       "serieZeile": "{von} ile {bis} arası.",
@@ -8308,10 +8309,13 @@
       "screenshots": "Alınan ekran görüntüleri",
       "nacht": "Bir seferinde ışık açık kaldı",
       "nachtZeile": "Bu oturum geceye sarktı.",
+      "nachtEnde": "Ve ancak ertesi gün söndü",
+      "nachtEinheit": "saat aralıksız | saat aralıksız",
       "sitzungen": "Bu kadar sık oynadın",
       "sitzungenEinheit": "oturum | oturum",
       "sturz": "Her şey yolunda gitmedi",
       "sturzEinheit": "çökme | çökme",
+      "sturzEnde": "Her seferinde geri döndün",
       "finale": "Bu senin yılındı",
       "finaleZeile": "{h} saat, bu {d} gün oyun demek.",
       "ausklang": "Ve bir sonraki çoktan başladı"
@@ -8328,6 +8332,7 @@
     "tageszeit": {
       "night": "gece",
       "morning": "sabah",
+      "noon": "öğle vakti",
       "afternoon": "öğleden sonra",
       "evening": "akşam"
     }

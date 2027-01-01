@@ -47,8 +47,7 @@ export function teilenBild(
   const breite = g.measureText(sp.zahl(werte.stunden)).width
   g.fillStyle = '#ffffff'
   g.font = `800 48px ${font}`
-  g.fillText(tr('yearReview.cardHours'), 100 + breite, TEILEN_H - 200)
-  g.fillText(tr('yearReview.cardBrand'), 100 + breite, TEILEN_H - 140)
+  g.fillText(tr('yearReview.cardHours'), 100 + breite, TEILEN_H - 154)
   const zeilen: [string, string][] = [
     [tr('yearReview.cardDays'), sp.zahl(werte.tage)],
     [tr('yearReview.cardStreak'), sp.zahl(werte.serie)],

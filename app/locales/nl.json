@@ -8285,8 +8285,9 @@
       "monate": "{monat} was jouw maand",
       "monateEinheit": "uur | uur",
       "monateZeile": "Zoveel speelde je in deze maand.",
-      "turm": "Jouw werelden",
-      "turmEinheit": "uur | uur",
+      "turm": "Hier was je thuis",
+      "turmEinheit": "procent van je tijd",
+      "turmZeile": "{name}, {n} uur | {name}, {n} uur",
       "serie": "Geen dag zonder Minecraft",
       "serieEinheit": "dag achter elkaar | dagen achter elkaar",
       "serieZeile": "Van {von} tot {bis}.",
@@ -8308,10 +8309,13 @@
       "screenshots": "Screenshots gemaakt",
       "nacht": "Eens bleef het licht aan",
       "nachtZeile": "Die sessie liep door tot in de nacht.",
+      "nachtEnde": "En ging pas de volgende dag uit",
+      "nachtEinheit": "uur achter elkaar | uur achter elkaar",
       "sitzungen": "Zo vaak speelde je",
       "sitzungenEinheit": "sessie | sessies",
       "sturz": "Niet alles liep soepel",
       "sturzEinheit": "crash | crashes",
+      "sturzEnde": "Je kwam altijd terug",
       "finale": "Dat was jouw jaar",
       "finaleZeile": "{h} uur, dat zijn {d} dagen spelen.",
       "ausklang": "En de volgende is al begonnen"
@@ -8328,6 +8332,7 @@
     "tageszeit": {
       "night": "'s nachts",
       "morning": "'s ochtends",
+      "noon": "rond het middaguur",
       "afternoon": "'s middags",
       "evening": "'s avonds"
     }

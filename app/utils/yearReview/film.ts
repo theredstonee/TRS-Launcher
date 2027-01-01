@@ -46,7 +46,7 @@ const KAM_INDEX: Record<SzenenArt, number> = {
 const FREI: ReadonlySet<SzenenArt> = new Set(['keim', 'nacht', 'sitzungen'])
 
 function stichproben(art: SzenenArt): number[] {
-  return art === 'finale' ? [0.35, 0.5, 0.7, 1] : [0.12, 0.18, 0.26, 0.36, 0.5, 0.65, 0.82, 1]
+  return art === 'finale' ? [0.04, 0.2, 0.5, 1] : [0.12, 0.18, 0.26, 0.36, 0.5, 0.65, 0.82, 1]
 }
 
 const klemm = (v: number, a = 0, z = 1) => Math.min(z, Math.max(a, v))
@@ -405,7 +405,7 @@ export class YearFilm {
       if (w.uhr) {
         uhrEl = document.createElement('div')
         uhrEl.className = 'uhrwert'
-        e.append(uhrEl)
+        h.before(uhrEl)
       }
       let abEl: HTMLElement | undefined
       if (w.abstuerze !== undefined) {
@@ -419,7 +419,7 @@ export class YearFilm {
           einheit.textContent = w.einheit
           abEl.append(einheit)
         }
-        e.append(abEl)
+        h.before(abEl)
       }
       this.rahmenEl.append(e)
       this.wortEls.push({ e, w, buchstaben, gross, absatz, uhrEl, abEl })
@@ -463,10 +463,22 @@ export class YearFilm {
       }
     })
     if (!treffer.length) return null
+    if (art === 'server') {
+      if (gruppe === 0) return [0, 8.6, 0]
+      const mitten = new Map<number, number[]>()
+      for (const f of ziel) if (f.s >= 0.9 && f.k !== undefined && f.q !== undefined) mitten.set(f.k, [...(mitten.get(f.k) ?? []), f.q])
+      let w = -Infinity
+      for (const k of [...mitten.keys()].sort((a, b) => b - a)) {
+        const q = mitten.get(k)!
+        w = Math.max(Math.PI / 2 - (q.reduce((a, b) => a + b, 0) / q.length) * Math.PI * 2, w + 0.32)
+        if (k === gruppe) break
+      }
+      return [Math.cos(w) * 11.4, 9.2 + Math.sin(w) * 10.2, 0]
+    }
     const x = treffer.reduce((a, f) => a + f.x, 0) / treffer.length
     const z = treffer.reduce((a, f) => a + f.z, 0) / treffer.length
     const y = Math.max(...treffer.map((f) => f.y))
-    return [x, y, z]
+    return [x, y + (art === 'freunde' ? 1 : 0.85), z]
   }
 
   private fahrt(k: number, zt: number): { pos: Vec; blick: Vec } {
@@ -530,7 +542,7 @@ export class YearFilm {
 
   private textVon(k: number): TextEintrag[] {
     const s = this.feld.plan.szenen[k]!
-    const ende = this.feld.plan.szenen[k + 1]?.start ?? ENDE
+    const ende = this.feld.plan.szenen[k + 1]?.start ?? this.feld.plan.ende
     return this.feld.texte.filter((w) => w.von >= s.start - 0.01 && w.von < ende)
   }
 
@@ -778,11 +790,11 @@ export class YearFilm {
     this.dom.material.opacity = auf
     this.dom.visible = this.scheibe.visible = auf > 0.001
     this.scheibe.material.opacity = klemm(auf * 1.6)
-    const ri = this.K.position.clone().setY(0).normalize()
-    this.scheibe.position.copy(this.K.position).addScaledVector(ri, 88)
+    const ri = this.K.getWorldDirection(new T.Vector3()).setY(0).normalize()
+    this.scheibe.position.copy(this.K.position).addScaledVector(ri, 88).add(new T.Vector3(ri.z, 0, -ri.x).multiplyScalar(20))
     this.scheibe.position.y = -7 + auf * 17
     this.scheibe.lookAt(this.K.position)
-    this.bloom.strength = art === 'sturz' ? 0.62 + 0.9 * Math.exp(-d * 3.2) : art === 'finale' ? 0.6 + 0.5 * klemm((t - ENDE + 5) / 4) : art === 'freunde' ? 0.28 : 0.55
+    this.bloom.strength = art === 'stunden' ? 0.62 + 0.9 * Math.exp(-d * 3.2) : art === 'finale' ? 0.6 + 0.5 * klemm((t - this.feld.plan.ende + 5) / 4) : art === 'freunde' ? 0.28 : 0.55
   }
 
   private texte(t: number) {
@@ -811,8 +823,8 @@ export class YearFilm {
         const [h0, m0] = w.uhr.split(':').map(Number)
         const dauer = Math.max(1, (w.bis - w.von) * 0.7)
         const f = klemm((t - w.von) / dauer)
-        const min = (Number(h0) * 60 + Number(m0) + Math.floor(f * 600)) % 1440
-        uhrEl.textContent = `${String(Math.floor(min / 60)).padStart(2, '0')}:${String(min % 60).padStart(2, '0')} Uhr`
+        const min = (Number(h0) * 60 + Number(m0) + Math.floor(f * (w.uhrMinuten ?? 600))) % 1440
+        uhrEl.textContent = `${String(Math.floor(min / 60)).padStart(2, '0')}:${String(min % 60).padStart(2, '0')}`
       }
       if (abEl && w.abstuerze !== undefined) {
         abEl.firstElementChild!.textContent = String(this.sturzZeiten.filter((q) => t > q).length)
@@ -833,7 +845,7 @@ export class YearFilm {
       x.e.style.transform = `translate(${p.sx}px, ${p.sy}px) translate(-50%, -100%)`
     }
     this.blitzEl.style.opacity = String(
-      ruhig || this.beendet ? 0 : t >= T0 && t < T0 + 0.5 ? 0.5 * Math.exp(-(t - T0) * 9) : t >= ENDE ? 0.85 * Math.exp(-(t - ENDE) * 3.2) : 0,
+      ruhig || this.beendet ? 0 : t >= T0 && t < T0 + 0.5 ? 0.5 * Math.exp(-(t - T0) * 9) : t >= this.feld.plan.ende ? 0.85 * Math.exp(-(t - this.feld.plan.ende) * 3.2) : 0,
     )
   }
 
@@ -841,7 +853,7 @@ export class YearFilm {
     const B = 1600
     const H = 900
     const mitte = this.feld.plan.szenen.find((s) => s.art === 'finale')
-    this.zeige(mitte ? mitte.start + (mitte.ende - mitte.start) * 0.8 : ENDE - 0.2)
+    this.zeige(mitte ? mitte.start + (mitte.ende - mitte.start) * 0.8 : this.feld.plan.ende - 0.2)
     this.K.clearViewOffset()
     this.K.aspect = B / H
     this.K.position.set(1.5, 5.6, 19.5)
