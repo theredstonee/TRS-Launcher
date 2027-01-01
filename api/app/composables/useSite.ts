@@ -121,6 +121,7 @@ export function useHats() {
 export interface PublicEvent {
   id: string
   active: boolean
+  look?: boolean
 }
 
 /** Öffentlicher Event-Stand (`GET /v1/events`, nur global). Dieselbe Adresse mit `text/event-stream` ist der alte Stream – useFetch fragt JSON. */

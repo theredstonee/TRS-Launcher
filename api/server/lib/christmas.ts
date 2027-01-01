@@ -460,6 +460,22 @@ export function unwrapPresent(ctx: AppContext, uuid: string, id: string): { pres
 
 // ---------------------------------------------------------------- Start
 
+// Geschenke nachliefern
+export function deliverUnopenedPresents(ctx: AppContext): number {
+  const t = ctx.now()
+  if (t < CHRISTMAS_CATCHUP_END_MS) return 0
+  let n = 0
+  for (const row of all<PresentRow>(ctx.db, 'SELECT * FROM christmas_presents WHERE opened_at IS NULL')) {
+    if (!itemExists(ctx, row.kind, row.item_id)) continue
+    tx(ctx.db, () => {
+      if (run(ctx.db, 'UPDATE christmas_presents SET opened_at = ? WHERE id = ? AND opened_at IS NULL', t, row.id) === 0) return
+      grantItem(ctx, row.to_uuid, row.kind, row.item_id)
+      n++
+    })
+  }
+  return n
+}
+
 /**
  * Beim Start: Türchen-Teile nachreichen, die beim Öffnen noch fehlten, und den Umhang „Sternenträger“ für alle, die
  * 12 Geschenke haben. Gibt die Zahl der Nachträge zurück.

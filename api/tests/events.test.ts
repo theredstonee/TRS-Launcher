@@ -113,17 +113,17 @@ describe('GET /v1/events (public)', () => {
   it('lists only the global state, cacheable for 60 s, no login needed', async () => {
     const env = makeEnv()
     const off = await callRoute(env, publicRoute, { url: '/v1/events' })
-    expect(off.body).toEqual({ events: [{ id: 'christmas', active: false }, { id: 'halloween', active: false }] })
+    expect(off.body).toEqual({ events: [{ id: 'christmas', active: false, look: false }, { id: 'halloween', active: false, look: false }] })
     expect(String(off.headers['cache-control'])).toContain('max-age=60')
     setEventEnabled(env.ctx, ADMIN, 'halloween', true)
-    expect((await callRoute(env, publicRoute, { url: '/v1/events' })).body).toEqual({ events: [{ id: 'christmas', active: false }, { id: 'halloween', active: true }] })
+    expect((await callRoute(env, publicRoute, { url: '/v1/events' })).body).toEqual({ events: [{ id: 'christmas', active: false, look: false }, { id: 'halloween', active: true, look: true }] })
   })
 
   it('a single player allowlist does not show up in the public list', async () => {
     const env = makeEnv()
     const u = (await login(env, 'Steve')).user.uuid
     run(env.ctx.db, "INSERT INTO event_players (event_id, player_uuid, player_name, added_at) VALUES ('halloween', ?, 'Steve', 1)", u)
-    expect((await callRoute(env, publicRoute, { url: '/v1/events' })).body).toEqual({ events: [{ id: 'christmas', active: false }, { id: 'halloween', active: false }] })
+    expect((await callRoute(env, publicRoute, { url: '/v1/events' })).body).toEqual({ events: [{ id: 'christmas', active: false, look: false }, { id: 'halloween', active: false, look: false }] })
   })
 })
 

@@ -10,7 +10,7 @@ import { seedBuiltins, type BuiltinCape } from '../lib/capes'
 import { syncAllCreatorPets } from '../lib/creator-pet'
 import { seedBuiltinCosmetics, seedEmotes, type AnyBuiltinCosmetic } from '../lib/cosmetics'
 import { sha256Hex } from '../lib/ids'
-import { grantPendingChristmasRewards } from '../lib/christmas'
+import { deliverUnopenedPresents, grantPendingChristmasRewards } from '../lib/christmas'
 import { artKey, grantPendingHalloweenRewards } from '../lib/halloween'
 import { CHRISTMAS_BADGE_IDS, CHRISTMAS_STICKER_IDS } from '../../shared/christmas'
 import { BADGE_IDS, STICKER_IDS } from '../../shared/halloween'
@@ -32,6 +32,7 @@ import { setWebpWasmLoader } from '../lib/images'
 import { sweepIssues, sweepOrphanIssueFiles } from '../lib/issues'
 import { rotateReportKeys, sweepModeration } from '../lib/moderation'
 import { sweepExpiredPacks, sweepOrphanPackFiles } from '../lib/packs'
+import { pushEndedLooks } from '../lib/liveevents'
 import { budgetPerTick, processOutbox, recoverOutbox, sweepOutbox } from '../lib/mail/outbox'
 import { sweepSubscribers } from '../lib/mail/subscribers'
 import { flushTeam } from '../lib/mail/team-notify'
@@ -249,7 +250,16 @@ export default defineNitroPlugin((nitroApp) => {
   let dnsTick: Promise<unknown> | null = null
   let partnerPing: Promise<unknown> | null = null
   let partnerHooks: Promise<unknown> | null = null
+  let lookCheck = ctx.now()
   const timers = [
+    // Event-Look und Geschenke
+    every(60_000, () => {
+      const since = lookCheck
+      lookCheck = ctx.now()
+      pushEndedLooks(ctx, since)
+      const late = deliverUnopenedPresents(ctx)
+      if (late > 0) console.info(`[trs-api] delivered ${late} unopened christmas presents`)
+    }),
     // Partner-Server (§44.3): Status-Ping (5 s Zeitlimit, SSRF-Schutz) alle 5 min.
     every(SERVER_PING_INTERVAL_MS, () => {
       if (partnerPing) return

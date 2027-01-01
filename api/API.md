@@ -3719,8 +3719,10 @@ Event items (cosmetics and capes with `unlock: "event"`, §5.1/§11.6) are **fre
 No auth. `Cache-Control: public, max-age=60`. Only the **global** state:
 
 ```json
-{ "events": [ { "id": "halloween", "active": true } ] }
+{ "events": [ { "id": "halloween", "active": true, "look": true } ] }
 ```
+
+`look` = show the design of the event. It is `false` while `active` is `true` once the look has ended by date (§45.3).
 
 > `GET /v1/events` is also the old friends stream (§7). The server tells them apart by `Accept`: **`Accept: text/event-stream`** (needs auth) returns the old stream, anything else the JSON above. New clients use `GET /v1/events/me` (§19) for streams anyway.
 
@@ -6205,6 +6207,9 @@ Rate limits: doors 30/min, gifts 1 per 2 s, presents (send + unwrap) 20/min per 
 
 ### 45.3 Events and data
 
+- **End:** the look ends by itself on 2027-01-06T23:00Z (`look: false` in §32.1, gone from `eventLook`, one `events_changed` to open streams).
+  The event stays `active`, doors can be caught up until 2027-01-13T23:00Z. Switch the event off only after that. Presents still unopened then are
+  handed to the recipient automatically, even with the event switched off.
 - `GET /v1/events/me`: `christmas_updated` + the whole `ChristmasView` (flat) after a door, a gift, a badge or a present
   (sender, recipient and on unwrapping again the sender).
 - Public: `GET /v1/stickers` and `GET /v1/badges` also list the Christmas stickers/badges (PNG ×8, `…/{id}.png`, badge ids are lowercase

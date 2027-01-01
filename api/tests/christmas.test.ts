@@ -16,6 +16,7 @@ import { seedBuiltinCosmetics } from '../server/lib/cosmetics'
 import { catalog, seedBuiltins, type BuiltinCape } from '../server/lib/capes'
 import { assertStickerUsable } from '../server/lib/halloween'
 import {
+  deliverUnopenedPresents,
   christmasView,
   doorOpensAt,
   ensureChristmasBadges,
@@ -30,10 +31,12 @@ import {
 import { ownedEmotes } from '../server/lib/cosmetics'
 import { all, one } from '../server/lib/db'
 import { ownedStickers } from '../server/lib/halloween'
-import { setEventEnabled } from '../server/lib/liveevents'
+import { addEventPlayer, lookEventsFor, pushEndedLooks, setEventEnabled } from '../server/lib/liveevents'
 import { lookupPlayers } from '../server/lib/lookup'
 import { MIGRATIONS, migrateChristmas2026 } from '../server/lib/migrations'
 import { halloweenView } from '../server/lib/halloween'
+import { autoLook } from '../server/lib/mail/theme'
+import eventsRoute from '../server/routes/v1/events/index.get'
 import badgesRoute from '../server/routes/v1/badges/index.get'
 import badgeFile from '../server/routes/v1/badges/[file].get'
 import doorRoute from '../server/routes/v1/me/christmas/doors/[n].post'
@@ -311,6 +314,68 @@ describe('present swapping', () => {
 function run(e: TestEnv, sql: string, ...p: (string | number)[]) {
   e.ctx.db.prepare(sql).run(...p)
 }
+
+describe('end of the event', () => {
+  const END = Date.UTC(2027, 0, 6, 23, 0, 0)
+  const CATCHUP_END = Date.UTC(2027, 0, 13, 23, 0, 0)
+  const publicChristmas = async (e: TestEnv) =>
+    ((await callRoute(e, eventsRoute, { url: '/v1/events' })).body as { events: { id: string }[] }).events.find((x) => x.id === 'christmas')
+
+  it('drops only the look on January 6, the doors stay open', async () => {
+    const e = env({ at: END - 1 })
+    const p = await login(e, 'Spieler')
+    expect(lookEventsFor(e.ctx, p.user.uuid)).toEqual(['christmas'])
+    expect(await publicChristmas(e)).toEqual({ id: 'christmas', active: true, look: true })
+    expect(autoLook(e.ctx)).toBe('winter')
+    e.clock.t = END
+    expect(lookEventsFor(e.ctx, p.user.uuid)).toEqual([])
+    expect(await publicChristmas(e)).toEqual({ id: 'christmas', active: true, look: false })
+    expect(autoLook(e.ctx)).toBe('redstone')
+    expect((await callRoute(e, meRoute, { url: '/v1/me', headers: auth(p.token) })).body).toMatchObject({ events: ['christmas'], eventLook: [] })
+    expect(christmasView(e.ctx, p.user.uuid)).toMatchObject({ active: false, doorsActive: true })
+    expect(openDoor(e.ctx, p.user.uuid, 5).door).toBe(5)
+    expect(code(() => findGift(e.ctx, p.user.uuid, 'gift-web-1'))).toBe('event_inactive')
+  })
+
+  it('ends for allowlisted players too and leaves halloween alone', async () => {
+    const e = env({ on: false, at: END })
+    const [a] = await players(e, 'Spieler')
+    addEventPlayer(e.ctx, ADMIN, 'christmas', a!.uuid, 'Spieler')
+    setEventEnabled(e.ctx, ADMIN, 'halloween', true)
+    expect(lookEventsFor(e.ctx, a!.uuid)).toEqual(['halloween'])
+  })
+
+  it('tells open apps once at the cutoff', async () => {
+    const e = env({ at: END - 30_000 })
+    const [a] = await players(e, 'Spieler')
+    const l = listen(e, a!.uuid)
+    expect(pushEndedLooks(e.ctx, END - 90_000)).toBe(false)
+    e.clock.t = END + 30_000
+    expect(pushEndedLooks(e.ctx, END - 30_000)).toBe(true)
+    expect(pushEndedLooks(e.ctx, END + 30_000)).toBe(false)
+    expect(l.of('events_changed')).toEqual([{ type: 'events_changed', events: ['christmas'], look: [] }])
+  })
+
+  it('keeps unwrapping open and delivers forgotten presents after the catch-up week', async () => {
+    const e = env()
+    const [a, b] = await players(e, 'Schenker', 'Beschenkt')
+    befriend(e, a!, b!)
+    openDoor(e.ctx, a!.uuid, 1)
+    openDoor(e.ctx, a!.uuid, 2)
+    const first = sendPresent(e.ctx, a!.uuid, { to: b!.uuid, kind: 'sticker', item: 'xmas_snowball', paper: 0 })
+    sendPresent(e.ctx, a!.uuid, { to: b!.uuid, kind: 'cape', item: 'xmas_fir_green', paper: 0 })
+    e.clock.t = END + 1
+    expect(code(() => sendPresent(e.ctx, a!.uuid, { to: b!.uuid, kind: 'sticker', item: 'xmas_snowball', paper: 0 }))).toBe('event_inactive')
+    expect(unwrapPresent(e.ctx, b!.uuid, first.id).reward).toMatchObject({ id: 'xmas_snowball' })
+    e.clock.t = CATCHUP_END - 1
+    expect(deliverUnopenedPresents(e.ctx)).toBe(0)
+    setEventEnabled(e.ctx, ADMIN, 'christmas', false)
+    e.clock.t = CATCHUP_END
+    expect(deliverUnopenedPresents(e.ctx)).toBe(1)
+    expect(one(e.ctx.db, "SELECT 1 AS x FROM user_capes WHERE uuid = ? AND cape_id = 'xmas_fir_green'", b!.uuid)).toBeDefined()
+    expect(deliverUnopenedPresents(e.ctx)).toBe(0)
+  })
+})
 
 describe('badges', () => {
   it('christmas2026 comes with GET /v1/me inside the window only, newyear2026 only in the first 30 minutes of 2027', async () => {

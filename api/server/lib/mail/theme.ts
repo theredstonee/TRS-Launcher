@@ -1,5 +1,5 @@
 import type { AppContext } from '../context'
-import { globalEvents } from '../liveevents'
+import { globalLookEvents } from '../liveevents'
 
 /**
  * Event-Looks der Mails (freigegebener Entwurf `mail-design/gen_mail.py`): Redstone ist Standard, Halloween /
@@ -54,7 +54,7 @@ export function lookOfEvent(id: string): Look | null {
 
 /** Look für „automatisch“: das erste global aktive Event mit eigenem Look, sonst Redstone. */
 export function autoLook(ctx: AppContext): Look {
-  for (const id of globalEvents(ctx)) {
+  for (const id of globalLookEvents(ctx)) {
     const l = lookOfEvent(id)
     if (l) return l
   }

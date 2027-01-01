@@ -61,6 +61,7 @@ export function useChristmas() {
   const { lang } = useLang()
   const { data: events } = usePublicEvents()
   const on = computed(() => events.value?.events.some((e: { id: string, active: boolean }) => e.id === 'christmas' && e.active) ?? false)
+  const open = computed(() => on.value && events.value?.events.find((e) => e.id === 'christmas')?.look !== false)
   const t = computed(() => CHRISTMAS_TEXTS[lang.value] ?? CHRISTMAS_TEXTS.en)
   const lookPref = useState<boolean>('xm-look-pref', () => true)
   const prefsLoaded = useState<boolean>('xm-prefs', () => false)
@@ -70,7 +71,7 @@ export function useChristmas() {
   const { account, load, api, loginUrl } = useAccount()
 
   const look = computed(() => {
-    if (!on.value || !lookPref.value) return false
+    if (!open.value || !lookPref.value) return false
     const allowed = account.value?.eventLook
     return !Array.isArray(allowed) || allowed.includes('christmas')
   })
@@ -138,5 +139,5 @@ export function useChristmas() {
     }
   }
 
-  return { on, look, lookPref, t, lang, loadPrefs, setLook, me, meLoaded, account, refresh, findGift, toast, say, api, load, loginUrl }
+  return { on, open, look, lookPref, t, lang, loadPrefs, setLook, me, meLoaded, account, refresh, findGift, toast, say, api, load, loginUrl }
 }

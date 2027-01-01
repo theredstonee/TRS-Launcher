@@ -1,3 +1,4 @@
+import { CHRISTMAS_END_MS, CHRISTMAS_EVENT } from '../../shared/christmas'
 import { audit } from './audit'
 import type { AppContext } from './context'
 import { all, one, run, tx } from './db'
@@ -13,6 +14,13 @@ import { normalizeUuid } from './ids'
 
 export const EVENT_ID = /^[a-z][a-z0-9_]{0,31}$/
 
+// Look-Ende je Event
+const LOOK_END_MS: Readonly<Record<string, number>> = { [CHRISTMAS_EVENT]: CHRISTMAS_END_MS }
+
+function lookOpen(id: string, now: number): boolean {
+  return now < (LOOK_END_MS[id] ?? Number.POSITIVE_INFINITY)
+}
+
 export interface AdminEventView {
   id: string
   enabled: boolean
@@ -25,6 +33,10 @@ export interface AdminEventView {
 /** IDs der global aktiven Events (für `GET /v1/events` und anonyme Sichten). */
 export function globalEvents(ctx: AppContext): string[] {
   return all<{ id: string }>(ctx.db, 'SELECT id FROM events WHERE enabled = 1 ORDER BY id').map((r) => r.id)
+}
+
+export function globalLookEvents(ctx: AppContext): string[] {
+  return globalEvents(ctx).filter((id) => lookOpen(id, ctx.now()))
 }
 
 /** Events, die für `uuid` aktiv sind (global an ODER freigegeben), sortiert. */
@@ -46,7 +58,7 @@ export function lookEventsFor(ctx: AppContext, uuid: string): string[] {
   const blocked = new Set(
     all<{ event_id: string }>(ctx.db, 'SELECT event_id FROM event_look_blocks WHERE player_uuid = ?', uuid).map((r) => r.event_id),
   )
-  const active = activeEventsFor(ctx, uuid)
+  const active = activeEventsFor(ctx, uuid).filter((id) => lookOpen(id, ctx.now()))
   return blocked.size === 0 ? active : active.filter((id) => !blocked.has(id))
 }
 
@@ -86,6 +98,13 @@ function pushEvents(ctx: AppContext, uuids?: string[]): void {
     if (!ctx.events.wants(uuid)) continue
     ctx.events.publish(uuid, { type: 'events_changed', events: activeEventsFor(ctx, uuid), look: lookEventsFor(ctx, uuid) }, { meOnly: true })
   }
+}
+
+export function pushEndedLooks(ctx: AppContext, since: number): boolean {
+  const now = ctx.now()
+  const ended = Object.values(LOOK_END_MS).some((end) => end > since && end <= now)
+  if (ended) pushEvents(ctx)
+  return ended
 }
 
 export function setEventEnabled(ctx: AppContext, actor: string, id: string, enabled: boolean): void {

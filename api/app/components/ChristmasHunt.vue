@@ -7,7 +7,7 @@ const mounted = ref(false)
 const ready = ref(props.delay === 0)
 const popping = ref(false)
 const gone = ref(false)
-const show = computed(() => mounted.value && ready.value && xm.on.value && !found.value && !gone.value)
+const show = computed(() => mounted.value && ready.value && xm.open.value && !found.value && !gone.value)
 let timer: ReturnType<typeof setTimeout> | undefined
 
 onMounted(() => {

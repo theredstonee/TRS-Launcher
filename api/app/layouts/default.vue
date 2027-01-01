@@ -224,7 +224,7 @@ onMounted(() => {
         <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-4 text-xs text-base-600 sm:px-6">
           <span>© {{ year }} Theredstonee · GPL-3.0</span>
           <ClientOnly>
-            <span v-if="xm.on.value" class="flex flex-wrap items-center gap-x-4 gap-y-1">
+            <span v-if="xm.open.value" class="flex flex-wrap items-center gap-x-4 gap-y-1">
               <label class="hw-switch" :title="xm.t.value.lookSwitchHint">
                 <input type="checkbox" :checked="xm.lookPref.value" @change="xm.setLook(($event.target as HTMLInputElement).checked)" />
                 <span>{{ xm.t.value.lookSwitch }}</span>
