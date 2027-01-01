@@ -17,6 +17,8 @@
 //   --out <ordner>    Ausgabe für client-mod.json(.sig) (Standard: client-mod/dist/channel)
 //   --no-bundle       src-tauri/resources/client-mod nicht anfassen
 //   --force           auch veröffentlichen, wenn die Version nicht neuer ist als im Kanal
+//   --allow-missing-private-module
+//                     Fabric-Jars ohne privates Modul bewusst zulassen (sonst Abbruch)
 //   --repo <o/r>      Standard: theredstonee/TRS-Launcher
 //
 // Schlüssel: %USERPROFILE%\.tauri\trs-launcher.key (+ .password). Beides wird nur hier
@@ -28,6 +30,7 @@ import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync,
 import { homedir } from 'node:os'
 import { basename, dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { PRIVATE_SERVICE, fabricBuildsWithoutPrivateModule } from './private-module-check.mjs'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const TAG = 'client-mod'
@@ -51,6 +54,7 @@ function parseArgs(argv) {
     dryRun: false,
     bundle: true,
     force: false,
+    allowMissingPrivate: false,
     bump: null,
     dist: join(ROOT, 'client-mod', 'dist'),
     out: null,
@@ -62,6 +66,7 @@ function parseArgs(argv) {
     if (a === '--dry-run') args.dryRun = true
     else if (a === '--no-bundle') args.bundle = false
     else if (a === '--force') args.force = true
+    else if (a === '--allow-missing-private-module') args.allowMissingPrivate = true
     else if (a === '--bump') args.bump = value()
     else if (a === '--dist') args.dist = resolve(value())
     else if (a === '--out') args.out = resolve(value())
@@ -403,6 +408,14 @@ const version = readModVersion()
 const builds = readBuilds(args.dist)
 const manifestText = `${JSON.stringify({ version, builds }, null, 2)}\n`
 console.log(`TRS Client ${version}: ${builds.length} Builds aus ${args.dist}`)
+
+if (!args.allowMissingPrivate) {
+  const missing = fabricBuildsWithoutPrivateModule(builds, args.dist)
+  if (missing.length > 0) {
+    fail(`${PRIVATE_SERVICE} fehlt in ${missing.length} Fabric-Jar(s): ${missing.join(', ')}. Mit -PtrsPrivate=E:/ai/trs-client-private neu bauen, oder --allow-missing-private-module bewusst erlauben.`)
+  }
+  console.log('Privates Modul: in allen Fabric-Jars vorhanden')
+}
 
 const current = await channelVersion(args.repo)
 if (current === undefined) console.log('Kanal: aktueller Stand nicht abrufbar (offline?)')
