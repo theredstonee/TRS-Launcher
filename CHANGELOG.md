@@ -28,6 +28,20 @@ How to write an entry:
   "node --experimental-strip-types scripts/changelog.mjs set-contributors <version> <name1,name2>".
 -->
 
+## 0.39.1 – 2027-01-01 – Picture Perfect | Bildschön
+<!-- banner: accent=#ff9d4a motif=/news/0.39.1/banner.png -->
+<!-- shots:
+/news/0.39.1/review-picture.png | The picture of your year at the end of the film | Das Bild von deinem Jahr am Ende des Films
+-->
+
+### English
+- **The picture at the end of your year in Minecraft now shows up.** In 0.39.0 an empty area appeared instead.
+- **"Save image" now asks where to put the picture.** You choose the folder and the name yourself.
+
+### Deutsch
+- **Das Bild am Ende deines Jahres in Minecraft ist jetzt zu sehen.** In 0.39.0 blieb die Stelle leer.
+- **„Bild speichern“ fragt jetzt nach dem Speicherort.** Ordner und Namen wählst du selbst.
+
 ## 0.39.0 – 2027-01-01 – Hello 2027 | Hallo 2027
 <!-- banner: accent=#ffb650 motif=/news/0.39.0/banner.png -->
 <!-- shots:
