@@ -48,7 +48,7 @@ Freezy war hier
 - Games keep running when you close the launcher and are picked up again on the next start
 
 **TRS Client (in-game mod)**
-- Bundled for **Fabric/Quilt 1.14.4–26.3, Forge 1.7.10–26.3 and NeoForge 1.20.2–26.3**, installed automatically in every matching instance
+- Bundled for **Fabric/Quilt 1.14.4–26.4.1, Forge 1.7.10–26.4.1 and NeoForge 1.20.2–26.4.1**, installed automatically in every matching instance
 - In-game menu (Right Shift) with tiles, search, categories and per-module settings, including a colour picker with alpha and chroma
 - HUD with FPS, CPS, keystrokes, ping, armour, effects, coordinates and more; the HUD editor snaps modules to the screen and to each other, and several layouts can be kept as profiles and switched by a key
 - PvP displays (reach, combo, speed), custom crosshair, hit colour, 1.7 animations, low fire, block outline, hitboxes and no hurt cam
@@ -204,7 +204,7 @@ src-tauri/
     clips/              Clips & recording: FFmpeg (on demand), window capture, WASAPI sound, ring buffer, local link to the mod
     import.rs servers.rs boost.rs hooks.rs sync.rs
   resources/client-mod/ Bundled TRS Client builds + builds.json (manifest with version + checksums)
-client-mod/             TRS Client: common core + Fabric 1.14.4–26.3, Forge 1.7.10–26.3, NeoForge 1.20.2–26.3
+client-mod/             TRS Client: common core + Fabric 1.14.4–26.4.1, Forge 1.7.10–26.4.1, NeoForge 1.20.2–26.4.1
 ```
 
 Principles:
@@ -215,7 +215,7 @@ Principles:
 
 ## Clips & recording
 
-The **launcher** records, not the mod – that way it works the same in all TRS Client builds (1.7.10 to 26.3) and
+The **launcher** records, not the mod – that way it works the same in all TRS Client builds (1.7.10 to 26.4.1) and
 costs the game nothing but a key binding.
 
 - **Why FFmpeg:** FFmpeg 8.1+ has `gfxcapture`, a filter built on Windows Graphics Capture. It captures one window
