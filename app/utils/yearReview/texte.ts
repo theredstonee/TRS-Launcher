@@ -162,7 +162,7 @@ export function textePlan(plan: Plan, daten: YearReview, tr: Uebersetzer, sp: Sp
         break
       }
       case 'sitzungen':
-        eintrag({ titel: titel('sitzungen', { n: sp.zahl(daten.sessions) }, daten.sessions), gross: sp.zahl(daten.sessions), einheit: tr('yearReview.scene.sitzungenEinheit', undefined, daten.sessions), links: true })
+        eintrag({ titel: titel('sitzungen'), gross: sp.zahl(daten.sessions), einheit: tr('yearReview.scene.sitzungenEinheit', undefined, daten.sessions), links: true })
         break
       case 'sturz':
         eintrag({ titel: titel('sturz'), abstuerze: daten.crashes, einheit: tr('yearReview.scene.sturzEinheit', undefined, daten.crashes), links: true })

@@ -111,6 +111,7 @@ const pages = computed<Command[]>(() => {
 const joinTarget = computed(() => instances.items[0] ?? null)
 
 const commands = computed<Command[]>(() => [
+  ...(yrAvailable.value && !messeRestricted.value ? [{ id: 'year-review', group: 'pages' as const, title: t('yearReview.palette'), subtitle: t('palette.openPage'), keywords: t('yearReview.title'), icon: 'trophy' as IconName, run: () => { yrOeffnen(yrAvailable.value!.year); close() } }] : []),
   ...instances.items.map<Command>((i) => ({
     id: `instance:${i.id}`,
     group: 'instances',

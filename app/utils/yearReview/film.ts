@@ -798,11 +798,10 @@ export class YearFilm {
     )
   }
 
-  /** Fertiges Teilen-Bild (1600 × 900) als PNG-Bytes. */
-  async karte(): Promise<Uint8Array> {
+  /** Standbild 1600 × 900 als 2D-Kopie; danach wieder Bildschirmgröße. */
+  bildFuerKarte(): HTMLCanvasElement {
     const B = 1600
     const H = 900
-    const pr = this.R.getPixelRatio()
     const mitte = this.feld.plan.szenen.find((s) => s.art === 'finale')
     this.zeige(mitte ? mitte.start + (mitte.ende - mitte.start) * 0.8 : ENDE - 0.2)
     this.K.clearViewOffset()
@@ -816,12 +815,24 @@ export class YearFilm {
     this.comp.setPixelRatio(1)
     this.comp.setSize(B, H)
     this.comp.render()
-    const bild = this.R.domElement as HTMLCanvasElement
-    const blob = await new Promise<Blob | null>((res) => bild.toBlob(res, 'image/png'))
-    this.R.setPixelRatio(pr)
-    this.comp.setPixelRatio(pr)
-    if (!blob) throw new Error('png')
-    return new Uint8Array(await blob.arrayBuffer())
+    const kopie = document.createElement("canvas")
+    kopie.width = B
+    kopie.height = H
+    kopie.getContext("2d")!.drawImage(this.R.domElement as HTMLCanvasElement, 0, 0, B, H)
+    this.groesse()
+    return kopie
+  }
+
+  /** Bildschirmgröße nach Fensteränderung übernehmen. */
+  groesse(): void {
+    const w = innerWidth
+    const h = innerHeight
+    this.R.setPixelRatio(Math.min(devicePixelRatio, 2))
+    this.R.setSize(w, h, false)
+    this.comp.setPixelRatio(this.R.getPixelRatio())
+    this.comp.setSize(w, h)
+    this.K.aspect = w / h
+    this.K.updateProjectionMatrix()
   }
 
   /** Alle GPU-Ressourcen freigeben. */
