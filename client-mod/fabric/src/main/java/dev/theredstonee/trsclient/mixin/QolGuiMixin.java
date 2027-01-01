@@ -74,7 +74,20 @@ public abstract class QolGuiMixin implements QolGuiAccess {
 	}
 	*///?}
 
-	//? if >=26.1 {
+	//? if >=26.4 {
+	/*@Inject(method = "extractTitle(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V",
+			at = @At("HEAD"), require = 1)
+	private void trsclient$titleStart(net.minecraft.client.gui.GuiGraphicsExtractor g, CallbackInfo ci) {
+		trsclient$titleMoved = QolHuds.titleBegin(Gfx.of(g));
+	}
+
+	@Inject(method = "extractTitle(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V",
+			at = @At("RETURN"), require = 1)
+	private void trsclient$titleEnd(net.minecraft.client.gui.GuiGraphicsExtractor g, CallbackInfo ci) {
+		if (trsclient$titleMoved) QolHuds.end(Gfx.of(g));
+		trsclient$titleMoved = false;
+	}
+	*///?} elif >=26.1 {
 	/*@Inject(method = "extractTitle(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/DeltaTracker;)V",
 			at = @At("HEAD"), require = 1)
 	private void trsclient$titleStart(net.minecraft.client.gui.GuiGraphicsExtractor g, net.minecraft.client.DeltaTracker delta,

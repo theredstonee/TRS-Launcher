@@ -66,7 +66,12 @@ public abstract class PartnerListMixin implements PartnerListHost {
 		*///?}
 	}
 
-	//? if >=26.1 {
+	//? if >=26.4 {
+	/*@Inject(method = "extractListItems(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V", at = @At("HEAD"), require = 1)
+	private void trsclient$partners(GuiGraphicsExtractor g, CallbackInfo ci) {
+		trsclient$draw(Gfx.of(g));
+	}
+	*///?} elif >=26.1 {
 	/*@Inject(method = "extractListItems(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIF)V", at = @At("HEAD"), require = 1)
 	private void trsclient$partners(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta, CallbackInfo ci) {
 		trsclient$draw(Gfx.of(g));

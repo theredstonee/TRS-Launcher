@@ -27,7 +27,12 @@ public abstract class TooltipScreenMixin {
 
 	// Ab 1.21.6 zeichnen Rezeptbuch-Bildschirme (Inventar, Werkbank, Ofen) nicht über render, sondern direkt über
 	// renderContents (26.x: extractContents) – dort sitzt der Haken.
-	//? if >=26.1 {
+	//? if >=26.4 {
+	/*@Inject(method = "extractContents(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V", at = @At("TAIL"), require = 1)
+	private void trsclient$tooltipCard(GuiGraphicsExtractor g, CallbackInfo ci) {
+		ComfortHooks.afterContainerRender((AbstractContainerScreen<?>) (Object) this, hoveredSlot, Gfx.of(g), g.mouseX(), g.mouseY());
+	}
+	*///?} elif >=26.1 {
 	/*@Inject(method = "extractContents(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIF)V", at = @At("TAIL"), require = 1)
 	private void trsclient$tooltipCard(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick, CallbackInfo ci) {
 		ComfortHooks.afterContainerRender((AbstractContainerScreen<?>) (Object) this, hoveredSlot, Gfx.of(g), mouseX, mouseY);

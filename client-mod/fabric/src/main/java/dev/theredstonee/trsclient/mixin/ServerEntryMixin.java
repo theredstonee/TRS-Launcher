@@ -28,7 +28,19 @@ public abstract class ServerEntryMixin {
 	@Final
 	private ServerData serverData;
 
-	//? if >=26.1 {
+	//? if >=26.4 {
+	/*@Inject(method = "extractContent(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Z)V", at = @At("HEAD"), require = 1)
+	private void trsclient$before(GuiGraphicsExtractor g, boolean hovered, CallbackInfo ci) {
+		ServerSelectionList.OnlineServerEntry e = (ServerSelectionList.OnlineServerEntry) (Object) this;
+		VanillaMenus.serverEntryBefore(Gfx.of(g), this, serverData, e.getContentX(), e.getContentY(), e.getContentWidth(), e.getContentHeight(), hovered);
+	}
+
+	@Inject(method = "extractContent(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Z)V", at = @At("TAIL"), require = 1)
+	private void trsclient$after(GuiGraphicsExtractor g, boolean hovered, CallbackInfo ci) {
+		ServerSelectionList.OnlineServerEntry e = (ServerSelectionList.OnlineServerEntry) (Object) this;
+		VanillaMenus.serverEntryAfter(Gfx.of(g), this, serverData, e.getContentX(), e.getContentY(), e.getContentWidth(), e.getContentHeight(), hovered);
+	}
+	*///?} elif >=26.1 {
 	/*@Inject(method = "extractContent(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIZF)V", at = @At("HEAD"), require = 1)
 	private void trsclient$before(GuiGraphicsExtractor g, int mouseX, int mouseY, boolean hovered, float partialTick, CallbackInfo ci) {
 		ServerSelectionList.OnlineServerEntry e = (ServerSelectionList.OnlineServerEntry) (Object) this;

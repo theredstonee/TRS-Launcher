@@ -22,7 +22,13 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 /*@Mixin(net.minecraft.client.renderer.GameRenderer.class)
 *///?}
 public abstract class WeatherMixin {
-	//? if >=26.3 {
+	//? if >=26.4 {
+	/*@Inject(method = "render(Lnet/minecraft/client/renderer/state/level/WeatherRenderState;Lcom/mojang/renderpearl/api/commands/RenderPass;Lnet/minecraft/client/renderer/oit/OitStage;)V",
+			at = @At("HEAD"), cancellable = true, require = 0)
+	private void trsclient$noWeather(CallbackInfo ci) {
+		trsclient$skip(ci);
+	}
+	*///?} elif >=26.3 {
 	/*@Inject(method = "render(Lnet/minecraft/client/renderer/state/level/WeatherRenderState;Lcom/mojang/renderpearl/api/commands/RenderPass;)V",
 			at = @At("HEAD"), cancellable = true, require = 0)
 	private void trsclient$noWeather(CallbackInfo ci) {

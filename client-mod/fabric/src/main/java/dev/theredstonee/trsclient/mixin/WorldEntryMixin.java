@@ -17,7 +17,13 @@ import net.minecraft.client.gui.GuiGraphics;
 /** Welten-Liste im Redstone-Stil: Karte hinter jedem Vanilla-Eintrag (Inhalt bleibt von Minecraft). */
 @Mixin(WorldSelectionList.WorldListEntry.class)
 public abstract class WorldEntryMixin {
-	//? if >=26.1 {
+	//? if >=26.4 {
+	/*@Inject(method = "extractContent(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Z)V", at = @At("HEAD"), require = 1)
+	private void trsclient$before(GuiGraphicsExtractor g, boolean hovered, CallbackInfo ci) {
+		WorldSelectionList.WorldListEntry e = (WorldSelectionList.WorldListEntry) (Object) this;
+		VanillaMenus.worldEntryBefore(Gfx.of(g), this, e.getContentX(), e.getContentY(), e.getContentWidth(), e.getContentHeight(), hovered);
+	}
+	*///?} elif >=26.1 {
 	/*@Inject(method = "extractContent(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIZF)V", at = @At("HEAD"), require = 1)
 	private void trsclient$before(GuiGraphicsExtractor g, int mouseX, int mouseY, boolean hovered, float partialTick, CallbackInfo ci) {
 		WorldSelectionList.WorldListEntry e = (WorldSelectionList.WorldListEntry) (Object) this;
