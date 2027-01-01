@@ -28,20 +28,22 @@ How to write an entry:
   "node --experimental-strip-types scripts/changelog.mjs set-contributors <version> <name1,name2>".
 -->
 
-## Unreleased
+## 0.39.0 – 2027-01-01 – Hello 2027 | Hallo 2027
+<!-- banner: accent=#ffb650 motif=/news/0.39.0/banner.png -->
+<!-- shots:
+/news/0.39.0/home-banner.png | Your year starts right on the home page | Dein Jahr startet direkt auf der Startseite
+/news/0.39.0/review-wand.png | Every lamp is a day you played | Jede Lampe ist ein Tag, an dem du gespielt hast
+/news/0.39.0/review-uhr.png | The time of day you play most | Die Uhrzeit, zu der du am meisten spielst
+/news/0.39.0/review-card.png | The picture of your year to save or share | Das Bild von deinem Jahr zum Speichern oder Teilen
+-->
 
 ### English
-
-- **Your year in Minecraft**: a large banner at the top of the home page starts a film about your 2026, with its own
-  music. It shows your hours, days, favourite instance, servers, friends, messages and more. Everything is worked out on your PC.
-- At the end you get a picture of your year. You choose what is on it, then save it or share it as a TRS Launcher link.
+- **Your year in Minecraft.** A large banner at the top of the home page starts a film about your 2026, with its own music. It shows your hours, days, favourite instance, servers, friends, messages and more. Everything is worked out on your PC; only the number of messages with your friends comes from our server, never their content.
+- **A picture of your year.** At the end you choose what is on your picture, then save it or share it as a TRS Launcher link.
 
 ### Deutsch
-
-- **Dein Jahr in Minecraft**: Ein großes Banner oben auf der Startseite startet einen Film über dein 2026, mit eigener
-  Musik. Er zeigt deine Stunden, Tage, Lieblings-Instanz, Server, Freunde, Nachrichten und mehr. Ausgewertet wird alles auf deinem PC.
-- Am Ende bekommst du ein Bild von deinem Jahr. Du wählst, was darauf steht, und speicherst es oder teilst es als
-  TRS-Launcher-Link.
+- **Dein Jahr in Minecraft.** Ein großes Banner oben auf der Startseite startet einen Film über dein 2026, mit eigener Musik. Er zeigt deine Stunden, Tage, Lieblings-Instanz, Server, Freunde, Nachrichten und mehr. Ausgewertet wird alles auf deinem PC; nur die Anzahl der Nachrichten mit deinen Freunden kommt von unserem Server, nie ihr Inhalt.
+- **Ein Bild von deinem Jahr.** Am Ende wählst du, was auf deinem Bild steht, und speicherst es oder teilst es als TRS-Launcher-Link.
 
 ## 0.38.0 – 2026-12-02 – Snowed In | Eingeschneit
 <!-- banner: accent=#ffb650 motif=/news/0.38.0/banner.png -->
